@@ -195,6 +195,75 @@
   .pie-firma .corazon { color: var(--accent); }
   .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .pie-firma .ig:hover { color: var(--accent); }
+
+/* Modal Terapia cognitiva: verde, grande, en tarjetas */
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .tile p.lead { font: italic 400 clamp(22px, 2.4vw, 30px)/1.25 var(--serif); }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .flujo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal .flujo span, .modal .cols span { border: 1px solid #0e0e0e; padding: 10px 12px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .modal .flujo span:nth-child(3) { background: #0e0e0e; color: #a6ffd6; }
+  .modal .flujo i { font-style: normal; font-size: 18px; }
+  .modal .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .modal .cols span { text-align: center; padding: 12px 6px; font-size: 11px; }
+  .modal .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .modal .pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; }
+  .modal .pasos b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .nota { font-size: 13px !important; border-top: 1px solid #0e0e0e; padding-top: 12px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .modal .cerrar-m:hover, .modal .cerrar-m:focus-visible { border-color: #0e0e0e; outline: none; }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid, .modal .cols { grid-template-columns: 1fr; } }
+  .velo-m { z-index: 59; }
+  .modal { z-index: 60; }
+  .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+  .cita-pp { font: italic 400 clamp(48px, 5.6vw, 72px)/1.08 var(--serif); color: var(--ink); max-width: 22ch; margin: 0; }
+  .modal.amplio { background: #a6ffd6; color: #0e0e0e; }
+  .modal.amplio h4 { color: #0e0e0e; font: 700 20px/1.2 var(--grotesk); margin: 28px 0 12px; padding-top: 14px; border-top: 1px solid #0e0e0e; }
+  .modal.amplio p, .modal.amplio li { color: #0e0e0e; font-size: 15px; line-height: 1.55; opacity: 1; }
+  .modal.amplio li { margin-bottom: 10px; }
+  .modal.amplio ul { padding-left: 18px; margin: 0 0 10px; }
+  .modal.amplio b { color: #0e0e0e; }
+  .modal.amplio ol.pasos { max-width: none; }
+  .modal.amplio ol.pasos li { position: relative; display: block; padding: 0 0 12px 56px; font-size: 15px; line-height: 1.55; }
+  .modal.amplio ol.pasos li::before { color: #0e0e0e; font: 700 13px/1.6 var(--mono); }
+  .modal.amplio ol.pasos b { font: 700 15px/1.55 var(--grotesk); letter-spacing: 0; }
+  .modal.amplio .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal.amplio .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal.amplio .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal.amplio .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  #pp, #legado { width: min(980px, 94vw); }
+  .modal.amplio .pp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 36px; }
+  .modal.amplio .pp-q { min-height: 210px; padding: 24px 26px; border: 1px solid #0e0e0e; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform .25s ease; animation: ppIn .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .modal.amplio .pp-q:nth-child(1) { background: #0e0e0e; color: #a6ffd6; animation-delay: .05s; }
+  .modal.amplio .pp-q:nth-child(2) { background: #a6ffd6; color: #0e0e0e; animation-delay: .13s; }
+  .modal.amplio .pp-q:nth-child(3) { background: #a6ffd6; color: #0e0e0e; animation-delay: .21s; }
+  .modal.amplio .pp-q:nth-child(4) { background: #0e0e0e; color: #a6ffd6; animation-delay: .29s; }
+  .modal.amplio .pp-q:hover { transform: translateY(-4px); }
+  .modal.amplio .pp-q .n { font: 700 clamp(56px, 6vw, 88px)/0.85 var(--grotesk); letter-spacing: -0.05em; }
+  .modal.amplio .pp-q p { margin: 0; font: italic 400 clamp(20px, 2vw, 25px)/1.25 var(--serif); color: inherit; opacity: 1; }
+  @keyframes ppIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .modal.amplio .pp-q { animation: none; } }
+  @media (max-width: 720px) { .modal.amplio .pp-grid { grid-template-columns: 1fr; } }
+  .modal.amplio .leg-intro { font: italic 400 clamp(22px, 2.4vw, 30px)/1.3 var(--serif); color: #0e0e0e; max-width: 36ch; margin: 0 0 36px; }
+  .modal.amplio .leg-t { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid #0e0e0e; }
+  .modal.amplio .leg-t > .chip { align-self: start; }
+  .modal.amplio .leg-qs { display: grid; gap: 12px; }
+  .modal.amplio .leg-q { border: 1px solid #0e0e0e; padding: 18px 22px; }
+  .modal.amplio .leg-q blockquote { margin: 0 0 10px; font: italic 400 clamp(20px, 1.9vw, 24px)/1.3 var(--serif); color: #0e0e0e; }
+  .modal.amplio .leg-q p { margin: 0; font-size: 14px; line-height: 1.5; color: #0e0e0e; }
+  .modal.amplio .leg-q p b { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-right: 8px; }
+  @media (max-width: 720px) { .modal.amplio .leg-t { grid-template-columns: 1fr; gap: 14px; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -284,6 +353,7 @@
     </div>
   </div>
   <div class="wrap" style="padding:0 6vw 96px">
+    <p class="cita-pp">«Se necesitan 20 años para construir una reputación y cinco minutos para arruinarla. Si pensás en eso, harás las cosas de manera diferente.»</p>
     <button class="enlace pp-btn" id="abrirPP" aria-controls="pp" aria-expanded="false">Preguntas profundas <span aria-hidden="true">↗</span></button>
   </div>
 </section>
@@ -401,28 +471,28 @@
 
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT" hidden>
-  <button class="cerrar-m" id="cerrarM" aria-label="Cerrar">Cerrar ×</button>
+  <button class="cerrar-m" id="cerrarM" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="modalT">Pilares conceptuales</h3>
-  <dl>
-    <div><dt>Comprar negocios, no “papelitos” que cotizan</dt><dd>Para Buffett, comprar una acción es convertirse en copropietario de una empresa real. Si no estás dispuesto a ser dueño de un negocio durante diez años, no tiene sentido analizarlo para diez minutos.</dd></div>
-    <div><dt>Círculo de competencia</dt><dd>Saber exactamente qué entendés y qué no entendés. El tamaño de tu círculo importa mucho menos que conocer con claridad dónde están sus bordes.</dd></div>
-    <div><dt>Foso económico (economic moat)</dt><dd>Es la ventaja competitiva duradera que protege la rentabilidad de una empresa frente a competidores (marcas fuertes, costos bajos, economías de escala, efectos de red o cambios costosos para el cliente).</dd></div>
-    <div><dt>Valor intrínseco y margen de seguridad</dt><dd>El precio es lo que pagás; el valor es lo que recibís. Comprar por debajo de lo que vale el negocio —dejando un margen de seguridad ante errores de cálculo o imprevistos— reduce el riesgo permanente de pérdida.</dd></div>
-    <div><dt>“Sr. Mercado” (Mr. Market)</dt><dd>Tomado de Benjamin Graham, representa al mercado como un socio diario con cambios bruscos de humor: a veces está eufórico y cobra precios exagerados; otras veces está deprimido y ofrece activos a precios bajos. Está ahí para servirte, no para guiarte.</dd></div>
-    <div><dt>Temor y codicia</dt><dd>Buffett resume su postura frente al ciclo emocional en intentar ser cauteloso cuando otros son codiciosos y decidido cuando otros tienen miedo, sin pretender adivinar el minuto exacto de cada giro.</dd></div>
-    <div><dt>Interés compuesto e integridad directiva</dt><dd>Dejar que las ganancias se capitalicen durante décadas y evaluar a quienes dirigen un negocio por tres rasgos: integridad, inteligencia y energía (si falta integridad, las otras dos son peligrosas).</dd></div>
-  </dl>
+  <div class="grid">
+        <div class="tile ancho"><span class="chip">Comprar negocios, no “papelitos” que cotizan</span><p class="lead">Para Buffett, comprar una acción es convertirse en copropietario de una empresa real. Si no estás dispuesto a ser dueño de un negocio durante diez años, no tiene sentido analizarlo para diez minutos.</p></div>
+        <div class="tile"><span class="chip">Círculo de competencia</span><p>Saber exactamente qué entendés y qué no entendés. El tamaño de tu círculo importa mucho menos que conocer con claridad dónde están sus bordes.</p></div>
+        <div class="tile"><span class="chip">Foso económico (economic moat)</span><p>Es la ventaja competitiva duradera que protege la rentabilidad de una empresa frente a competidores (marcas fuertes, costos bajos, economías de escala, efectos de red o cambios costosos para el cliente).</p></div>
+        <div class="tile"><span class="chip">Valor intrínseco y margen de seguridad</span><p>El precio es lo que pagás; el valor es lo que recibís. Comprar por debajo de lo que vale el negocio —dejando un margen de seguridad ante errores de cálculo o imprevistos— reduce el riesgo permanente de pérdida.</p></div>
+        <div class="tile"><span class="chip">“Sr. Mercado” (Mr. Market)</span><p>Tomado de Benjamin Graham, representa al mercado como un socio diario con cambios bruscos de humor: a veces está eufórico y cobra precios exagerados; otras veces está deprimido y ofrece activos a precios bajos. Está ahí para servirte, no para guiarte.</p></div>
+        <div class="tile"><span class="chip">Temor y codicia</span><p>Buffett resume su postura frente al ciclo emocional en intentar ser cauteloso cuando otros son codiciosos y decidido cuando otros tienen miedo, sin pretender adivinar el minuto exacto de cada giro.</p></div>
+        <div class="tile"><span class="chip">Interés compuesto e integridad directiva</span><p>Dejar que las ganancias se capitalicen durante décadas y evaluar a quienes dirigen un negocio por tres rasgos: integridad, inteligencia y energía (si falta integridad, las otras dos son peligrosas).</p></div>
+      </div>
 </div>
 
 <div class="modal amplio" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppT" hidden>
-  <button class="cerrar-m" id="cerrarPP" aria-label="Cerrar">Cerrar ×</button>
+  <button class="cerrar-m" id="cerrarPP" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="ppT">Preguntas profundas</h3>
-  <ul>
-    <li>¿En qué áreas de mi trabajo o de mis decisiones financieras estoy operando dentro de mi círculo de competencia real y dónde estoy improvisando?</li>
-    <li>¿Qué proyecto, producto o iniciativa que construyo o evalúo tiene un foso defensible real o es fácilmente reemplazable?</li>
-    <li>¿Qué decisiones tomo por impaciencia o por querer «hacer algo ya» cuando esperar o simplificar sería más inteligente?</li>
-    <li>¿Qué parte de mi energía se va en corregir errores evitables en lugar de sostener lo que ya funciona y acumula valor con el tiempo?</li>
-  </ul>
+  <div class="pp-grid">
+    <article class="pp-q"><span class="n">01</span><p>¿En qué áreas de mi trabajo o de mis decisiones financieras estoy operando dentro de mi círculo de competencia real y dónde estoy improvisando?</p></article>
+    <article class="pp-q"><span class="n">02</span><p>¿Qué proyecto, producto o iniciativa que construyo o evalúo tiene un foso defensible real o es fácilmente reemplazable?</p></article>
+    <article class="pp-q"><span class="n">03</span><p>¿Qué decisiones tomo por impaciencia o por querer «hacer algo ya» cuando esperar o simplificar sería más inteligente?</p></article>
+    <article class="pp-q"><span class="n">04</span><p>¿Qué parte de mi energía se va en corregir errores evitables en lugar de sostener lo que ya funciona y acumula valor con el tiempo?</p></article>
+  </div>
   <h4>Cómo estudiarlo con criterio hoy (vigencia y límites)</h4>
   <ul>
     <li><b>Lo más vigente:</b> La mentalidad de largo plazo, la protección frente a errores graves, la importancia de las comisiones bajas, la lectura de incentivos y la serenidad emocional ante la volatilidad siguen siendo referencias centrales.</li>
@@ -431,7 +501,7 @@
 </div>
 
 <div class="modal amplio" id="principios" role="dialog" aria-modal="true" aria-labelledby="princT" hidden>
-  <button class="cerrar-m" id="cerrarPrin" aria-label="Cerrar">Cerrar ×</button>
+  <button class="cerrar-m" id="cerrarPrin" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="princT">Principios</h3>
   <h4>1. Qué hace únicas a estas cartas</h4>
   <ul>
@@ -464,7 +534,7 @@
 </div>
 
 <div class="modal amplio" id="bases" role="dialog" aria-modal="true" aria-labelledby="basesT" hidden>
-  <button class="cerrar-m" id="cerrarBases" aria-label="Cerrar">Cerrar ×</button>
+  <button class="cerrar-m" id="cerrarBases" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="basesT">Bases</h3>
   <h4>1. Arquitectura y pilares conceptuales</h4>
   <ul>
@@ -495,64 +565,48 @@
 </div>
 
 <div class="modal amplio" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
-  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar">Cerrar ×</button>
+  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="legT">Su legado</h3>
-  <p>Warren Buffett es célebre por condensar ideas financieras y de criterio humano en frases directas, llanas y cargadas de sentido común. Más allá de la anécdota, cada frase resume una regla operativa de su sistema (y de su diálogo con la psicología, la disciplina y la estrategia que venís explorando):</p>
-  <h4>1. Precio, valor y riesgo</h4>
-  <ul>
-    <li>«El precio es lo que pagás; el valor es lo que recibís.»
-      <ul><li><b>Qué resume:</b> Distingue la cotización o el costo inmediato del mérito real y duradero de un activo o proyecto.</li></ul>
-    </li>
-    <li>«Regla n.º 1: nunca pierdas dinero. Regla n.º 2: no olvides la regla n.º 1.»
-      <ul><li><b>Qué resume:</b> No significa que el precio de algo nunca baje en el corto plazo, sino evitar pérdidas permanentes de capital, errores graves o riesgos desmedidos que te saquen del juego.</li></ul>
-    </li>
-    <li>«El margen de seguridad es la viga maestra de la inversión.»
-      <ul><li><b>Qué resume:</b> Dejar siempre un colchón de prudencia entre lo que estimás que vale algo y lo que estás dispuesto a pagar por ello, asumiendo que el futuro es incierto y podés equivocarte.</li></ul>
-    </li>
-  </ul>
-  <h4>2. Mercado, paciencia y emociones</h4>
-  <ul>
-    <li>«Tené miedo cuando los demás sean codiciosos, y sé codicioso cuando los demás tengan miedo.»
-      <ul><li><b>Qué resume:</b> Invita a no dejarte arrastrar por la euforia colectiva ni por el pánico generalizado; la serenidad frente a la multitud es una ventaja competitiva.</li></ul>
-    </li>
-    <li>«El mercado de valores es un dispositivo para transferir dinero del impaciente al paciente.»
-      <ul><li><b>Qué resume:</b> El interés compuesto y la maduración de un buen negocio o proyecto exigen tiempo; saltar de un lado a otro por ansiedad suele erosionar resultados.</li></ul>
-    </li>
-    <li>«Si no estás dispuesto a tener una acción durante diez años, ni siquiera pienses en tenerla diez minutos.»
-      <ul><li><b>Qué resume:</b> Obliga a pensar como copropietario de largo plazo y no como especulador de corto plazo.</li></ul>
-    </li>
-  </ul>
-  <h4>3. Negocios, foso competitivo y círculo de competencia</h4>
-  <ul>
-    <li>«Es mucho mejor comprar una empresa maravillosa a un precio justo que una empresa justa a un precio maravilloso.»
-      <ul><li><b>Qué resume:</b> Marca la evolución de su enfoque (muy influida por Charlie Munger): la calidad, la durabilidad y la capacidad de generar caja de un negocio pesan más que comprarlo «barato» pero mediocre.</li></ul>
-    </li>
-    <li>«En los negocios, miro buscando un castillo económico rodeado de un foso profundo y peligroso.»
-      <ul><li><b>Qué resume:</b> Un buen negocio necesita una ventaja competitiva defendible que proteja sus márgenes y su posición frente a competidores a lo largo del tiempo.</li></ul>
-    </li>
-    <li>«No importa qué tan grande sea tu círculo de competencia; lo que importa es saber dónde están sus límites.»
-      <ul><li><b>Qué resume:</b> Saber qué entendés de verdad —y reconocer con honestidad dónde no tenés criterio— evita decisiones apresuradas fuera de tu terreno.</li></ul>
-    </li>
-  </ul>
-  <h4>4. Personas, reputación y carácter</h4>
-  <ul>
-    <li>«Tarda veinte años construir una reputación y cinco minutos arruinarla. Si pensás en eso, harás las cosas de otra manera.»
-      <ul><li><b>Qué resume:</b> La integridad y la confianza son activos frágiles que se acumulan despacio y se destruyen rápido por un atajo o falta de transparencia.</li></ul>
-    </li>
-    <li>«Buscá tres cualidades en una persona: inteligencia, energía e integridad. Y si no tiene la última, que las otras dos te maten.»
-      <ul><li><b>Qué resume:</b> La inteligencia y la energía sin integridad multiplican el daño; la ética es la base no negociable.</li></ul>
-    </li>
-    <li>«Elegí tus socios con más cuidado que a tus cónyuges.» (frase atribuida y repetida en su entorno para subrayar la importancia de con quién te asociás y compartís incentivos).</li>
-  </ul>
-  <h4>5. Hábitos, foco y tiempo</h4>
-  <ul>
-    <li>«La diferencia entre las personas exitosas y las realmente exitosas es que las realmente exitosas dicen "no" a casi todo.»
-      <ul><li><b>Qué resume:</b> Muy en sintonía con la priorización de Brian Tracy y el foco de Tony Robbins: proteger tu tiempo y tu energía para lo que realmente mueve la aguja.</li></ul>
-    </li>
-    <li>«Las cadenas del hábito son demasiado ligeras para sentirse hasta que son demasiado pesadas para romperse.»
-      <ul><li><b>Qué resume:</b> Los patrones cotidianos —buenos o malos— actúan de forma silenciosa y acumulativa, igual que el interés compuesto.</li></ul>
-    </li>
-  </ul>
+  <p class="leg-intro">Buffett condensa ideas financieras y de criterio humano en frases directas. Cada una resume una regla operativa de su sistema.</p>
+    <section class="leg-t">
+      <span class="chip">1. Precio, valor y riesgo</span>
+      <div class="leg-qs">
+        <div class="leg-q"><blockquote>«El precio es lo que pagás; el valor es lo que recibís.»</blockquote><p><b>Qué resume</b>Distingue la cotización o el costo inmediato del mérito real y duradero de un activo o proyecto.</p></div>
+        <div class="leg-q"><blockquote>«Regla n.º 1: nunca pierdas dinero. Regla n.º 2: no olvides la regla n.º 1.»</blockquote><p><b>Qué resume</b>No significa que el precio de algo nunca baje en el corto plazo, sino evitar pérdidas permanentes de capital, errores graves o riesgos desmedidos que te saquen del juego.</p></div>
+        <div class="leg-q"><blockquote>«El margen de seguridad es la viga maestra de la inversión.»</blockquote><p><b>Qué resume</b>Dejar siempre un colchón de prudencia entre lo que estimás que vale algo y lo que estás dispuesto a pagar por ello, asumiendo que el futuro es incierto y podés equivocarte.</p></div>
+      </div>
+    </section>
+    <section class="leg-t">
+      <span class="chip">2. Mercado, paciencia y emociones</span>
+      <div class="leg-qs">
+        <div class="leg-q"><blockquote>«Tené miedo cuando los demás sean codiciosos, y sé codicioso cuando los demás tengan miedo.»</blockquote><p><b>Qué resume</b>Invita a no dejarte arrastrar por la euforia colectiva ni por el pánico generalizado; la serenidad frente a la multitud es una ventaja competitiva.</p></div>
+        <div class="leg-q"><blockquote>«El mercado de valores es un dispositivo para transferir dinero del impaciente al paciente.»</blockquote><p><b>Qué resume</b>El interés compuesto y la maduración de un buen negocio o proyecto exigen tiempo; saltar de un lado a otro por ansiedad suele erosionar resultados.</p></div>
+        <div class="leg-q"><blockquote>«Si no estás dispuesto a tener una acción durante diez años, ni siquiera pienses en tenerla diez minutos.»</blockquote><p><b>Qué resume</b>Obliga a pensar como copropietario de largo plazo y no como especulador de corto plazo.</p></div>
+      </div>
+    </section>
+    <section class="leg-t">
+      <span class="chip">3. Negocios, foso y círculo de competencia</span>
+      <div class="leg-qs">
+        <div class="leg-q"><blockquote>«Es mucho mejor comprar una empresa maravillosa a un precio justo que una empresa justa a un precio maravilloso.»</blockquote><p><b>Qué resume</b>Marca la evolución de su enfoque (muy influida por Charlie Munger): la calidad, la durabilidad y la capacidad de generar caja de un negocio pesan más que comprarlo «barato» pero mediocre.</p></div>
+        <div class="leg-q"><blockquote>«En los negocios, miro buscando un castillo económico rodeado de un foso profundo y peligroso.»</blockquote><p><b>Qué resume</b>Un buen negocio necesita una ventaja competitiva defendible que proteja sus márgenes y su posición frente a competidores a lo largo del tiempo.</p></div>
+        <div class="leg-q"><blockquote>«No importa qué tan grande sea tu círculo de competencia; lo que importa es saber dónde están sus límites.»</blockquote><p><b>Qué resume</b>Saber qué entendés de verdad —y reconocer con honestidad dónde no tenés criterio— evita decisiones apresuradas fuera de tu terreno.</p></div>
+      </div>
+    </section>
+    <section class="leg-t">
+      <span class="chip">4. Personas, reputación y carácter</span>
+      <div class="leg-qs">
+        <div class="leg-q"><blockquote>«Tarda veinte años construir una reputación y cinco minutos arruinarla. Si pensás en eso, harás las cosas de otra manera.»</blockquote><p><b>Qué resume</b>La integridad y la confianza son activos frágiles que se acumulan despacio y se destruyen rápido por un atajo o falta de transparencia.</p></div>
+        <div class="leg-q"><blockquote>«Buscá tres cualidades en una persona: inteligencia, energía e integridad. Y si no tiene la última, que las otras dos te maten.»</blockquote><p><b>Qué resume</b>La inteligencia y la energía sin integridad multiplican el daño; la ética es la base no negociable.</p></div>
+        <div class="leg-q"><blockquote>«Elegí tus socios con más cuidado que a tus cónyuges.»</blockquote><p><b>Qué resume</b>Frase atribuida y repetida en su entorno para subrayar la importancia de con quién te asociás y compartís incentivos.</p></div>
+      </div>
+    </section>
+    <section class="leg-t">
+      <span class="chip">5. Hábitos, foco y tiempo</span>
+      <div class="leg-qs">
+        <div class="leg-q"><blockquote>«La diferencia entre las personas exitosas y las realmente exitosas es que las realmente exitosas dicen "no" a casi todo.»</blockquote><p><b>Qué resume</b>Muy en sintonía con la priorización de Brian Tracy y el foco de Tony Robbins: proteger tu tiempo y tu energía para lo que realmente mueve la aguja.</p></div>
+        <div class="leg-q"><blockquote>«Las cadenas del hábito son demasiado ligeras para sentirse hasta que son demasiado pesadas para romperse.»</blockquote><p><b>Qué resume</b>Los patrones cotidianos —buenos o malos— actúan de forma silenciosa y acumulativa, igual que el interés compuesto.</p></div>
+      </div>
+    </section>
 </div>
 
 <script>
@@ -638,6 +692,16 @@ $('cerrarLeg').addEventListener('click', cerrarLeg);
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = [...document.querySelectorAll('.modal')].some(m => !m.hidden);
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+  sync();
 })();
 </script>
 </body>

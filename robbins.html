@@ -124,12 +124,15 @@
   .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
 
   /* Panel lateral: biblioteca */
-  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 59; }
   .velo.abierto { opacity: 1; pointer-events: auto; }
-  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(620px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 40px 56px; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(620px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 60; overflow-y: auto; padding: 36px 40px 56px; }
   .panel.abierto { transform: translateX(0); }
-  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
-  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel .cerrar { position: sticky; top: 22px; float: right; margin: -14px 0 0 16px; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; z-index: 2; }
+  .panel .cerrar span { display: block; width: 20px; height: 1.5px; background: var(--ink); }
+  .panel .cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .panel .cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); outline: none; }
   .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
   .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
   .libro { border-top: 1px solid var(--line); }
@@ -249,6 +252,44 @@
   .pie-firma .corazon { color: var(--accent); }
   .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .pie-firma .ig:hover { color: var(--accent); }
+
+/* Modal Terapia cognitiva: verde, grande, en tarjetas */
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .tile p.lead { font: italic 400 clamp(22px, 2.4vw, 30px)/1.25 var(--serif); }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .flujo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal .flujo span, .modal .cols span { border: 1px solid #0e0e0e; padding: 10px 12px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .modal .flujo span:nth-child(3) { background: #0e0e0e; color: #a6ffd6; }
+  .modal .flujo i { font-style: normal; font-size: 18px; }
+  .modal .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .modal .cols span { text-align: center; padding: 12px 6px; font-size: 11px; }
+  .modal .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .modal .pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; }
+  .modal .pasos b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .nota { font-size: 13px !important; border-top: 1px solid #0e0e0e; padding-top: 12px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .modal .cerrar-m:hover, .modal .cerrar-m:focus-visible { border-color: #0e0e0e; outline: none; }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid, .modal .cols { grid-template-columns: 1fr; } }
+  .velo-m { z-index: 59; }
+  .modal { z-index: 60; }
+  .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+  .modal .cuerpo ul, .modal .lead-html ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.45; }
+  .modal .cuerpo p, .modal .lead-html p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+  .modal .cuerpo a.btn-ej { display: inline-block; margin-top: 8px; color: #0e0e0e; border-bottom: 1px solid #0e0e0e; }
+  .modal ol.pasos { margin: 0 0 6px; }
+  .modal ol.pasos li { position: static; display: block; padding-left: 0; margin-bottom: 8px; color: #0e0e0e; font-size: 15px; line-height: 1.5; }
+  .modal ol.pasos li::before { content: none; }
+  .modal ol.pasos li b { font: 600 15px/1.5 var(--font-sans, system-ui), system-ui; letter-spacing: 0; color: #0e0e0e; }
 </style>
 </head>
 <body>
@@ -458,7 +499,7 @@
 <!-- Panel lateral: bibliografía -->
 <div class="velo" id="velo"></div>
 <aside class="panel" id="panel" aria-label="Bibliografía de Tony Robbins">
-  <button class="cerrar" id="cerrarPanel" aria-label="Cerrar">Cerrar ×</button>
+  <button class="cerrar" id="cerrarPanel" aria-label="Cerrar panel"><span></span><span></span></button>
   <h3>Bibliografía</h3>
   <p class="serif">Tres etapas · 10 libros publicados</p>
 <p class="mono" style="margin:36px 0 4px;color:var(--accent)">Etapa 1 · Desarrollo personal, PNL y conducta (1986–1997)</p>
@@ -476,11 +517,15 @@
 <!-- Modal cuadrado: lectura moderna -->
 <div class="velo-m" id="veloM" hidden></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT" hidden>
-  <button class="cerrar-m" id="cerrarM" aria-label="Cerrar">Cerrar ×</button>
+  <button class="cerrar-m" id="cerrarM" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="modalT">Método RPM</h3>
-  <div class="rpm">
-<p>El Método RPM (Rapid Planning Method) es el sistema de planificación estratégica de Tony Robbins, orientado a resultados y propósito. Está diseñado para reemplazar las listas interminables de tareas sueltas por bloques de acción con sentido claro.</p><h4>1. ¿Qué significa RPM?</h4><ul><li><b>R · Resultado (Result):</b> define exactamente qué quieres lograr. No una actividad vaga («trabajar en el proyecto»), sino un resultado verificable y formulado en positivo («tener el prototipo listo y probado con 3 usuarios el viernes»).</li><li><b>P · Propósito (Purpose):</b> responde por qué ese resultado importa de verdad para ti. Sin un motivo emocional y personal sólido, el plan pierde fuerza cuando aparece la fricción o el cansancio.</li><li><b>M · Plan de Acción Masiva (Massive Action Plan):</b> recién después de tener claros el Resultado y el Propósito, enumera las acciones concretas y de mayor impacto que te llevan a ese resultado.</li></ul><h4>2. Cómo funciona paso a paso</h4><ol class="pasos"><li><b>Vaciado mental (brain dump):</b> anota todo lo que tienes en mente o pendiente en distintos frentes (trabajo, proyectos, familia, salud, finanzas) sin ordenarlo todavía.</li><li><b>Agrupación por resultado:</b> junta las tareas sueltas que apuntan a un mismo objetivo y redacta una sola frase de Resultado por bloque.</li><li><b>Conexión con el propósito:</b> escribe al menos 2 o 3 razones reales por las que necesitas o quieres ese resultado: qué habilita para ti o para los tuyos.</li><li><b>Acciones de alto impacto y agenda:</b> elige los pasos más decisivos dentro del Plan de Acción Masiva y asígnalos a un momento concreto del día o de la semana.</li></ol><h4>3. Diferencia clave frente a una lista tradicional</h4><ul><li><b>Lista tradicional:</b> empieza por el «qué hacer» y acumula pendientes sin jerarquía ni sentido. Genera saturación: tachas cosas, pero no avanzas en lo importante.</li><li><b>Bloque RPM:</b> empieza por el Resultado y el Propósito, y usa las acciones solo como vehículo para llegar ahí.</li></ul><h4>4. Ejercicio rápido para probarlo hoy</h4><p>Toma un solo pendiente o proyecto que tengas hoy y completa estas tres líneas:</p><ul><li><b>Resultado:</b> [¿Qué va a estar hecho y cómo lo vas a notar?]</li><li><b>Propósito:</b> [¿Por qué vale la pena hacerlo hoy?]</li><li><b>Acción masiva #1:</b> [¿Cuál es el primer paso concreto que vas a dar hoy?]</li></ul><a class="btn-ej" href="https://www.youtube.com/watch?v=n_yV3KBzxx4" target="_blank" rel="noopener">Ver el video en YouTube →</a>
-  </div>
+  <div class="grid">
+        <div class="tile ancho"><span class="chip">Qué es</span><div class="lead-html"><p>El Método RPM (Rapid Planning Method) es el sistema de planificación estratégica de Tony Robbins, orientado a resultados y propósito. Está diseñado para reemplazar las listas interminables de tareas sueltas por bloques de acción con sentido claro.</p></div></div>
+        <div class="tile"><span class="chip">¿Qué significa RPM?</span><div class="cuerpo"><ul><li><b>R · Resultado (Result):</b> define exactamente qué quieres lograr. No una actividad vaga («trabajar en el proyecto»), sino un resultado verificable y formulado en positivo («tener el prototipo listo y probado con 3 usuarios el viernes»).</li><li><b>P · Propósito (Purpose):</b> responde por qué ese resultado importa de verdad para ti. Sin un motivo emocional y personal sólido, el plan pierde fuerza cuando aparece la fricción o el cansancio.</li><li><b>M · Plan de Acción Masiva (Massive Action Plan):</b> recién después de tener claros el Resultado y el Propósito, enumera las acciones concretas y de mayor impacto que te llevan a ese resultado.</li></ul></div></div>
+        <div class="tile"><span class="chip">Cómo funciona paso a paso</span><div class="cuerpo"><ol class="pasos"><li><b>Vaciado mental (brain dump):</b> anota todo lo que tienes en mente o pendiente en distintos frentes (trabajo, proyectos, familia, salud, finanzas) sin ordenarlo todavía.</li><li><b>Agrupación por resultado:</b> junta las tareas sueltas que apuntan a un mismo objetivo y redacta una sola frase de Resultado por bloque.</li><li><b>Conexión con el propósito:</b> escribe al menos 2 o 3 razones reales por las que necesitas o quieres ese resultado: qué habilita para ti o para los tuyos.</li><li><b>Acciones de alto impacto y agenda:</b> elige los pasos más decisivos dentro del Plan de Acción Masiva y asígnalos a un momento concreto del día o de la semana.</li></ol></div></div>
+        <div class="tile"><span class="chip">Diferencia clave frente a una lista tradicional</span><div class="cuerpo"><ul><li><b>Lista tradicional:</b> empieza por el «qué hacer» y acumula pendientes sin jerarquía ni sentido. Genera saturación: tachas cosas, pero no avanzas en lo importante.</li><li><b>Bloque RPM:</b> empieza por el Resultado y el Propósito, y usa las acciones solo como vehículo para llegar ahí.</li></ul></div></div>
+        <div class="tile"><span class="chip">Ejercicio rápido para probarlo hoy</span><div class="cuerpo"><p>Toma un solo pendiente o proyecto que tengas hoy y completa estas tres líneas:</p><ul><li><b>Resultado:</b> [¿Qué va a estar hecho y cómo lo vas a notar?]</li><li><b>Propósito:</b> [¿Por qué vale la pena hacerlo hoy?]</li><li><b>Acción masiva #1:</b> [¿Cuál es el primer paso concreto que vas a dar hoy?]</li></ul><a class="btn-ej" href="https://www.youtube.com/watch?v=n_yV3KBzxx4" target="_blank" rel="noopener">Ver el video en YouTube →</a></div></div>
+      </div>
   </div>
 
 <div class="velo-e" id="veloE" hidden></div>
