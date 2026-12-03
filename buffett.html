@@ -175,9 +175,14 @@
     .ml .mest { grid-column: 2; justify-self: start; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .volver-inicio { position: fixed; top: 22px; left: 6vw; z-index: 45; height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #161616; color: var(--ink); text-decoration: none; font: 700 15px/1 var(--grotesk); letter-spacing: -0.01em; transition: border-color .25s ease; }
+  .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
+  @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
 </style>
 </head>
 <body>
+<a class="volver-inicio" href="index.html" aria-label="Cerebromentores, volver al inicio"><i aria-hidden="true"></i>Cerebromentores</a>
 <button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
 <nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
 <li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
