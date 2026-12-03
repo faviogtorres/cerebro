@@ -27,8 +27,10 @@
   section { border-top: 1px solid var(--line); }
 
   /* Portada */
-  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
-  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
   .cover-top { padding-right: 72px; }
   .cover h1 { font: 700 clamp(96px, 22vw, 360px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
   .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
@@ -198,6 +200,12 @@
   .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
   @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
 </style>
 </head>
 <body>
@@ -223,14 +231,10 @@
 
   <!-- 00 Portada -->
   <header class="cover">
-    <div class="cover-top mono">
-      <span>Mentor 04 · Cerebro</span>
-      <span>Nace 1944 · Muere 2026</span>
-    </div>
+  <canvas class="retrato-puntos" data-src="img/brian-tracy-recorte.png" aria-hidden="true"></canvas>
     <h1><span class="persona" tabindex="0">Brian<figure class="retrato"><img src="img/brian-tracy.png" alt="Brian Tracy"></figure></span><br>Tracy</h1>
     <div class="cover-bottom">
       <p class="sub">Hacer primero lo que más cuesta.</p>
-      <p class="mono">D documentado · I interpretación</p>
     </div>
   </header>
 
@@ -409,8 +413,6 @@
   <footer class="pie">
     <span class="mono">Súper cerebro · Mentor 04 de 12</span>
     <div class="leyenda mono">
-      <span>D documentado</span>
-      <span>I interpretación</span>
     </div>
   </footer>
 </div>
@@ -544,6 +546,36 @@
     if (!modal.hidden) cerrarM();
     if (panel.classList.contains('abierto')) cerrarP();
   });
+</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
 </script>
 </body>
 </html>

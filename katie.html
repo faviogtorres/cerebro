@@ -27,8 +27,10 @@
   section { border-top: 1px solid var(--line); }
 
   /* Portada */
-  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
-  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
   .cover h1 { font: 700 clamp(80px, 19vw, 300px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
   .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
 
@@ -201,6 +203,12 @@
   .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
   @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
 </style>
 </head>
 <body>
@@ -222,10 +230,7 @@
 </ul></div></nav>
 
 <header class="cover">
-  <div class="cover-top mono">
-    <span>Práctica del súper cerebro</span>
-    <span>Breckenridge, Texas</span>
-  </div>
+  <canvas class="retrato-puntos" data-src="img/byron-katie-recorte.png" aria-hidden="true"></canvas>
   <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Byron<br>Katie
     <figure class="retrato" id="retrato-desc">
       <img src="img/byron-katie.png" alt="Retrato en blanco y negro de Byron Katie, sonriente, con la mano apoyada en la mejilla.">
@@ -233,7 +238,7 @@
   </span></h1>
   <div class="cover-bottom">
     <p class="sub">Cuestionar un pensamiento antes de creerlo.</p>
-    <p class="mono">Nacimiento: 1942 · Breckenridge, Texas<br><span class="acc">D</span> documentado &nbsp; · &nbsp; <span>I</span> interpretación</p>
+    <p class="mono">Nacimiento: 1942 · Breckenridge, Texas</p>
   </div>
 </header>
 
@@ -252,7 +257,7 @@
 
 <section class="frase">
   <p>El sufrimiento nace de <span>creer un pensamiento,</span> no de la realidad.</p>
-  <p class="mono" style="margin-top:28px">Idea central de The Work · <span class="acc">D</span> (verificar cita exacta)</p>
+  <p class="mono" style="margin-top:28px">Idea central de The Work · (verificar cita exacta)</p>
   <button class="enlace" id="abrirPreguntas" aria-controls="panel" aria-expanded="false" style="margin-top:14px">Ficha de las cuatro preguntas <span class="flecha" aria-hidden="true">↗</span></button>
 </section>
 
@@ -269,8 +274,8 @@
         <h3>El pensamiento</h3>
       </div>
       <dl class="profundo">
-        <div><dt>Qué es</dt><dd>Una frase que la mente repite como verdad: "esto no debería pasar", "él tiene que cambiar". <span class="acc">D</span></dd></div>
-        <div><dt>Prueba</dt><dd>Escribe el pensamiento y pregúntate si es verdad. Luego observa cómo te sientes cuando lo crees. <span class="acc">I</span></dd></div>
+        <div><dt>Qué es</dt><dd>Una frase que la mente repite como verdad: "esto no debería pasar", "él tiene que cambiar".</dd></div>
+        <div><dt>Prueba</dt><dd>Escribe el pensamiento y pregúntate si es verdad. Luego observa cómo te sientes cuando lo crees.</dd></div>
         <div><dt>Error común</dt><dd>Creer que el pensamiento describe la realidad, cuando en realidad es una interpretación.</dd></div>
       </dl>
     </div>
@@ -285,13 +290,13 @@
         <h3>La realidad</h3>
       </div>
       <dl class="profundo">
-        <div><dt>Qué es</dt><dd>Lo que ocurrió, sin el juicio que le agregamos. Katie la considera el terreno donde se puede actuar. <span class="acc">D</span></dd></div>
-        <div><dt>Prueba</dt><dd>¿Puedo señalar un hecho concreto que demuestre el pensamiento? Si no, es una interpretación. <span class="acc">I</span></dd></div>
+        <div><dt>Qué es</dt><dd>Lo que ocurrió, sin el juicio que le agregamos. Katie la considera el terreno donde se puede actuar.</dd></div>
+        <div><dt>Prueba</dt><dd>¿Puedo señalar un hecho concreto que demuestre el pensamiento? Si no, es una interpretación.</dd></div>
         <div><dt>Error común</dt><dd>Creer que aceptar la realidad significa resignarse. El método pide verla con claridad, no aprobarla.</dd></div>
       </dl>
     </div>
   </div>
-  <div class="wrap"><p class="mono" style="padding-bottom:96px">Método The Work · <span class="acc">D</span> (estructura) · <span>I</span> (aplicación)</p></div>
+  <div class="wrap"><p class="mono" style="padding-bottom:96px">Método The Work · (estructura) · (aplicación)</p></div>
 </section>
 
 <section>
@@ -318,9 +323,9 @@
           <h4>Loving What Is</h4>
           <p>Libro de 2002 que explica el método The Work con su propia historia de despertar.</p>
           <dl>
-            <div><dt>Qué es</dt><dd>Su obra más conocida. Relata el despertar de 1986 y presenta The Work como un proceso de cuatro preguntas y un giro. <span class="acc">D</span></dd></div>
-            <div><dt>Qué contiene</dt><dd>Ejemplos de indagación con personas reales, que muestran cómo se aplica el método a conflictos cotidianos. <span class="acc">D</span></dd></div>
-            <div><dt>Cómo leerlo</dt><dd>Lee un caso al día y escribe el pensamiento que más te movió. Luego aplica una de las preguntas. <span class="acc">I</span></dd></div>
+            <div><dt>Qué es</dt><dd>Su obra más conocida. Relata el despertar de 1986 y presenta The Work como un proceso de cuatro preguntas y un giro.</dd></div>
+            <div><dt>Qué contiene</dt><dd>Ejemplos de indagación con personas reales, que muestran cómo se aplica el método a conflictos cotidianos.</dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Lee un caso al día y escribe el pensamiento que más te movió. Luego aplica una de las preguntas.</dd></div>
           </dl>
         </div>
       </article>
@@ -334,9 +339,9 @@
           <h4>I Need Your Love—Is That True?</h4>
           <p>Libro dedicado a cuestionar las creencias sobre el amor y la dependencia afectiva.</p>
           <dl>
-            <div><dt>Qué es</dt><dd>Un libro que aplica The Work a las relaciones y a la necesidad de ser querido por otros. <span class="acc">D</span></dd></div>
-            <div><dt>Por qué importa</dt><dd>Muestra cómo una creencia sobre el amor puede convertirse en fuente de sufrimiento cuando depende de lo que hace el otro. <span class="acc">I</span></dd></div>
-            <div><dt>Cómo leerlo</dt><dd>Escribe una frase que empiece con "necesito que..." y somete esa frase a las cuatro preguntas. <span class="acc">I</span></dd></div>
+            <div><dt>Qué es</dt><dd>Un libro que aplica The Work a las relaciones y a la necesidad de ser querido por otros.</dd></div>
+            <div><dt>Por qué importa</dt><dd>Muestra cómo una creencia sobre el amor puede convertirse en fuente de sufrimiento cuando depende de lo que hace el otro.</dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Escribe una frase que empiece con "necesito que..." y somete esa frase a las cuatro preguntas.</dd></div>
           </dl>
         </div>
       </article>
@@ -350,9 +355,9 @@
           <h4>A Mind at Home with Itself</h4>
           <p>Escrito con Stephen Mitchell. Reúne preguntas y respuestas sobre el método y la vida interior.</p>
           <dl>
-            <div><dt>Qué es</dt><dd>Un libro de conversaciones y reflexiones sobre cómo la mente deja de discutir consigo misma. <span class="acc">D</span></dd></div>
-            <div><dt>Forma</dt><dd>Diálogos y ejemplos cortos más que un tratado. Sirve para leer en pausas. <span class="acc">D</span></dd></div>
-            <div><dt>Cómo leerlo</dt><dd>Lee una página por día y anota la frase que te incomode más. <span class="acc">I</span></dd></div>
+            <div><dt>Qué es</dt><dd>Un libro de conversaciones y reflexiones sobre cómo la mente deja de discutir consigo misma.</dd></div>
+            <div><dt>Forma</dt><dd>Diálogos y ejemplos cortos más que un tratado. Sirve para leer en pausas.</dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Lee una página por día y anota la frase que te incomode más.</dd></div>
           </dl>
         </div>
       </article>
@@ -374,8 +379,8 @@
       <div>
         <h2>Antes de empezar</h2>
         <em>¿Quieres de verdad conocer la verdad?</em>
-        <p>Esa es la pregunta con la que Katie abre sus hojas de trabajo. La práctica no sirve para ganar una discusión ni para convencerte de algo. Sirve para mirar un pensamiento hasta que deja de tener la fuerza que tenía. <span class="acc">D</span></p>
-        <p>Katie insiste en hacerlo por escrito. Si intentas The Work solo en la cabeza, la mente te gana la discusión. <span class="acc">D</span></p>
+        <p>Esa es la pregunta con la que Katie abre sus hojas de trabajo. La práctica no sirve para ganar una discusión ni para convencerte de algo. Sirve para mirar un pensamiento hasta que deja de tener la fuerza que tenía.</p>
+        <p>Katie insiste en hacerlo por escrito. Si intentas The Work solo en la cabeza, la mente te gana la discusión.</p>
       </div>
     </div>
     <div class="cap" style="padding-top:72px;padding-bottom:72px">
@@ -383,8 +388,8 @@
       <div>
         <h2>Paso uno: la queja</h2>
         <em>Me quejo de ___ porque ___.</em>
-        <p>Escribe la frase de la queja con oraciones cortas y simples. La queja puede ser sobre alguien vivo o muerto a quien aún no has perdonado del todo, o sobre cualquier pensamiento estresante. Puedes empezar con una lista de quejas, preocupaciones y juicios, y luego elegir una. <span class="acc">D</span></p>
-        <p>Si la frase empieza con “pero”, “porque” o “y”, sepáralo en otra frase. La hoja pide una afirmación por renglón. <span class="acc">I</span></p>
+        <p>Escribe la frase de la queja con oraciones cortas y simples. La queja puede ser sobre alguien vivo o muerto a quien aún no has perdonado del todo, o sobre cualquier pensamiento estresante. Puedes empezar con una lista de quejas, preocupaciones y juicios, y luego elegir una.</p>
+        <p>Si la frase empieza con “pero”, “porque” o “y”, sepáralo en otra frase. La hoja pide una afirmación por renglón.</p>
       </div>
     </div>
     <div class="cap" style="padding-top:72px;padding-bottom:72px">
@@ -398,7 +403,7 @@
           <div><b>03</b><span>¿Cómo reaccionas cuando crees ese pensamiento?<small>Describe lo que ves, lo que sientes en el cuerpo, cómo tratas a la otra persona y qué le dices. Este paso muestra el costo del pensamiento.</small></span></div>
           <div><b>04</b><span>¿Quién serías sin ese pensamiento?<small>Imagina la misma situación sin la frase. No hace falta llegar a una respuesta perfecta; basta con notar la diferencia.</small></span></div>
         </div>
-        <p style="margin-top:26px">Katie aclara que la indagación es observación y conciencia, no un intento de cambiar pensamientos a la fuerza. <span class="acc">D</span></p>
+        <p style="margin-top:26px">Katie aclara que la indagación es observación y conciencia, no un intento de cambiar pensamientos a la fuerza.</p>
       </div>
     </div>
     <div class="cap" style="padding-top:72px;padding-bottom:72px">
@@ -406,8 +411,8 @@
       <div>
         <h2>Paso tres: las vueltas</h2>
         <em>Invierte la frase de tres maneras.</em>
-        <p>Cada frase de la hoja se vuelve del revés: hacia ti, hacia el otro y hacia lo contrario. Por ejemplo, “me dijo una mentira” puede volverse “me dije una mentira a mí mismo”, “no me dijo una mentira” o “yo le dije una mentira”. <span class="acc">I</span></p>
-        <p>Después, busca tres ejemplos concretos de cada vuelta que sean tan verdaderos, o más, que la frase original. Ahí está el trabajo: no basta con imaginarla, hay que encontrar pruebas. <span class="acc">D</span></p>
+        <p>Cada frase de la hoja se vuelve del revés: hacia ti, hacia el otro y hacia lo contrario. Por ejemplo, “me dijo una mentira” puede volverse “me dije una mentira a mí mismo”, “no me dijo una mentira” o “yo le dije una mentira”.</p>
+        <p>Después, busca tres ejemplos concretos de cada vuelta que sean tan verdaderos, o más, que la frase original. Ahí está el trabajo: no basta con imaginarla, hay que encontrar pruebas.</p>
       </div>
     </div>
     <div class="cap" style="padding-top:72px;padding-bottom:72px">
@@ -415,7 +420,7 @@
       <div>
         <h2>La hoja “Juzga a tu vecino”</h2>
         <em>La herramienta más conocida del método.</em>
-        <p>Katie la considera una de sus innovaciones más importantes. Sirve para escribir los juicios que tienes sobre alguien con quien te cuesta convivir, uno por uno. <span class="acc">D</span></p>
+        <p>Katie la considera una de sus innovaciones más importantes. Sirve para escribir los juicios que tienes sobre alguien con quien te cuesta convivir, uno por uno.</p>
         <ul>
           <li><b>Elige una situación</b> estresante con una persona concreta. Vuelve a ese momento y describe qué sentiste.</li>
           <li><b>Escribe cada juicio</b> en una frase corta. Suele haber varios sobre una misma persona.</li>
@@ -423,7 +428,7 @@
           <li><b>Haz las vueltas</b> y busca tres ejemplos para cada una.</li>
           <li><b>Revisa lo que cambió</b> en tu forma de ver a la persona y en tu reacción.</li>
         </ul>
-        <p style="margin-top:22px">Katie aplica el mismo método a quienes ya no están, si aún no los has perdonado del todo. <span class="acc">D</span></p>
+        <p style="margin-top:22px">Katie aplica el mismo método a quienes ya no están, si aún no los has perdonado del todo.</p>
       </div>
     </div>
     <div class="cap" style="padding-top:72px;padding-bottom:72px">
@@ -450,10 +455,10 @@
         <h2>Errores comunes</h2>
         <em>Lo que hace que la práctica pierda fuerza.</em>
         <ul>
-          <li><b>Esperar que el otro cambie.</b> El método busca cambiar tu relación con el pensamiento, no la conducta ajena. <span class="acc">I</span></li>
-          <li><b>Hacerlo solo en la cabeza.</b> Katie advierte que la mente se impone si no hay papel. <span class="acc">D</span></li>
-          <li><b>Forzar la respuesta.</b> La cuarta pregunta no tiene que sonar bonita. Basta con notar qué cambia. <span class="acc">I</span></li>
-          <li><b>Usarlo como terapia.</b> No reemplaza a una persona profesional cuando hay depresión o trauma. <span class="acc">I</span></li>
+          <li><b>Esperar que el otro cambie.</b> El método busca cambiar tu relación con el pensamiento, no la conducta ajena.</li>
+          <li><b>Hacerlo solo en la cabeza.</b> Katie advierte que la mente se impone si no hay papel.</li>
+          <li><b>Forzar la respuesta.</b> La cuarta pregunta no tiene que sonar bonita. Basta con notar qué cambia.</li>
+          <li><b>Usarlo como terapia.</b> No reemplaza a una persona profesional cuando hay depresión o trauma.</li>
         </ul>
       </div>
     </div>
@@ -462,8 +467,8 @@
       <div>
         <h2>Dónde practicar</h2>
         <em>Los materiales oficiales.</em>
-        <p>En el sitio oficial, thework.com, hay hojas descargables: la queja, “Uno por uno” y “Juzga a tu vecino”. También hay sesiones en vivo de lunes a miércoles y videos de personas que trabajan con las preguntas. <span class="acc">D</span></p>
-        <p>Los videos sirven para ver el método en acción antes de hacerlo. Ver a otras personas trabajar con las preguntas puede dar una idea clara de la práctica. <span class="acc">D</span></p>
+        <p>En el sitio oficial, thework.com, hay hojas descargables: la queja, “Uno por uno” y “Juzga a tu vecino”. También hay sesiones en vivo de lunes a miércoles y videos de personas que trabajan con las preguntas.</p>
+        <p>Los videos sirven para ver el método en acción antes de hacerlo. Ver a otras personas trabajar con las preguntas puede dar una idea clara de la práctica.</p>
       </div>
     </div>
   </div>
@@ -499,7 +504,7 @@
     <div><dt>Qué es</dt><dd>El método de indagación de The Work: cuatro preguntas y un giro, aplicados a un pensamiento que causa malestar.</dd></div>
     <div><dt>Qué dice Katie</dt><dd>Un pensamiento se examina antes de aceptarlo como verdad. La primera pregunta busca saber si puede demostrarse.</dd></div>
     <div><dt>Qué mirar al aplicarlo</dt><dd>Muchos pensamientos parecen verdaderos hasta que se les pide una prueba concreta.</dd></div>
-    <div><dt>Tipo de afirmación</dt><dd><span class="acc">D</span> el método. La aplicación a tu vida es <span>I</span>, tuya para revisar.</dd></div>
+    <div><dt>Tipo de afirmación</dt><dd> el método. La aplicación a tu vida es, tuya para revisar.</dd></div>
   </dl>
 
   <p class="mono" style="margin:36px 0 14px">Índice del método · 6 pasos</p>
@@ -511,9 +516,9 @@
   <button class="cerrar-m" id="cerrarM">Cerrar</button>
   <h3 id="mTW">Práctica del Work</h3>
   <dl>
-    <div><dt>Paso 1</dt><dd>Escribe el pensamiento que te causa malestar, sin filtro. <span class="acc">I</span></dd></div>
-    <div><dt>Paso 2</dt><dd>Responde las cuatro preguntas: ¿es verdad?, ¿puedo estar seguro?, ¿cómo reacciono cuando lo creo?, ¿quién sería sin ese pensamiento? <span class="acc">D</span></dd></div>
-    <div><dt>Paso 3</dt><dd>Haz el giro: invierte la frase hacia ti, hacia el otro y hacia lo contrario, y busca un ejemplo real para cada una. <span class="acc">D</span></dd></div>
+    <div><dt>Paso 1</dt><dd>Escribe el pensamiento que te causa malestar, sin filtro.</dd></div>
+    <div><dt>Paso 2</dt><dd>Responde las cuatro preguntas: ¿es verdad?, ¿puedo estar seguro?, ¿cómo reacciono cuando lo creo?, ¿quién sería sin ese pensamiento?</dd></div>
+    <div><dt>Paso 3</dt><dd>Haz el giro: invierte la frase hacia ti, hacia el otro y hacia lo contrario, y busca un ejemplo real para cada una.</dd></div>
     <div><dt>Qué no es</dt><dd>No sustituye terapia cuando hay depresión o trauma. Si el malestar es persistente, consulta a una persona profesional.</dd></div>
   </dl>
 </div>
@@ -647,5 +652,35 @@ document.addEventListener("keydown", e => {
 });
 </script>
 <script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
 </body>
 </html>

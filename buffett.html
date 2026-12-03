@@ -23,8 +23,10 @@
   section { border-top: 1px solid var(--line); }
 
   /* Portada */
-  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
-  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
   .cover-top { padding-right: 72px; }
   .cover h1 { font: 700 clamp(90px, 21vw, 340px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
   .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
@@ -179,6 +181,12 @@
   .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
   @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
 </style>
 </head>
 <body>
@@ -200,10 +208,7 @@
 </ul></div></nav>
 
 <header class="cover">
-  <div class="cover-top mono">
-    <span>Práctica del súper cerebro</span>
-    <span>Omaha, Nebraska · Estados Unidos</span>
-  </div>
+  <canvas class="retrato-puntos" data-src="img/warren-buffett-recorte.png" aria-hidden="true"></canvas>
   <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Warren<br>Buffett
     <figure class="retrato" id="retrato-desc">
       <img src="img/warren-buffett.png" alt="Warren Buffett sonriendo, con gafas y traje oscuro, de brazos cruzados frente a un fondo gris.">
@@ -211,7 +216,7 @@
   </span></h1>
   <div class="cover-bottom">
     <p class="sub">Un inversor que convirtió la paciencia en método.</p>
-    <p class="mono">Nacimiento: 30 de agosto de 1930 · Vive<br><span class="acc">D</span> documentado &nbsp; · &nbsp; <span>I</span> interpretación</p>
+    <p class="mono">Nacimiento: 30 de agosto de 1930 · Vive</p>
   </div>
 </header>
 
@@ -248,7 +253,7 @@
         <h3>El valor</h3>
       </div>
       <dl class="profundo">
-        <div><dt>Qué es</dt><dd>Mirar una empresa como dueño, no como una cotización que sube o baja. <span class="acc">I</span></dd></div>
+        <div><dt>Qué es</dt><dd>Mirar una empresa como dueño, no como una cotización que sube o baja.</dd></div>
         <div><dt>Prueba</dt><dd>¿Entiendo cómo gana dinero esta empresa y podría explicarlo en tres frases?</dd></div>
         <div><dt>Error común</dt><dd>Comprar por moda o por rumor y llamarlo análisis.</dd></div>
       </dl>
@@ -264,7 +269,7 @@
         <h3>La paciencia</h3>
       </div>
       <dl class="profundo">
-        <div><dt>Qué es</dt><dd>Separar la caída del precio de un deterioro real de la empresa. <span class="acc">I</span></dd></div>
+        <div><dt>Qué es</dt><dd>Separar la caída del precio de un deterioro real de la empresa.</dd></div>
         <div><dt>Prueba</dt><dd>Si el precio bajó hoy y nada del negocio cambió, ¿qué información nueva tengo?</dd></div>
         <div><dt>Error común</dt><dd>Confundir la paciencia con no revisar nunca la inversión.</dd></div>
       </dl>
@@ -292,19 +297,19 @@
   <div class="bloque-c">
     <h3>Presupuesto de tiempo y foco</h3>
     <dl>
-      <div><dt>&quot;No hacer cosas tontas&quot;</dt><dd>Gran parte de su método consiste en evitar errores grandes, evitar deudas innecesarias o apalancamiento riesgoso y decir &quot;no&quot; a casi todo para concentrar energía en las pocas decisiones de alto valor. <span class="acc">I</span></dd></div>
+      <div><dt>&quot;No hacer cosas tontas&quot;</dt><dd>Gran parte de su método consiste en evitar errores grandes, evitar deudas innecesarias o apalancamiento riesgoso y decir &quot;no&quot; a casi todo para concentrar energía en las pocas decisiones de alto valor.</dd></div>
     </dl>
   </div>
   <div class="bloque-c">
     <h3>Evaluación de incentivos</h3>
     <dl>
-      <div><dt>Qué mirar</dt><dd>Revisar cómo se premia o castiga a las personas en una organización o proyecto, porque los incentivos suelen explicar la conducta real mejor que las declaraciones. <span class="acc">I</span></dd></div>
+      <div><dt>Qué mirar</dt><dd>Revisar cómo se premia o castiga a las personas en una organización o proyecto, porque los incentivos suelen explicar la conducta real mejor que las declaraciones.</dd></div>
     </dl>
   </div>
   <div class="bloque-c">
     <h3>Inversión indexada de bajo costo</h3>
     <dl>
-      <div><dt>Para el inversor general</dt><dd>Aunque él analiza negocios individuales, ha señalado repetidamente que para la mayoría de las personas un fondo indexado diversificado y de bajas comisiones suele ser una opción más sensata y tranquila que intentar ganarle al mercado activamente. <span class="acc">D</span></dd></div>
+      <div><dt>Para el inversor general</dt><dd>Aunque él analiza negocios individuales, ha señalado repetidamente que para la mayoría de las personas un fondo indexado diversificado y de bajas comisiones suele ser una opción más sensata y tranquila que intentar ganarle al mercado activamente.</dd></div>
     </dl>
   </div>
 </section>
@@ -357,8 +362,8 @@
           <h4>Berkshire Hathaway</h4>
           <p>La empresa que Buffett controla desde 1965 y en la que aplicó su método durante décadas.</p>
           <dl>
-            <div><dt>Qué es</dt><dd>Holding que controla negocios de seguros, ferrocarriles, energía y empresas de consumo, además de una cartera de inversiones. <span class="acc">D</span></dd></div>
-            <div><dt>Por qué importa</dt><dd>Es la prueba práctica de su enfoque: el resultado de sus decisiones se ve en sus cartas y en sus balances. <span class="acc">I</span></dd></div>
+            <div><dt>Qué es</dt><dd>Holding que controla negocios de seguros, ferrocarriles, energía y empresas de consumo, además de una cartera de inversiones.</dd></div>
+            <div><dt>Por qué importa</dt><dd>Es la prueba práctica de su enfoque: el resultado de sus decisiones se ve en sus cartas y en sus balances.</dd></div>
           </dl>
         </div>
       </article>
@@ -597,6 +602,36 @@ const leg = $('legado');
 $('abrirLegado').addEventListener('click', () => { leg.hidden = false; veloM.hidden = false; $('abrirLegado').setAttribute('aria-expanded','true'); $('cerrarLeg').focus(); });
 function cerrarLeg(){ leg.hidden = true; veloM.hidden = true; $('abrirLegado').setAttribute('aria-expanded','false'); $('abrirLegado').focus(); }
 $('cerrarLeg').addEventListener('click', cerrarLeg);
+</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
 </script>
 </body>
 </html>

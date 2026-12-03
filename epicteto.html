@@ -27,8 +27,10 @@
   section { border-top: 1px solid var(--line); }
 
   /* Portada */
-  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
-  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
   .cover h1 { font: 700 clamp(110px, 26vw, 420px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
   .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
 
@@ -182,6 +184,12 @@
   .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
   @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
 </style>
 </head>
 <body>
@@ -203,10 +211,7 @@
 </ul></div></nav>
 
 <header class="cover">
-  <div class="cover-top mono">
-    <span>Práctica del súper cerebro</span>
-    <span>Hierápolis, Frigia</span>
-  </div>
+  <canvas class="retrato-puntos" data-src="img/epicteto-recorte.png" aria-hidden="true"></canvas>
   <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Epicteto
     <figure class="retrato" id="retrato-desc">
       <img src="img/epicteto.png" alt="Pintura de un hombre barbado de perfil, en tonos cálidos y fondo oscuro. Autor y fecha por verificar.">
@@ -214,7 +219,7 @@
   </span></h1>
   <div class="cover-bottom">
     <p class="sub">Un hombre que nació esclavo y enseñó a elegir.</p>
-    <p class="mono">Nacimiento: año no conocido · entre c. 50 y 60<br><span class="acc">D</span> documentado &nbsp; · &nbsp; <span>I</span> interpretación</p>
+    <p class="mono">Nacimiento: año no conocido · entre c. 50 y 60</p>
   </div>
 </header>
 
@@ -233,7 +238,7 @@
 
 <section class="frase">
   <p>Lo que nos perturba no son las cosas, <span>sino la opinión</span> que nos formamos de ellas.</p>
-  <p class="mono" style="margin-top:28px">Enquirídion, cap. 5 · <span class="acc">D</span></p>
+  <p class="mono" style="margin-top:28px">Enquirídion, cap. 5 ·</p>
   <button class="enlace" id="abrirCap5" aria-controls="panel" aria-expanded="false" style="margin-top:14px">Ficha del libro <span class="flecha" aria-hidden="true">↗</span></button>
 </section>
 
@@ -274,7 +279,7 @@
       </dl>
     </div>
   </div>
-  <div class="wrap"><p class="mono" style="padding-bottom:96px">Enquirídion, cap. 1 · <span class="acc">D</span></p></div>
+  <div class="wrap"><p class="mono" style="padding-bottom:96px">Enquirídion, cap. 1 ·</p></div>
 </section>
 
 <section>
@@ -301,9 +306,9 @@
           <h4>El manual corto</h4>
           <p>Compuesto por Arriano. Empieza por la distinción entre lo que depende de nosotros y lo que no.</p>
           <dl>
-            <div><dt>Qué es</dt><dd>Un manual breve de 53 capítulos, compilado por Arriano a partir de las lecciones de Epicteto. No es un tratado escrito por él, sino una guía corta para practicar. Simplicio escribió después un comentario sobre él. <span class="acc">D</span></dd></div>
-            <div><dt>Idea central</dt><dd>Distinguir lo que depende de nosotros (juicio, impulso, deseo y aversión) de lo que no (cuerpo, bienes, reputación y cargos). Casi todo el manual se apoya en esa línea. <span class="acc">D</span></dd></div>
-            <div><dt>Cómo leerlo</dt><dd>Un capítulo por día, despacio. Al terminar, vuelve al capítulo 1 y comprueba si la distinción funciona en una situación concreta de tu semana. <span class="acc">I</span></dd></div>
+            <div><dt>Qué es</dt><dd>Un manual breve de 53 capítulos, compilado por Arriano a partir de las lecciones de Epicteto. No es un tratado escrito por él, sino una guía corta para practicar. Simplicio escribió después un comentario sobre él.</dd></div>
+            <div><dt>Idea central</dt><dd>Distinguir lo que depende de nosotros (juicio, impulso, deseo y aversión) de lo que no (cuerpo, bienes, reputación y cargos). Casi todo el manual se apoya en esa línea.</dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Un capítulo por día, despacio. Al terminar, vuelve al capítulo 1 y comprueba si la distinción funciona en una situación concreta de tu semana.</dd></div>
             <div><dt>Lo que no es</dt><dd>No es una lista de reglas para aplicar mecánicamente. Cada capítulo es un ejercicio de atención sobre la propia respuesta.</dd></div>
           </dl>
         </div>
@@ -318,10 +323,10 @@
           <h4>Las clases</h4>
           <p>Anotadas por Arriano. Son diálogos con ejemplos concretos, no un tratado.</p>
           <dl>
-            <div><dt>Qué son</dt><dd>Lecciones dialogadas que Epicteto impartió a sus alumnos, transcritas por Arriano. Originalmente eran ocho libros; se conservan cuatro. <span class="acc">D</span></dd></div>
-            <div><dt>Forma</dt><dd>Son conversaciones con preguntas, objeciones y ejemplos cotidianos, no un sistema cerrado. Por eso se entienden mejor como diálogos que como doctrina. <span class="acc">D</span></dd></div>
-            <div><dt>Temas recurrentes</dt><dd>La facultad de juzgar, el uso correcto de las impresiones, el progreso de quien estudia, la relación con los demás y con la muerte. <span class="acc">D</span></dd></div>
-            <div><dt>Cómo leerlas</dt><dd>Un fragmento al día. Señala cada pasaje en que el texto te interpela personalmente, porque ahí está el trabajo real. <span class="acc">I</span></dd></div>
+            <div><dt>Qué son</dt><dd>Lecciones dialogadas que Epicteto impartió a sus alumnos, transcritas por Arriano. Originalmente eran ocho libros; se conservan cuatro.</dd></div>
+            <div><dt>Forma</dt><dd>Son conversaciones con preguntas, objeciones y ejemplos cotidianos, no un sistema cerrado. Por eso se entienden mejor como diálogos que como doctrina.</dd></div>
+            <div><dt>Temas recurrentes</dt><dd>La facultad de juzgar, el uso correcto de las impresiones, el progreso de quien estudia, la relación con los demás y con la muerte.</dd></div>
+            <div><dt>Cómo leerlas</dt><dd>Un fragmento al día. Señala cada pasaje en que el texto te interpela personalmente, porque ahí está el trabajo real.</dd></div>
           </dl>
         </div>
       </article>
@@ -335,10 +340,10 @@
           <h4>Lo que sobrevivió en citas</h4>
           <p>Frases conservadas por otros autores. Conviene buscar siempre su contexto.</p>
           <dl>
-            <div><dt>Qué son</dt><dd>Frases y pasajes que otros autores citaron y que no formaban parte de una obra completa. Llegan principalmente a través de Estobeo, Aulo Gelio y Simplicio. <span class="acc">D</span></dd></div>
-            <div><dt>Riesgo</dt><dd>Una cita sacada de su contexto puede sonar distinta a como la pensó quien la dijo. Antes de citarla, verifica quién la transmite y en qué obra aparece. <span class="acc">D</span></dd></div>
-            <div><dt>Qué aportan</dt><dd>Formulaciones breves que sirven para memorizar, como las que reúne el capítulo 53 del Enquiridión. <span class="acc">I</span></dd></div>
-            <div><dt>Cómo estudiarlas</dt><dd>Lee cada fragmento junto al pasaje completo de las Diatribas cuando exista, para no quedarte solo con la frase. <span class="acc">I</span></dd></div>
+            <div><dt>Qué son</dt><dd>Frases y pasajes que otros autores citaron y que no formaban parte de una obra completa. Llegan principalmente a través de Estobeo, Aulo Gelio y Simplicio.</dd></div>
+            <div><dt>Riesgo</dt><dd>Una cita sacada de su contexto puede sonar distinta a como la pensó quien la dijo. Antes de citarla, verifica quién la transmite y en qué obra aparece.</dd></div>
+            <div><dt>Qué aportan</dt><dd>Formulaciones breves que sirven para memorizar, como las que reúne el capítulo 53 del Enquiridión.</dd></div>
+            <div><dt>Cómo estudiarlas</dt><dd>Lee cada fragmento junto al pasaje completo de las Diatribas cuando exista, para no quedarte solo con la frase.</dd></div>
           </dl>
         </div>
       </article>
@@ -361,11 +366,11 @@
       <button class="cerrar-m" id="cerrarM">Cerrar</button>
       <h3 id="mTC">Terapia cognitiva</h3>
       <dl style="display:grid;gap:22px;margin:0">
-        <div><dt>Qué es</dt><dd>Corrientes de psicoterapia que parten de una idea sencilla: no son los hechos los que más nos alteran, sino la interpretación que hacemos de ellos. <span class="acc">D</span></dd></div>
-        <div><dt>Albert Ellis</dt><dd>Desarrolló la terapia racional emotiva conductual a partir de los años cincuenta, con el modelo A-B-C: el suceso, la creencia sobre él y la consecuencia emocional. Ellis citó explícitamente a Epicteto como antecedente. <span class="acc">D</span></dd></div>
-        <div><dt>Aaron Beck</dt><dd>Su terapia cognitiva describe los pensamientos automáticos y las distorsiones que los acompañan, y trabaja con registros donde la persona anota el suceso y lo que pensó en ese momento. <span class="acc">D</span></dd></div>
-        <div><dt>Puente con Epicteto</dt><dd>La idea de que el juicio precede a la emoción es la misma que recorre el capítulo 5 del Enquirídion. La terapia moderna la convirtió en técnica verificable. <span class="acc">I</span></dd></div>
-        <div><dt>Cómo probarlo hoy</dt><dd>Anota un suceso que te moleste, la frase que te dijiste y la emoción que sentiste. Luego pregunta qué parte de esa frase depende de ti. Si el malestar es persistente, conviene consultar a una persona profesional. <span class="acc">I</span></dd></div>
+        <div><dt>Qué es</dt><dd>Corrientes de psicoterapia que parten de una idea sencilla: no son los hechos los que más nos alteran, sino la interpretación que hacemos de ellos.</dd></div>
+        <div><dt>Albert Ellis</dt><dd>Desarrolló la terapia racional emotiva conductual a partir de los años cincuenta, con el modelo A-B-C: el suceso, la creencia sobre él y la consecuencia emocional. Ellis citó explícitamente a Epicteto como antecedente.</dd></div>
+        <div><dt>Aaron Beck</dt><dd>Su terapia cognitiva describe los pensamientos automáticos y las distorsiones que los acompañan, y trabaja con registros donde la persona anota el suceso y lo que pensó en ese momento.</dd></div>
+        <div><dt>Puente con Epicteto</dt><dd>La idea de que el juicio precede a la emoción es la misma que recorre el capítulo 5 del Enquirídion. La terapia moderna la convirtió en técnica verificable.</dd></div>
+        <div><dt>Cómo probarlo hoy</dt><dd>Anota un suceso que te moleste, la frase que te dijiste y la emoción que sentiste. Luego pregunta qué parte de esa frase depende de ti. Si el malestar es persistente, conviene consultar a una persona profesional.</dd></div>
       </dl>
     </div>
   </div>
@@ -386,7 +391,7 @@
     <div><dt>Qué es</dt><dd>Un manual breve compuesto por Arriano a partir de las clases de Epicteto.</dd></div>
     <div><dt>Qué dice el capítulo</dt><dd>Lo que perturba a las personas no son las cosas, sino las opiniones que se forman sobre ellas.</dd></div>
     <div><dt>Qué mirar al leerlo</dt><dd>Un mismo hecho, como un insulto o una pérdida, puede doler más o menos según el juicio que lo acompaña.</dd></div>
-    <div><dt>Tipo de afirmación</dt><dd><span class="acc">D</span> el contenido. La aplicación a tu vida es <span>I</span>, tuya para revisar.</dd></div>
+    <div><dt>Tipo de afirmación</dt><dd> el contenido. La aplicación a tu vida es, tuya para revisar.</dd></div>
   </dl>
 
   <p class="mono" style="margin:36px 0 14px">Índice del Enquirídion · 53 capítulos</p>
@@ -538,5 +543,35 @@ velo.addEventListener("click", cerrarPanel);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("abierto")) cerrarPanel(); });
 </script>
 <script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
 </body>
 </html>
