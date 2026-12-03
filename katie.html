@@ -210,6 +210,13 @@
   .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
   .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
   .isotipo { width: 22px; height: 22px; flex: none; color: var(--accent); display: inline-block; vertical-align: middle; }
+
+  /* Pie de firma (igual en todas las fichas y el home) */
+  footer.pie-firma { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; background: none; }
+  .pie-firma .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .pie-firma .corazon { color: var(--accent); }
+  .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .pie-firma .ig:hover { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -489,9 +496,8 @@
   </div>
 </section>
 
-<footer>
-  <span class="mono">Verifica cada cita en tu edición</span>
-  <span class="mono">Práctica del súper cerebro</span>
+<footer class="pie-firma">
+  <span class="mono firma">By Favio Torres con amor <span class="corazon" aria-hidden="true">♥</span> · <a class="ig" href="https://www.instagram.com/faviotorres.yuyay/" target="_blank" rel="noopener">Sígueme en Instagram</a></span>
 </footer>
 
 <div class="velo" id="velo"></div>
