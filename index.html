@@ -101,15 +101,18 @@
   .mentores-head { padding: 0 6vw; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
   .mentores-head h2 { font: 400 clamp(40px, 5.4vw, 80px)/1 var(--serif); letter-spacing: -0.01em; margin: 0; }
   .mentores-head p { margin: 0; max-width: 34ch; color: var(--muted); }
-  .carrusel { display: flex; width: max-content; gap: 20px; list-style: none; margin: 0; padding: 0; animation: deslizar 60s linear infinite; }
-  .carrusel:hover, .carrusel:focus-within { animation-play-state: paused; }
-  .card { width: 260px; flex: none; }
-  .card figure { margin: 0 0 16px; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #161616; border: 1px solid var(--line); }
-  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); transition: filter .5s ease; }
-  .card:hover img { filter: none; }
-  .card-n { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: .08em; margin: 0 0 8px; }
-  .card-t { font: 400 30px/1.05 var(--serif); margin: 0; }
-  @keyframes deslizar { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
+  /* Ruedo de mentores */
+  .ruedo { position: relative; height: 520px; perspective: 1400px; perspective-origin: 50% 35%; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; overflow: hidden; }
+  .ruedo.arrastrando { cursor: grabbing; }
+  .ruedo:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+  .pista { position: absolute; inset: 0; }
+  .slide { position: absolute; left: 50%; top: 24px; width: 250px; margin: 0 0 0 -125px; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .8s ease; will-change: transform; }
+  .ruedo.arrastrando .slide { transition: none; }
+  .slide img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #161616; pointer-events: none; -webkit-user-drag: none; filter: grayscale(1) contrast(1.05); transition: filter .6s ease; }
+  .slide.activo img { filter: none; }
+  .slide figcaption { margin-top: 18px; text-align: center; font: 400 28px/1.05 var(--serif); color: var(--ink); transition: opacity .6s ease; }
+  .slide:not(.activo) figcaption { opacity: .45; }
+  @media (prefers-reduced-motion: reduce) { .slide, .slide img, .slide figcaption { transition: none; } }
   /* Cómo funciona */
   .como { border-top: 1px solid var(--line); padding: 112px 6vw; display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
   .como h2 { font: 700 clamp(32px, 3.6vw, 52px)/1.02 var(--grotesk); letter-spacing: -0.03em; margin: 0; max-width: 12ch; }
@@ -122,7 +125,7 @@
   @media (max-width: 860px) { .como { grid-template-columns: 1fr; gap: 40px; padding: 88px 6vw; } }
   /* Pie */
   .pie { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
-  @media (prefers-reduced-motion: reduce) { .carrusel { animation: none; } .card img { transition: none; } }
+  
 </style>
 </head>
 <body>
@@ -161,34 +164,22 @@
 <section class="mentores" id="mentores" aria-labelledby="mentores-t">
   <div class="mentores-head">
     <h2 id="mentores-t">Doce mentes,<br>ordenadas por nacimiento.</h2>
-    <p>Del más antiguo al más reciente. Pasá el cursor para detener el carrusel y abrí cualquier ficha desde el menú.</p>
+    <p>Arrastrá para girarlas. Del más antiguo al más reciente.</p>
   </div>
-  <ul class="carrusel">
-<li class='card'><figure><img src='img/epicteto.png' alt='Epicteto'></figure><p class='card-n'>01</p><p class='card-t'>Epicteto</p></li>
-<li class='card'><figure><img src='img/marco-aurelio.png' alt='Marco Aurelio'></figure><p class='card-n'>02</p><p class='card-t'>Marco Aurelio</p></li>
-<li class='card'><figure><img src='img/charlie-munger.png' alt='Charlie Munger'></figure><p class='card-n'>03</p><p class='card-t'>Charlie Munger</p></li>
-<li class='card'><figure><img src='img/warren-buffett.png' alt='Warren Buffett'></figure><p class='card-n'>04</p><p class='card-t'>Warren Buffett</p></li>
-<li class='card'><figure><img src='img/jim-rohn.png' alt='Jim Rohn'></figure><p class='card-n'>05</p><p class='card-t'>Jim Rohn</p></li>
-<li class='card'><figure><img src='img/byron-katie.png' alt='Byron Katie'></figure><p class='card-n'>06</p><p class='card-t'>Byron Katie</p></li>
-<li class='card'><figure><img src='img/brian-tracy.png' alt='Brian Tracy'></figure><p class='card-n'>07</p><p class='card-t'>Brian Tracy</p></li>
-<li class='card'><figure><img src='img/tony-robbins.png' alt='Tony Robbins'></figure><p class='card-n'>08</p><p class='card-t'>Tony Robbins</p></li>
-<li class='card'><figure><img src='img/joe-dispenza.png' alt='Joe Dispenza'></figure><p class='card-n'>09</p><p class='card-t'>Joe Dispenza</p></li>
-<li class='card'><figure><img src='img/brene-brown.png' alt='Brené Brown'></figure><p class='card-n'>10</p><p class='card-t'>Brené Brown</p></li>
-<li class='card'><figure><img src='img/simon-sinek.png' alt='Simon Sinek'></figure><p class='card-n'>11</p><p class='card-t'>Simon Sinek</p></li>
-<li class='card'><figure><img src='img/eric-ries.png' alt='Eric Ries'></figure><p class='card-n'>12</p><p class='card-t'>Eric Ries</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/epicteto.png' alt='Epicteto'></figure><p class='card-n'>01</p><p class='card-t'>Epicteto</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/marco-aurelio.png' alt='Marco Aurelio'></figure><p class='card-n'>02</p><p class='card-t'>Marco Aurelio</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/charlie-munger.png' alt='Charlie Munger'></figure><p class='card-n'>03</p><p class='card-t'>Charlie Munger</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/warren-buffett.png' alt='Warren Buffett'></figure><p class='card-n'>04</p><p class='card-t'>Warren Buffett</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/jim-rohn.png' alt='Jim Rohn'></figure><p class='card-n'>05</p><p class='card-t'>Jim Rohn</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/byron-katie.png' alt='Byron Katie'></figure><p class='card-n'>06</p><p class='card-t'>Byron Katie</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/brian-tracy.png' alt='Brian Tracy'></figure><p class='card-n'>07</p><p class='card-t'>Brian Tracy</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/tony-robbins.png' alt='Tony Robbins'></figure><p class='card-n'>08</p><p class='card-t'>Tony Robbins</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/joe-dispenza.png' alt='Joe Dispenza'></figure><p class='card-n'>09</p><p class='card-t'>Joe Dispenza</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/brene-brown.png' alt='Brené Brown'></figure><p class='card-n'>10</p><p class='card-t'>Brené Brown</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/simon-sinek.png' alt='Simon Sinek'></figure><p class='card-n'>11</p><p class='card-t'>Simon Sinek</p></li>
-<li class='card' aria-hidden='true'><figure><img src='img/eric-ries.png' alt='Eric Ries'></figure><p class='card-n'>12</p><p class='card-t'>Eric Ries</p></li>
-  </ul>
+<div class="ruedo" id="ruedo" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Mentores. Arrastrá o usá las flechas para girar.">
+      <figure class='slide'><img src='img/epicteto.png' alt='Epicteto' draggable='false'><figcaption>Epicteto</figcaption></figure>
+      <figure class='slide'><img src='img/marco-aurelio.png' alt='Marco Aurelio' draggable='false'><figcaption>Marco Aurelio</figcaption></figure>
+      <figure class='slide'><img src='img/charlie-munger.png' alt='Charlie Munger' draggable='false'><figcaption>Charlie Munger</figcaption></figure>
+      <figure class='slide'><img src='img/warren-buffett.png' alt='Warren Buffett' draggable='false'><figcaption>Warren Buffett</figcaption></figure>
+      <figure class='slide'><img src='img/jim-rohn.png' alt='Jim Rohn' draggable='false'><figcaption>Jim Rohn</figcaption></figure>
+      <figure class='slide'><img src='img/byron-katie.png' alt='Byron Katie' draggable='false'><figcaption>Byron Katie</figcaption></figure>
+      <figure class='slide'><img src='img/brian-tracy.png' alt='Brian Tracy' draggable='false'><figcaption>Brian Tracy</figcaption></figure>
+      <figure class='slide'><img src='img/tony-robbins.png' alt='Tony Robbins' draggable='false'><figcaption>Tony Robbins</figcaption></figure>
+      <figure class='slide'><img src='img/joe-dispenza.png' alt='Joe Dispenza' draggable='false'><figcaption>Joe Dispenza</figcaption></figure>
+      <figure class='slide'><img src='img/brene-brown.png' alt='Brené Brown' draggable='false'><figcaption>Brené Brown</figcaption></figure>
+      <figure class='slide'><img src='img/simon-sinek.png' alt='Simon Sinek' draggable='false'><figcaption>Simon Sinek</figcaption></figure>
+      <figure class='slide'><img src='img/eric-ries.png' alt='Eric Ries' draggable='false'><figcaption>Eric Ries</figcaption></figure>
+  </div>
 </section>
 
 <section class="central">
@@ -231,6 +222,7 @@
 
 <script>
 (function(){
+  /* Menú */
   var b=document.getElementById('menuBtn'),m=document.getElementById('menu'),ab=document.getElementById('abrirMenu');
   function s(o){
     m.classList.toggle('on',o);
@@ -242,6 +234,64 @@
   b.addEventListener('click',function(){s(!m.classList.contains('on'));});
   ab.addEventListener('click',function(){s(true);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false);});
+
+  /* Ruedo de mentores */
+  var ruedo=document.getElementById('ruedo');
+  if(!ruedo) return;
+  var slides=Array.prototype.slice.call(ruedo.querySelectorAll('.slide'));
+  var N=slides.length, pos=0, dragging=false, moved=0, startX=0, startPos=0, espacio=230;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wrap(d){ d=((d%N)+N)%N; if(d>N/2) d-=N; return d; }
+  function ajustar(){ espacio=Math.min(230, window.innerWidth*0.55); render(); }
+  function render(){
+    slides.forEach(function(el,i){
+      var d=wrap(i-pos), a=Math.abs(d);
+      var x=d*espacio, y=a*16, z=-a*160, ry=-d*34, rz=d*7, sc=1-a*0.1;
+      el.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+ry+'deg) rotateZ('+rz+'deg) scale('+sc+')';
+      el.style.opacity=a<=2.5 ? String(1-a*0.22) : '0';
+      el.style.zIndex=String(100-Math.round(a*10));
+      el.classList.toggle('activo', a<0.5);
+    });
+  }
+  function irA(delta){ pos+=delta; render(); }
+
+  ruedo.addEventListener('pointerdown',function(e){
+    if(e.button!==0 && e.pointerType==='mouse') return;
+    dragging=true; moved=0; startX=e.clientX; startPos=pos;
+    ruedo.classList.add('arrastrando');
+    ruedo.setPointerCapture(e.pointerId);
+  });
+  ruedo.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    var dx=e.clientX-startX; moved=Math.max(moved,Math.abs(dx));
+    pos=startPos-dx/espacio; render();
+  });
+  function soltar(){
+    if(!dragging) return;
+    dragging=false;
+    ruedo.classList.remove('arrastrando');
+    pos=Math.round(pos); render();
+  }
+  ruedo.addEventListener('pointerup',soltar);
+  ruedo.addEventListener('pointercancel',soltar);
+  ruedo.addEventListener('click',function(e){
+    if(moved>5) return;
+    var el=e.target.closest('.slide'); if(!el) return;
+    irA(wrap(slides.indexOf(el)-pos));
+  });
+  ruedo.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){ irA(1); e.preventDefault(); }
+    if(e.key==='ArrowLeft'){ irA(-1); e.preventDefault(); }
+  });
+
+  /* Giro automático: se pausa con el cursor, al arrastrar o si hay menos movimiento */
+  var hover=false, timer=null;
+  function girar(){ if(!hover && !dragging && !document.hidden) irA(1); }
+  if(!reduce){ timer=setInterval(girar,3800); }
+  ruedo.addEventListener('mouseenter',function(){hover=true;});
+  ruedo.addEventListener('mouseleave',function(){hover=false;});
+  window.addEventListener('resize',ajustar);
+  ajustar();
 })();
 </script>
 </body>
