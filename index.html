@@ -170,18 +170,18 @@
     <h2 id="mentores-t">Las mentes más brillantes</h2>
   </div>
 <div class="ruedo" id="ruedo" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Mentores. Arrastrá o usá las flechas para girar.">
-      <figure class='slide'><img src='img/epicteto.png' alt='Epicteto' draggable='false'><figcaption>Epicteto</figcaption></figure>
-      <figure class='slide'><img src='img/marco-aurelio.png' alt='Marco Aurelio' draggable='false'><figcaption>Marco Aurelio</figcaption></figure>
-      <figure class='slide'><img src='img/charlie-munger.png' alt='Charlie Munger' draggable='false'><figcaption>Charlie Munger</figcaption></figure>
-      <figure class='slide'><img src='img/warren-buffett.png' alt='Warren Buffett' draggable='false'><figcaption>Warren Buffett</figcaption></figure>
-      <figure class='slide'><img src='img/jim-rohn.png' alt='Jim Rohn' draggable='false'><figcaption>Jim Rohn</figcaption></figure>
-      <figure class='slide'><img src='img/byron-katie.png' alt='Byron Katie' draggable='false'><figcaption>Byron Katie</figcaption></figure>
-      <figure class='slide'><img src='img/brian-tracy.png' alt='Brian Tracy' draggable='false'><figcaption>Brian Tracy</figcaption></figure>
-      <figure class='slide'><img src='img/tony-robbins.png' alt='Tony Robbins' draggable='false'><figcaption>Tony Robbins</figcaption></figure>
-      <figure class='slide'><img src='img/joe-dispenza.png' alt='Joe Dispenza' draggable='false'><figcaption>Joe Dispenza</figcaption></figure>
-      <figure class='slide'><img src='img/brene-brown.png' alt='Brené Brown' draggable='false'><figcaption>Brené Brown</figcaption></figure>
-      <figure class='slide'><img src='img/simon-sinek.png' alt='Simon Sinek' draggable='false'><figcaption>Simon Sinek</figcaption></figure>
-      <figure class='slide'><img src='img/eric-ries.png' alt='Eric Ries' draggable='false'><figcaption>Eric Ries</figcaption></figure>
+      <figure class='slide' data-href='epicteto.html'><img src='img/epicteto.png' alt='Epicteto' draggable='false'><figcaption>Epicteto</figcaption></figure>
+      <figure class='slide' data-href='marco-aurelio.html'><img src='img/marco-aurelio.png' alt='Marco Aurelio' draggable='false'><figcaption>Marco Aurelio</figcaption></figure>
+      <figure class='slide' data-href='munger.html'><img src='img/charlie-munger.png' alt='Charlie Munger' draggable='false'><figcaption>Charlie Munger</figcaption></figure>
+      <figure class='slide' data-href='buffett.html'><img src='img/warren-buffett.png' alt='Warren Buffett' draggable='false'><figcaption>Warren Buffett</figcaption></figure>
+      <figure class='slide' data-href='rohn.html'><img src='img/jim-rohn.png' alt='Jim Rohn' draggable='false'><figcaption>Jim Rohn</figcaption></figure>
+      <figure class='slide' data-href='katie.html'><img src='img/byron-katie.png' alt='Byron Katie' draggable='false'><figcaption>Byron Katie</figcaption></figure>
+      <figure class='slide' data-href='tracy.html'><img src='img/brian-tracy.png' alt='Brian Tracy' draggable='false'><figcaption>Brian Tracy</figcaption></figure>
+      <figure class='slide' data-href='robbins.html'><img src='img/tony-robbins.png' alt='Tony Robbins' draggable='false'><figcaption>Tony Robbins</figcaption></figure>
+      <figure class='slide' data-href='dispenza.html'><img src='img/joe-dispenza.png' alt='Joe Dispenza' draggable='false'><figcaption>Joe Dispenza</figcaption></figure>
+      <figure class='slide' data-href='brown.html'><img src='img/brene-brown.png' alt='Brené Brown' draggable='false'><figcaption>Brené Brown</figcaption></figure>
+      <figure class='slide' data-href='sinek.html'><img src='img/simon-sinek.png' alt='Simon Sinek' draggable='false'><figcaption>Simon Sinek</figcaption></figure>
+      <figure class='slide' data-href='ries.html'><img src='img/eric-ries.png' alt='Eric Ries' draggable='false'><figcaption>Eric Ries</figcaption></figure>
   </div>
   <div class="indicador" id="indicador" aria-label="Mentores">
     <button class='tick' type='button' aria-label='Ver Epicteto'></button>
@@ -299,6 +299,7 @@
   ruedo.addEventListener('click',function(e){
     if(moved>5) return;
     var el=e.target.closest('.slide'); if(!el) return;
+    if(el.getAttribute('data-href')){ window.location.href=el.getAttribute('data-href'); return; }
     irA(wrap(slides.indexOf(el)-pos));
   });
   ruedo.addEventListener('keydown',function(e){
