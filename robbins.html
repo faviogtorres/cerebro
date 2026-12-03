@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony Robbins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
+  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-top { padding-right: 72px; }
+  .cover h1 { font: 700 clamp(96px, 22vw, 360px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Persona con retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(260px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 60ch; color: #d4d1ca; font-size: 17px; }
+  .cap p + p { margin-top: 14px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dicotomía: dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); background: #161616; }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 16px; line-height: 1.5; }
+  .dicotomia li b { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .dicotomia .si li b { color: var(--bg); opacity: .7; }
+
+  /* Trama decorativa de separación */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 760px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(600px, calc(100% - 84px)); padding: 44px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 14px; }
+  .col-body .sub { font: italic 400 21px/1.3 var(--serif); color: var(--muted); margin: 0 0 20px; }
+  .col-body .et { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 18px 0 6px; }
+  .col-body p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; }
+  .col:nth-child(3) .col-body .sub { color: var(--bg); opacity: .8; }
+  .col:nth-child(3) .col-body p { color: var(--bg); }
+  .col:nth-child(3) .col-body .et { color: var(--bg); opacity: .75; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+  .legado-notas { margin-top: 48px; display: grid; gap: 14px; max-width: 70ch; }
+  .legado-notas p { margin: 0; font-size: 16px; color: #d4d1ca; }
+
+  /* Modal cuadrado */
+  .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 20; }
+  .velo-m[hidden] { display: none; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 18px; }
+  .modal dl { display: grid; gap: 12px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  /* Panel lateral: biblioteca */
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(620px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 40px 56px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .libro { border-top: 1px solid var(--line); }
+  .libro:last-of-type { border-bottom: 1px solid var(--line); }
+  .libro summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 12px; padding: 22px 0; }
+  .libro summary::-webkit-details-marker { display: none; }
+  .libro.sin-num summary { grid-template-columns: 1fr 28px; }
+  .libro summary:hover .tit, .libro summary:focus-visible .tit { color: var(--accent); }
+  .libro summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .libro .num { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: .08em; }
+  .libro .tit { font: 700 24px/1.2 var(--grotesk); letter-spacing: -0.01em; }
+  .libro .tit em { display: block; font: italic 400 19px/1.35 var(--serif); color: var(--muted); margin-top: 6px; }
+  .libro .mas { font: 300 30px/1 var(--grotesk); color: var(--ink); text-align: center; transition: transform .3s ease; }
+  .libro[open] .mas { transform: rotate(45deg); }
+  .libro-c { padding: 0 0 28px 56px; animation: abrirLibro .35s ease; }
+  @keyframes abrirLibro { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .libro-c .et { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 18px 0 6px; }
+  .libro-c p { margin: 0; font-size: 16px; line-height: 1.65; color: #d4d1ca; }
+  .libro-c p + p, .libro-c ul + p { margin-top: 12px; }
+  .libro-c ul { margin: 0; padding: 0 0 0 18px; color: #d4d1ca; font-size: 16px; line-height: 1.65; }
+  .libro-c ul li { margin-bottom: 8px; }
+  .libro-c li b { color: var(--ink); }
+  ol.pasos { list-style: none; counter-reset: paso; margin: 12px 0 14px; padding: 0; }
+  ol.pasos li { counter-increment: paso; position: relative; padding-left: 44px; margin-bottom: 12px; font-size: 16px; line-height: 1.6; color: #d4d1ca; }
+  ol.pasos li::before { content: counter(paso, decimal-leading-zero); position: absolute; left: 0; top: 0; font: 500 12px/1.9 var(--mono); color: var(--accent); letter-spacing: .06em; }
+  .col-body ol.pasos li { color: inherit; }
+  .velo-e { position: fixed; inset: 0; background: rgba(0, 0, 0, .7); z-index: 30; }
+  .velo-e[hidden], .ej[hidden] { display: none; }
+  .ej { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(720px, 94vw); max-height: 88vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 48px 44px 44px; z-index: 31; }
+  .ej h3 { font: 700 clamp(34px, 4.4vw, 52px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 14px 0 22px; }
+  .ej h4 { font: 700 clamp(20px, 2.2vw, 24px)/1.2 var(--grotesk); margin: 34px 0 12px; color: var(--accent); }
+  .ej p, .ej li { font-size: 16px; line-height: 1.65; color: #d4d1ca; }
+  .ej p { margin: 0 0 12px; }
+  .ej ul { padding-left: 20px; margin: 0 0 12px; }
+  .ej ul li { margin-bottom: 8px; }
+  .ej ol.pasos li b { color: var(--ink); }
+  .ej .lead { font: italic 400 22px/1.35 var(--serif); color: var(--muted); margin: 0 0 18px; }
+  .ej .ej-sep { border: 0; border-top: 1px solid var(--line); margin: 36px 0 0; }
+  .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin-top: 26px; border: 1px solid var(--accent); color: var(--accent); padding: 13px 18px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .btn-ej:hover, .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  .modal .rpm p, .modal .rpm li { font-size: 14.5px; line-height: 1.6; color: #d4d1ca; }
+  .modal .rpm p { margin: 0 0 10px; }
+  .modal .rpm h4 { font: 700 19px/1.2 var(--grotesk); color: var(--accent); margin: 20px 0 8px; }
+  .modal .rpm ul { padding-left: 18px; margin: 0 0 10px; }
+  .modal .rpm li { margin-bottom: 6px; }
+  .modal .rpm ol.pasos { margin: 0 0 10px; }
+  .modal .rpm ol.pasos li { font-size: 14.5px; padding-left: 40px; margin-bottom: 8px; }
+  .modal .rpm .btn-ej { margin-top: 18px; }
+  @media (max-width: 860px) { .ej { padding: 40px 22px 32px; } }
+  .tabla-u { overflow-x: auto; margin: 8px 0 8px; }
+  .tabla-u table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; min-width: 760px; }
+  .tabla-u th { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 16px 14px 0; border-bottom: 1px solid var(--line); }
+  .tabla-u td { text-align: left; vertical-align: top; padding: 18px 16px 20px 0; border-top: 1px solid var(--line); color: #d4d1ca; }
+  .tabla-u td:first-child { font-weight: 700; color: var(--ink); }
+  .tabla-u td:last-child { color: var(--ink); }
+  .tabla-u b { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .libro-c { animation: none; } }
+  .panel .nota { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; }
+
+  /* Menú hamburguesa: perfiles de mentores */
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  .menu-idx { display: inline-block; margin-top: 32px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+  .menu-idx:hover, .menu-idx:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+
+  /* Pie */
+  .pie { padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+  .leyenda { display: flex; gap: 22px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .cap { grid-template-columns: 1fr; }
+    .dicotomia { grid-template-columns: 1fr; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 84px; border-left: none; border-top: 1px solid var(--line); transition: height .5s; }
+    .col.open { height: auto; min-height: 340px; flex-grow: 0; }
+    .col-btn { position: relative; height: 84px; width: 100%; flex-direction: row; padding: 0 22px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 18px 22px 26px; }
+    .modal { aspect-ratio: auto; max-height: 86vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
+<li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
+<li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li>
+<li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li>
+<li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li>
+<li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li>
+<li><a class='ml hecho' href='katie.html'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li>
+<li><a class='ml hecho' href='tracy.html'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li>
+<li><a class='ml hecho actual' href='robbins.html' aria-current='page'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
+<li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
+<li><a class='ml hecho' href='brown.html'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
+<li><a class='ml inactiva' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho' href='ries.html'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
+</ul></div></nav>
+
+<div class="wrap">
+
+  <!-- 00 Portada -->
+  <header class="cover">
+    <div class="cover-top mono">
+      <span>Mentor 05 · Cerebro</span>
+      <span>Nace 1960 · Vive</span>
+    </div>
+    <h1><span class="persona" tabindex="0">Tony<figure class="retrato"><img src="img/tony-robbins.png" alt="Tony Robbins"></figure></span><br>Robbins</h1>
+    <div class="cover-bottom">
+      <p class="sub">Cambia el estado antes de cambiar la vida.</p>
+      <p class="mono">D documentado · I interpretación</p>
+    </div>
+  </header>
+
+  <!-- 01 Origen -->
+  <section class="cap">
+    <div class="n">01</div>
+    <div>
+      <h2>Origen</h2>
+      <em>De California a un imperio de seminarios y libros.</em>
+      <p><span class="mono">D</span> Nace el 29 de febrero de 1960 como Anthony J. Mahavoric. Las fuentes difieren sobre el lugar: North Hollywood según Wikipedia y su biografía, Glendora según Britannica. <span class="mono">Fuentes: Wikipedia, Britannica, biografía oficial.</span></p>
+      <p><span class="mono">D</span> Su seminario Unleash the Power Within lo llevó a la atención nacional después de que Oprah Winfrey caminara sobre brasas durante uno de ellos. <span class="mono">Fuente: Leaders.</span></p>
+      <p><span class="mono">D</span> Publica Unlimited Power en 1986 y Awaken the Giant Within en 1991. <span class="mono">Fuentes: Wikipedia, Britannica.</span></p>
+      <p><span class="mono">I</span> Su obra enseña que el cambio empieza en el cuerpo y en la atención, no solo en las ideas.</p>
+    </div>
+  </section>
+
+  <!-- Frase central con panel lateral -->
+  <section class="frase">
+    <p>Donde va el enfoque, <span>fluye la energía.</span></p>
+    <button class="enlace" id="abrirPanel" aria-controls="panel" aria-expanded="false">Bibliografía · 3 etapas <span class="flecha">→</span></button>
+  </section>
+
+  <!-- Dos lados -->
+  <section class="dicotomia">
+    <div class="lado">
+      <div class="bloque no">
+        <div>
+          <p class="mono">Lado 01</p>
+          <h3>Cambiar la idea</h3>
+        </div>
+        <ul>
+          <li><b>Qué es</b>Creer que basta con entender algo para cambiar. <span class="mono">I</span></li>
+          <li><b>Prueba</b>Mucha gente lee y estudia sin que su vida cambie en lo cotidiano. <span class="mono">I</span></li>
+          <li><b>Error común</b>Esperar a tener ganas antes de moverse. <span class="mono">I</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lado">
+      <div class="bloque si">
+        <div>
+          <p class="mono">Lado 02</p>
+          <h3>Cambiar el estado</h3>
+        </div>
+        <ul>
+          <li><b>Qué es</b>Mover el cuerpo y cambiar postura, enfoque y lenguaje para alterar cómo te sientes. <span class="mono">I</span></li>
+          <li><b>Prueba</b>La Tríada del Estado: fisiología, enfoque y lenguaje. <span class="mono">I</span></li>
+          <li><b>Error común</b>Creer que la emoción llega sola. <span class="mono">I</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trama -->
+  <div class="trama" aria-hidden="true"></div>
+
+  <!-- 02 Obras -->
+  <section class="obras">
+    <div class="cap" style="padding:0 0 40px;grid-template-columns:1fr 3fr">
+      <div class="n">02</div>
+      <div><h2>Obras</h2></div>
+    </div>
+    <div class="acordeon" id="acordeon">
+
+      <article class="col open" data-col>
+        <button class="col-btn" aria-expanded="true" aria-controls="obra-1">
+          <span class="col-t">Unlimited Power</span>
+          <span class="mono">1986</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-1">
+          <h4>Unlimited Power</h4>
+          <p class="sub">Unlimited Power: The New Science of Personal Achievement · 1986</p>
+          <span class="et">Qué es</span>
+          <p><span class="mono">D</span> Descrito como un «libro de entrenamiento físico para la mente». Incluye lecciones sobre descubrir tu motivación real, vencer el miedo y las fobias, crear rapport con las personas y recrear el éxito de otros. <span class="mono">Fuente: HubSpot.</span></p>
+          <span class="et">Dato</span>
+          <p><span class="mono">D</span> Es el libro con el que Robbins sienta las bases de su carrera como estratega de vida y negocios. <span class="mono">Fuente: HubSpot.</span></p>
+        </div>
+      </article>
+
+      <article class="col" data-col>
+        <button class="col-btn" aria-expanded="false" aria-controls="obra-2">
+          <span class="col-t">Awaken the Giant Within</span>
+          <span class="mono">1991</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-2" hidden>
+          <h4>Awaken the Giant Within</h4>
+          <p class="sub">Despertando al gigante interior · 1991</p>
+          <span class="et">Subtítulo</span>
+          <p><span class="mono">D</span> Cómo tomar control inmediato de tu destino mental, emocional, físico y financiero. <span class="mono">Fuente: Britannica.</span></p>
+          <span class="et">Método</span>
+          <p><span class="mono">D</span> Usa su técnica «Neuro-Associative Conditioning» para dar a sus lectores herramientas de desarrollo personal. <span class="mono">Fuente: The Famous People.</span></p>
+          <span class="et">Idea central</span>
+          <p><span class="mono">I</span> Un cambio duradero nace de decisiones repetidas, no de un momento de inspiración.</p>
+        </div>
+      </article>
+
+      <article class="col" data-col>
+        <button class="col-btn" aria-expanded="false" aria-controls="obra-3">
+          <span class="col-t">Money: Master the Game</span>
+          <span class="mono">2014</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-3" hidden>
+          <h4>Money: Master the Game</h4>
+          <p class="sub">7 pasos simples hacia la libertad financiera · 2014</p>
+          <span class="et">Dato editorial</span>
+          <p><span class="mono">D</span> Publicado en 2014 por Simon &amp; Schuster. <span class="mono">Fuente: Wikipedia.</span></p>
+          <span class="et">Donación</span>
+          <p><span class="mono">D</span> Donó las ganancias del libro, junto con una donación personal, a Feeding America para dar comidas a personas necesitadas. <span class="mono">Fuente: Wikipedia.</span></p>
+          <span class="et">Relacionado</span>
+          <p><span class="mono">D</span> Co-escribió con Peter Mallouk <i>Unshakeable</i> (2017). <span class="mono">Fuente: Wikipedia.</span></p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 03 Marcos clave -->
+  <section class="leyes">
+    <div class="cap" style="padding:0 0 40px;grid-template-columns:1fr 3fr">
+      <div class="n">03</div>
+      <div><h2>Marcos clave</h2></div>
+    </div>
+    <div style="margin-left:calc(25% + 24px);max-width:900px;padding-bottom:40px">
+      <p class="mono" style="margin-bottom:8px">Marcos clave de su sistema</p>
+<details class="libro"><summary><span class="num">01</span><span class="tit">La Tríada del Estado</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Robbins parte de que no respondes al mundo de forma objetiva, sino desde tu estado interno. Ese estado se apoya en tres vértices que se retroalimentan de inmediato.</p><span class="et">Los tres vértices</span><ul><li><b>Fisiología:</b> postura, respiración, tensión muscular, velocidad de movimiento y tono de voz. Es la vía más rápida para cambiar de estado, porque actúa sobre el cuerpo antes de que intervenga el razonamiento.</li><li><b>Enfoque:</b> el punto exacto donde pones la atención. Decide qué señales se amplifican y cuáles quedan en segundo plano.</li><li><b>Lenguaje:</b> las palabras con que te narras lo que ocurre. Frases absolutas o dramáticas («siempre pasa lo mismo», «no hay salida») estrechan las opciones; palabras precisas y operativas abren alternativas.</li></ul><span class="et">Prácticos</span><ul><li><b>Pausa de 60 segundos</b> ante frustración, cansancio o indecisión: ponte de pie, endereza la columna, haz cinco respiraciones lentas y cambia «¿Por qué me cuesta tanto?» por «¿Qué necesito ajustar ahora para avanzar?».</li><li><b>Corte de un minuto</b> al arrancar un bloque de trabajo con pesadez o irritación: cambia de posición, suelta los hombros, haz cuatro exhalaciones más largas que las inhalaciones y pregúntate «¿Cuál es el paso más simple para destrabar esto ahora?».</li></ul><span class="et">Preguntas profundas</span><ul><li>¿Qué suele caer primero cuando mi estado baja o se vuelve reactivo: mi energía física, hacia dónde miro o cómo me hablo?</li></ul></div></details>
+<details class="libro"><summary><span class="num">02</span><span class="tit">«Donde va el enfoque, fluye la energía»</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>La mente recibe mucha más información de la que puede atender. El foco consciente funciona como un haz de luz: lo que ilumina cobra relieve y moviliza atención, memoria, creatividad o tensión.</p><p>Si el haz está en lo que falta, en los obstáculos o en lo que amenaza, la energía se gasta en fricción, defensa o rumiación. Si está en el resultado buscado, en lo que sí funciona o en la siguiente palanca, la energía se orienta a construir.</p><span class="et">Práctico</span><p>En una hoja dividida en dos, anota a la izquierda los hechos y trabas reales, sin adornos, y a la derecha tres acciones o soluciones posibles. Dedica el doble de tiempo a la columna derecha.</p><span class="et">Preguntas profundas</span><ul><li>En mis momentos de mayor desgaste, ¿estoy invirtiendo más energía en analizar lo que falla o en diseñar el siguiente movimiento?</li><li>Cuando siento que avanzo poco aunque estoy ocupado, ¿dónde está la mayor parte de mi foco: en el problema o en la solución?</li></ul></div></details>
+<details class="libro"><summary><span class="num">03</span><span class="tit">Programación Neurolingüística (PNL)</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Robbins usa herramientas de PNL para intervenir en la estructura de la experiencia (cómo codificas imágenes, sonidos, sensaciones y significados), no solo en el contenido superficial del pensamiento.</p><span class="et">Herramientas</span><ul><li><b>Anclajes:</b> vincular de forma repetida un disparador físico o sensorial (un gesto, una postura, una palabra o una pieza musical) con un estado emocional nítido, para activarlo después a voluntad.</li><li><b>Reencuadres:</b> mantener los hechos sobre la mesa y explorar qué otro sentido, aprendizaje o función puede tener lo ocurrido.</li><li><b>Ensayo futuro:</b> representar de antemano una situación exigente o una decisión, y ensayar la claridad y la respuesta que quieres dar.</li></ul><span class="et">Práctico</span><p>Antes de una reunión clave o una conversación delicada, dedica dos minutos a un ensayo futuro: imagina la escena completa, visualiza cómo respondes con calma ante un imprevisto y define un gesto o una frase breve como ancla para volver a tu centro.</p><span class="et">Preguntas profundas</span><ul><li>¿Qué anclas automáticas me llevan hoy a un estado que no quiero?</li><li>¿Qué estímulos diarios (una notificación, una objeción, un error, un cambio de planes) disparan en mí una reacción que hoy no elijo conscientemente?</li></ul></div></details>
+<details class="libro"><summary><span class="num">04</span><span class="tit">Las Seis Necesidades Humanas</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Robbins sostiene que el comportamiento está impulsado por seis necesidades, organizadas en dos niveles.</p><span class="et">De la personalidad (regulación diaria)</span><ul><li><b>Certeza:</b> seguridad, previsibilidad y control; evitar el dolor y lo desconocido.</li><li><b>Variedad:</b> novedad, cambio y estímulo; romper la monotonía.</li><li><b>Importancia:</b> sentirte único, valorado, reconocido o capaz.</li><li><b>Conexión y amor:</b> cercanía, pertenencia y vínculo con otros y contigo mismo.</li></ul><span class="et">Del espíritu (expansión y sentido)</span><ul><li><b>Crecimiento:</b> sentir que aprendes, superas límites y amplías tu capacidad.</li><li><b>Contribución:</b> dar, aportar o generar valor más allá de ti mismo.</li></ul><p>El nudo del modelo: un mismo hábito puede cubrir varias necesidades a la vez. Distraerse o postergar puede dar variedad inmediata o certeza frente al miedo a fallar, a costa del crecimiento.</p><span class="et">Prácticos</span><ul><li>Elige un hábito que te impulse y otro que te frene, y pregúntate qué necesidades de las seis cubre cada uno.</li><li>Diseña una forma sana de cubrir esas mismas necesidades sin pagar el costo del hábito limitante.</li></ul><span class="et">Preguntas profundas</span><ul><li>¿Qué necesidad pesa más en mis decisiones cotidianas?</li><li>¿En qué momentos dejo en segundo plano el crecimiento o la contribución por sostener certeza o variedad?</li></ul></div></details>
+<details class="libro"><summary><span class="num">05</span><span class="tit">Método RPM</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Es un marco de planificación que reemplaza las listas planas de pendientes por claridad de destino, fuerza motriz y ejecución enfocada.</p><span class="et">Componentes</span><ul><li><b>Resultado:</b> qué quieres conseguir, en positivo y de forma concreta. Pregunta de control: ¿cómo sabré que está cumplido?</li><li><b>Propósito:</b> por qué importa para ti ahora. Es el motor que sostiene el esfuerzo cuando aparece la resistencia.</li><li><b>Plan de Acción Masiva:</b> acciones, pruebas, conversaciones y pasos concretos, ordenados por impacto.</li></ul><span class="et">Práctico</span><p>Toma un proyecto que tengas entre manos y escríbelo en tres bloques. Plantilla: R: [resultado concreto que quiero ver]. P: [mis tres razones profundas]. M: [acciones clave para esta semana, empezando por la más decisiva].</p><span class="et">Preguntas profundas</span><ul><li>¿Qué objetivo no avanza porque tiene un resultado claro, pero le falta un propósito lo bastante vivo?</li><li>¿Qué proyecto tengo a medias porque tengo claro el qué o el cómo, pero no un para qué lo bastante fuerte?</li></ul></div></details>
+    </div>
+      </section>
+
+  <!-- 04 Unificación -->
+  <section class="leyes">
+    <div class="cap" style="padding:0 0 40px;grid-template-columns:1fr 3fr">
+      <div class="n">04</div>
+      <div><h2>Unificación</h2><em>Brian Tracy y Tony Robbins</em></div>
+    </div>
+    <div style="margin-left:calc(25% + 24px);padding-bottom:96px">
+<p>Unificar los sistemas de Tracy y Robbins funciona mejor cuando ves dónde se complementan. Robbins te da el motor emocional, el estado y la dirección estratégica (Tríada, 6 Necesidades, PNL y RPM). Tracy te da la ingeniería de ejecución, la claridad de metas y la disciplina diaria (Leyes Mentales, 12 Pasos de Metas, «Tráguese ese sapo» y priorización por impacto).</p><h4>1. Cómo encajan ambos sistemas</h4><div class="tabla-u"><table>
+<thead><tr><th>Dimensión</th><th>Tony Robbins (Estado y Dirección)</th><th>Brian Tracy (Estructura y Ejecución)</th><th>Sistema unificado</th></tr></thead>
+<tbody>
+<tr><td>Punto de partida</td><td><b>Tríada del Estado</b> (fisiología, enfoque, lenguaje) y <b>6 Necesidades</b>.</td><td><b>Leyes Mentales</b> (control, causa y efecto, creencia) y claridad de valores.</td><td>Primero regulas tu estado y compruebas si la meta honra tus valores; luego ordenas el plan con lógica.</td></tr>
+<tr><td>Definición de metas</td><td><b>RPM</b>: Resultado en positivo + Propósito fuerte + Plan de Acción Masiva.</td><td><b>12 Pasos de Metas</b> (deseo, creencia realista, escribir, beneficios, plazos, obstáculos, plan, visualización).</td><td>Usas el <b>Propósito</b> y las <b>6 Necesidades</b> de Robbins para que la meta te mueva, y los pasos de Tracy para volverla medible y realizable.</td></tr>
+<tr><td>Ejecución diaria</td><td><b>CANI</b> (mejora continua) y microacciones alineadas al estado.</td><td>El <b>«sapo»</b> (tarea de mayor impacto o dificultad primero), listas <b>ABCDE</b> y revisión diaria.</td><td>Empiezas el día ajustando estado y enfoque, y ejecutas primero el «sapo» que más te acerca al Resultado RPM.</td></tr>
+<tr><td>Fricción y bloqueos</td><td>Reencuadre, anclajes, revisión de reglas rígidas y palanca dolor/placer.</td><td>Diagnóstico de punto de partida, listar obstáculos por escrito y flexibilidad en el método.</td><td>Si te trabas por emoción o regla interna, editas el estado o la creencia; si te trabas por método o falta de datos, ajustas el plan.</td></tr>
+</tbody></table></div><h4>2. Rutina unificada en 4 pasos</h4><ol class="pasos"><li><b>Ajustar estado y foco (Robbins).</b> Haz un breve reset físico y de atención (postura, respiración, foco en lo que buscas y lenguaje preciso) para salir del piloto automático.</li><li><b>Alinear Resultado y Propósito (Robbins + Tracy).</b> Define el resultado concreto con fecha límite y escribe por qué importa de verdad para ti. Une el Propósito de Robbins con el deseo y los beneficios de Tracy.</li><li><b>Mapear obstáculos y plan ordenado (Tracy + Robbins).</b> Anota las trabas reales, los recursos que faltan y los pasos en orden de prioridad, revisando si alguna regla interna o necesidad en conflicto te frena.</li><li><b>Ejecutar el «sapo» del día (Tracy).</b> Elige la tarea de mayor valor dentro de tu Plan de Acción Masiva y hazla en un bloque enfocado antes de dispersarte en tareas menores.</li></ol><h4>3. Práctico y preguntas para aplicar la unificación</h4><p>Toma un proyecto que tengas abierto esta semana y escribe en una hoja:</p><ol class="pasos"><li>Tu Resultado, con fecha.</li><li>Tus 2 razones principales para hacerlo ahora.</li><li>El mayor obstáculo o freno interno actual.</li><li>El «sapo»: la acción más decisiva que vas a completar primero hoy.</li></ol><p><b>Preguntas de síntesis</b></p><ul><li>¿Qué parte de mis metas tiene buen plan técnico (Tracy) pero me falta energía emocional o sentido claro (Robbins)?</li><li>¿Dónde tengo mucha intención o entusiasmo (Robbins) pero me falta orden, plazos o priorización diaria para cerrarlo (Tracy)?</li></ul>    </div>
+  </section>
+
+  <!-- 05 Legado -->
+  <section class="legado">
+    <div class="cap" style="padding:0 0 48px;grid-template-columns:1fr 3fr">
+      <div class="n">05</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Tony</span>
+      <span class="serif">Robbins</span>
+    </div>
+    <button class="lect-btn" id="abrirModal" aria-expanded="false" aria-controls="modal" style="margin-top:36px">
+      Lectura moderna <span class="etiqueta">Método RPM</span>
+      <svg class="lect-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+    </button>
+    <div class="legado-notas">
+      <p><span class="mono">D</span> Según Leaders, sus libros han vendido unos 15 millones de copias. <span class="mono">Fuente: Leaders.</span></p>
+      <p><span class="mono">D</span> Según su biografía oficial, cuatro de sus libros fueron #1 en The New York Times: Money, Unshakeable, Life Force y The Holy Grail of Investing. <span class="mono">Fuente: biografía oficial.</span></p>
+      <p><span class="mono">I</span> Su legado práctico: estado, enfoque y acción repetida como base del cambio.</p>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <span class="mono">Súper cerebro · Mentor 05 de 12</span>
+    <div class="leyenda mono">
+      <span>D documentado</span>
+      <span>I interpretación</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Panel lateral: bibliografía -->
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Bibliografía de Tony Robbins">
+  <button class="cerrar" id="cerrarPanel" aria-label="Cerrar">Cerrar ×</button>
+  <h3>Bibliografía</h3>
+  <p class="serif">Tres etapas · 10 libros publicados</p>
+<p class="mono" style="margin:36px 0 4px;color:var(--accent)">Etapa 1 · Desarrollo personal, PNL y conducta (1986–1997)</p>
+<details class="libro sin-num"><summary><span class="tit">Poder sin límites<em>Unlimited Power · 1986 · Su primer libro. Modelado de excelencia, PNL, fisiología del estado y claves para eliminar fobias y creencias limitantes.</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><span class="et">Arquitectura</span><ul><li><b>Fórmula del éxito en 4 pasos:<ol class="pasos"><li></b></li><li>Define el resultado</li><li>Actúa: toma acción masiva; el conocimiento sin ejecución no tiene poder</li><li>Agudeza sensorial: observa con atención qué resultados reales están dando tus acciones</li><li>Flexibilidad: si algo no funciona, cambia el enfoque hasta conseguir el resultado</li></ol></li><li><b>Modelado de excelencia:</b> si alguien obtiene un resultado de manera consistente, puedes replicar sus patrones copiando tres elementos en orden: su sistema de creencias, su sintaxis mental (cómo ordena sus pensamientos) y su fisiología.</li><li><b>Las 7 «mentiras» potenciadoras:</b> no son verdades científicas absolutas, sino marcos útiles que producen mejores resultados que el derrotismo:<ol class="pasos"><li>Todo sucede por una razón y un propósito que me sirve</li><li>No hay fracasos, solo resultados</li><li>Asumo responsabilidad total por todo lo que ocurre en mi vida</li><li>No necesito entenderlo todo para poder usarlo</li><li>Las personas son mi mayor recurso</li><li>El trabajo es juego</li><li>No hay éxito duradero sin compromiso</li></ol></li><li><b>Submodalidades:</b> tu cerebro no almacena hechos puros, sino interpretaciones sensoriales («el mapa no es el territorio»). Un recuerdo se vuelve doloroso o motivador según sus cualidades internas: tamaño, brillo, color, distancia, movimiento o volumen de voz interna.</li><li><b>Sistemas representacionales y rapport:</b> el canal visual habla rápido y usa metáforas de imagen; el auditivo cuida palabras y tono; el kinestésico habla más pausado y se guía por sensaciones. Entrar en sintonía consiste en acompasar sutilmente postura, respiración y canal del otro antes de guiar la conversación.</li><li><b>Energía física:</b> respiración profunda (ritmo 1-4-2) e higiene alimentaria. Sostiene que la claridad mental depende del estado biológico.</li><li><b>Las 5 claves para la riqueza y la felicidad:</b> manejar la frustración, el rechazo, la presión financiera y la complacencia (no dormirse en los logros), y dar siempre más valor del que esperas recibir.</li></ul><span class="et">Herramientas</span><ul><li><b>Reencuadre de contenido:</b> cambiar el significado de un hecho. Pasar de «perdí un cliente» a «me mostró una falla en mi propuesta que hoy puedo corregir».</li><li><b>Reencuadre de contexto:</b> preguntarte «¿En qué situación esta conducta sería una ventaja?». Por ejemplo, ver la terquedad como persistencia bajo presión.</li><li><b>Técnica del Swish:</b> toma una imagen que te genera ansiedad, hazla en blanco y negro, achícala y aléjala hasta que pierda fuerza. Al mismo tiempo, trae al frente una imagen grande, luminosa y en movimiento de ti resolviendo la situación con calma.</li><li><b>Calibración de estado por fisiología:</b> ante duda o cansancio, adopta durante 2 minutos la postura, la respiración y la expresión que tendrías en tu mejor momento de seguridad.</li><li><b>Creación de anclajes:</b> elige un estado (calma, enfoque o determinación), revívelo con intensidad y, en el pico de la emoción, haz un gesto físico único, como presionar dos dedos. Repítelo varias veces para asociarlo.</li><li><b>Jerarquía de valores:</b> escribe tus 5 valores principales en orden y revisa si chocan entre sí, por ejemplo querer libertad pero valorar por encima la aprobación ajena.</li></ul><span class="et">Preguntas de estudio</span><ul><li>¿En qué área de mi vida avanzo «con el freno de mano puesto» porque mis metas conscientes chocan con una creencia inconsciente?</li><li>¿Qué significado automático le doy a mi mayor problema actual, y cómo cambiaría mi conducta si aplicara «no hay fracasos, solo resultados»?</li><li>¿Qué dos valores míos están hoy en conflicto silencioso y me generan desgaste o indecisión?</li><li>Si tuviera que modelar a alguien que ya domina lo que busco, ¿qué hace diferente en su mentalidad, su rutina y su energía física?</li><li>¿Dónde le pido a la vida un «precio bajo» por miedo al rechazo o a la frustración?</li></ul><span class="et">Vigencia</span><p><b>Lo más vigente:</b> el vínculo entre cuerpo y estado emocional, la agudeza sensorial para ajustar planes sobre la marcha, la congruencia de valores y el foco en aportar valor antes de pedir.</p><p><b>Con filtro:</b> algunas afirmaciones tempranas de la PNL clásica, como leer pensamientos solo por el movimiento de los ojos o prometer curas instantáneas de fobias, carecen de respaldo científico sólido. Funcionan mejor como metáforas de observación que como reglas rígidas. Sus consejos nutricionales de 1986 responden a tendencias de esa época, no a la ciencia actual.</p><button class="btn-ej" id="abrirEj" aria-controls="ej" aria-expanded="false">Ejercicio práctico guiado →</button></div></details>
+<details class="libro sin-num"><summary><span class="tit">Despertando al gigante interior<em>Awaken the Giant Within · 1991 · Su obra más influyente</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><span class="et">Arquitectura y pilares conceptuales</span><ul><li><b>El poder de las decisiones:</b> tu destino se moldea en los momentos de decisión, no en las condiciones externas. Cambia tres decisiones clave: en qué enfocarte, qué significan las cosas para ti y qué vas a hacer para crear el resultado deseado.</li><li><b>Las Seis Necesidades Humanas:</b> toda conducta busca cubrir certeza, variedad, importancia y conexión/amor (necesidades de la personalidad), además de crecimiento y contribución (necesidades del espíritu). Un hábito persistente suele cumplir varias necesidades a la vez, por eso cuesta cambiarlo hasta encontrar formas más sanas de cubrirlas.</li><li><b>Sistema de creencias y preguntas fundamentales:</b> las creencias limitantes operan como generalizaciones rígidas sobre lo que es posible o imposible. Las preguntas que repites a diario dirigen tu foco y determinan qué respuestas encuentra tu mente.</li><li><b>Las cinco áreas de dominio:</b> el cambio personal se organiza en cinco frentes: dominio emocional, dominio físico, dominio de las relaciones, dominio financiero y dominio del tiempo.</li><li><b>Reglas y valores personales:</b> las reglas definen qué tiene que pasar para que te sientas bien o mal; los valores ordenan lo que más importa. Cuando las reglas se vuelven demasiado exigentes o rígidas, generan tensión y frustración constante.</li></ul><span class="et">Herramientas y prácticos clave</span><ul><li><b>La decisión inmediata:</b> elige una decisión postergada durante meses en trabajo, finanzas, salud o relaciones. Escríbela hoy, asume su costo inicial y da el primer paso concreto en las próximas 24 horas.</li><li><b>Mapeo de las Seis Necesidades:</b> toma un hábito que te frene (postergar, distraerte o sobreexigirte) y anota qué necesidades cumple. Diseña luego dos alternativas saludables que cubran esas mismas necesidades sin el efecto secundario negativo.</li><li><b>Revisión de reglas exigentes:</b> anota qué condiciones te exiges para sentir paz o aprobación («todo tiene que salir perfecto», «tengo que resolverlo solo»). Suaviza o redefine las que solo te generan desgaste.</li><li><b>Interrupción de patrón emocional:</b> cuando aparezca rabia, ansiedad o bloqueo, corta el ciclo con un cambio brusco de fisiología, foco o humor, y formula una pregunta de acción: «¿Qué puedo hacer ahora mismo para mejorar esto?».</li><li><b>Plan de acción de 10 días:</b> aplica durante diez días seguidos un compromiso de dominio emocional y de lenguaje, y observa qué cambia en tu energía, tus reacciones y tu claridad.</li></ul><span class="et">Preguntas de estudio</span><ul><li>¿Qué decisión importante llevo tiempo evitando tomar, y cuánto me cuesta en energía y oportunidades seguir postergándola?</li><li>¿Qué necesidad humana alimenta hoy una conducta que sé que no me conviene a largo plazo?</li><li>¿Cuáles son las reglas invisibles que me impongo para sentirme válido, seguro o en control, y cuáles me resultan demasiado rígidas?</li><li>¿En cuál de las cinco áreas de dominio (emocional, físico, relaciones, finanzas o tiempo) necesito una intervención más clara ahora mismo?</li><li>¿Qué pregunta automática me hago bajo presión que tiende a encoger mis opciones en lugar de abrirlas?</li></ul><span class="et">Vigencia</span><p><b>Lo más vigente:</b> el énfasis en la toma de decisiones consciente, el mapa de las seis necesidades para entender motivaciones en conflicto y la revisión de reglas internas siguen siendo marcos útiles para el autoconocimiento y la acción.</p><p><b>Con filtro:</b> como en <i>Poder sin límites</i>, su tono es enfático y prescriptivo. Algunas ideas sobre reprogramación rápida o condicionamiento requieren matices cuando se aplican a procesos emocionales complejos o a contextos sociales y económicos cambiantes.</p><button class="btn-ej" id="abrirEj2" aria-controls="ej2" aria-expanded="false">Ejercicio práctico guiado →</button></div></details>
+<details class="libro sin-num"><summary><span class="tit">Giant Steps<em>Giant Steps: Small Changes to Make a Big Difference · 1994 · 365 reflexiones y microacciones</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><span class="et">Arquitectura y pilares conceptuales</span><ul><li><b>Filosofía CANI (Constant And Never-ending Improvement):</b> los cambios duraderos no vienen de esfuerzos heroicos aislados, sino de mejorar de forma constante y acumulativa un 1 % cada día en tus estándares, hábitos y enfoque.</li><li><b>Microdecisiones y destino:</b> las grandes transformaciones son la suma de decisiones mínimas repetidas a diario: qué lees, cómo te hablas, cómo reaccionas ante un imprevisto y en qué inviertes tus primeros minutos del día.</li><li><b>La palanca de dolor y placer:</b> todo comportamiento está gobernado por la necesidad de evitar dolor o ganar placer. Postergas un cambio cuando asocias más dolor al esfuerzo que a quedarte como estás; actúas cuando inviertes esa asociación.</li><li><b>Vocabulario transformacional:</b> las palabras con que etiquetas tus emociones regulan su intensidad. Cambiar expresiones extremas («estoy destruido», «esto es un desastre») por términos más suaves («estoy un poco cansado», «tengo un desafío por resolver») reduce la respuesta fisiológica de estrés.</li><li><b>Preguntas que dirigen la mente:</b> tu cerebro responde de forma automática a las preguntas que le haces. «¿Por qué siempre me pasa esto?» busca excusas; «¿Qué puedo aprender de esto y cómo lo aprovecho hoy?» busca soluciones.</li></ul><span class="et">Herramientas y prácticos clave</span><h4>Preguntas matutinas de poder</h4><p>Al despertar, responde por escrito o en voz alta:</p><ol class="pasos"><li>¿De qué estoy feliz o agradecido en mi vida ahora mismo?</li><li>¿Qué me entusiasma hoy?</li><li>¿De qué me siento orgulloso hoy?</li><li>¿Con qué estoy comprometido hoy?</li></ol><h4>Preguntas nocturnas de cierre</h4><p>Antes de dormir, revisa tu día con tres preguntas:</p><ol class="pasos"><li>¿Qué aporté o di hoy?</li><li>¿Qué aprendí hoy?</li><li>¿Cómo sumó este día a la calidad de mi vida o como inversión para el futuro?</li></ol><h4>Inversión de la palanca dolor/placer</h4><p>Toma una acción que vienes postergando y escribe en dos columnas:</p><ol class="pasos"><li>¿Qué me va a costar en 1, 3 y 5 años si no cambio esto hoy?</li><li>¿Qué beneficios concretos ganaré si empiezo hoy mismo?</li></ol><span class="et">Otras prácticas</span><ul><li><b>Dieta de vocabulario de 7 días:</b> elige las tres palabras con mayor carga negativa que sueles usar bajo presión y reemplázalas durante una semana por expresiones más neutras y operativas.</li><li><b>Microacción diaria de 5 minutos:</b> define un hábito mínimo (leer, ordenar una idea, moverte o avanzar en un proyecto) que puedas cumplir incluso en tus días más ocupados, para mantener viva la inercia.</li></ul><span class="et">Preguntas de estudio</span><ul><li>¿Qué microacción diaria de 5 a 10 minutos, sostenida durante todo un año, cambiaría por completo mis resultados actuales?</li><li>¿En qué área espero un «gran salto» o el momento ideal, en lugar de aplicar mejora continua hoy mismo?</li><li>¿Qué cambio sigo postergando porque asocié más incomodidad al proceso que costo a la inacción?</li><li>¿Cuáles son las tres palabras habituales de mi diálogo interno que amplifican mi tensión sin ayudarme a resolver nada?</li><li>¿Qué pasaría con mi enfoque diario si empezara cada mañana respondiendo por qué estoy agradecido y con qué me comprometo?</li></ul><span class="et">Vigencia</span><p><b>Con filtro:</b> al ser un libro de formato diario (una página por día), es repetitivo por diseño y carece de la profundidad estructural de <i>Despertando al gigante interior</i>. No está pensado para leerse de corrido, sino como bitácora de práctica cotidiana.</p><button class="btn-ej" id="abrirGs1" aria-controls="gs1" aria-expanded="false">Mapa de los 12 meses →</button> <button class="btn-ej" id="abrirGs2" aria-controls="gs2" aria-expanded="false" style="margin-left:10px">Reflexiones y microacciones →</button></div></details>
+<p class="mono" style="margin:36px 0 4px;color:var(--accent)">Etapa 2 · Finanzas e inversiones (2014–2024)</p>
+<details class="libro sin-num"><summary><span class="tit">Dinero: domina el juego<em>MONEY: Master the Game · 2014</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><span class="et">Arquitectura y pilares conceptuales</span><ul><li><b>De consumidor a propietario:</b> la libertad financiera empieza cuando dejas de intercambiar solo tiempo por dinero y destinas un porcentaje fijo de cada ingreso a construir un fondo que trabaje para ti mediante el interés compuesto.</li><li><b>Desmontar los mitos de Wall Street:</b> la mayoría de los fondos de gestión activa no superan al mercado a largo plazo después de cobrar comisiones. Destaca el rol del fiduciario, el asesor obligado legalmente a actuar en tu interés, a diferencia del corredor tradicional, y el impacto silencioso de las comisiones anuales sobre tu retiro.</li></ul><span class="et">Los 5 niveles de metas financieras</span><ol class="pasos"><li><b>Seguridad financiera:</b> cubrir gastos básicos (vivienda, comida, servicios, transporte, seguros) sin trabajar.</li><li><b>Vitalidad financiera:</b> cubrir gastos básicos más la mitad de tus gastos de ocio y estilo de vida.</li><li><b>Independencia financiera:</b> cubrir el 100 % de tu estilo de vida actual con rentas pasivas.</li><li><b>Libertad financiera:</b> cubrir tu estilo de vida actual más dos o tres metas grandes extra.</li><li><b>Libertad financiera absoluta:</b> tener capital suficiente para hacer prácticamente lo que elijas sin restricción económica.</li></ol><span class="et">Los tres cubos de asignación de activos</span><ul><li><b>Cubo de Seguridad:</b> activos conservadores que protegen el capital que no puedes permitirte perder (liquidez, bonos soberanos o instrumentos estables).</li><li><b>Cubo de Riesgo y Crecimiento:</b> activos con mayor potencial de apreciación a largo plazo (acciones, fondos indexados amplios, bienes raíces).</li><li><b>Cubo de Sueños:</b> dinero para disfrutar experiencias hoy o cumplir metas puntuales sin desarmar tu inversión principal.</li></ul><span class="et">Cartera «All Seasons» (Todas las Estaciones)</span><p>Basada en la entrevista con Ray Dalio, busca equilibrar el portafolio para resistir cuatro entornos económicos (inflación alta, deflación, crecimiento y recesión). Combina acciones, bonos a largo y mediano plazo, oro y materias primas, con rebalanceo periódico.</p><span class="et">Los 4 principios de los grandes inversores</span><p>Según las entrevistas del libro, quienes dominan el juego comparten cuatro reglas:</p><ol class="pasos"><li><b>No perder dinero:</b> protección ante caídas fuertes.</li><li><b>Buscar riesgo y recompensa asimétricos:</b> poco riesgo de pérdida frente a alto potencial de ganancia.</li><li><b>Anticipar crisis y diversificar.</b></li><li><b>Nunca dejar de aprender ni de aportar.</b></li></ol><span class="et">Herramientas y prácticos clave</span><ul><li><b>Automatización de «págate a ti mismo primero»:</b> define un porcentaje fijo de tus ingresos (por ejemplo, 10 % o 15 %) que se separe automáticamente apenas cobras, antes de pagar gastos corrientes.</li><li><b>Auditoría de comisiones:</b> revisa cada cuenta, fondo o producto que tengas y calcula cuánto pagas al año en comisiones de gestión, custodia o mantenimiento.</li><li><b>Cálculo de tus 5 números financieros:</b> suma tus gastos mensuales esenciales y multiplícalos por 12 para obtener tu gasto anual básico. Luego calcula cuánto capital necesitarías generar al año para cubrir cada uno de los 5 niveles.</li><li><b>Diseño de tus tres cubos y rebalanceo:</b> asigna porcentajes claros entre Seguridad, Crecimiento y Sueños según tu horizonte y tolerancia al riesgo, y fija una fecha semestral o anual para rebalancear cuando un cubo crezca o caiga de más.</li></ul><span class="et">Preguntas de estudio</span><ul><li>¿Qué porcentaje de mis ingresos actuales se queda como capital invertido y qué porcentaje se va directamente al consumo inmediato?</li><li>¿Cuál es el número exacto de ingresos pasivos anuales que me daría seguridad financiera (cubrir lo esencial) y cuánto me daría independencia financiera?</li><li>Si mañana cayera un 30 % el mercado o hubiera un cambio brusco en la economía, ¿qué parte de mi patrimonio estaría protegida en mi Cubo de Seguridad?</li><li>¿Qué costos o comisiones silenciosas pago hoy por falta de revisión en mis cuentas, suscripciones o inversiones?</li><li>¿Qué significa para mí «dominar el juego del dinero» más allá de acumular cifras: tiempo libre, tranquilidad, proyectos propios o capacidad de ayudar?</li></ul><span class="et">Vigencia</span><p><b>Con filtro:</b> el libro está escrito desde la estructura fiscal, bancaria y de seguros de Estados Unidos (planes 401k, Roth IRA, seguros de renta vitalicia estadounidenses). Además, la cartera All Seasons de Dalio sufrió caídas importantes en ciclos recientes de suba acelerada de tasas de interés, como 2022. Conviene tomarla como marco conceptual de diversificación, no como receta fija sin adaptar a tu país y contexto.</p></div></details>
+<details class="libro sin-num"><summary><span class="tit">Inquebrantable<em>Unshakeable · 2017 · Coescrito con Peter Mallouk</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><span class="et">Arquitectura y pilares conceptuales</span><ul><li><b>Las correcciones son parte del juego:</b> las caídas y los mercados bajistas ocurren con regularidad, así que no hace falta entrar en pánico cuando bajan las cotizaciones.</li><li><b>Las emociones erosionan el rendimiento:</b> el miedo suele empujar a vender barato tras una caída, mientras que la euforia lleva a comprar caro cuando todo sube.</li><li><b>El peso de las comisiones:</b> los costos anuales altos se acumulan y restan rentabilidad a largo plazo, por lo que los instrumentos de bajo costo importan mucho.</li><li><b>Fiduciario frente a vendedor:</b> conviene distinguir entre quien tiene la obligación legal de actuar en tu mejor interés y quien cobra comisiones por colocar ciertos productos.</li><li><b>Riqueza con propósito:</b> el libro vincula la disciplina financiera con cuidar a tu familia y aportar valor a los demás.</li></ul><span class="et">Herramientas y prácticos clave</span><ul><li><b>Reglas por escrito ante tormentas:</b> define de antemano cómo vas a actuar frente a una caída del 20 % o 30 %, para no decidir en caliente.</li><li><b>Auditoría de costos:</b> anota qué comisión anual cobra cada cuenta o fondo que usas, tanto en porcentaje como en dinero.</li><li><b>Diversificación real:</b> reparte el riesgo entre distintos activos, sectores y regiones, en lugar de concentrarlo en una sola apuesta.</li><li><b>Constancia en el tiempo:</b> mantén tu plan de aportes y revisión periódica, en vez de entrar y salir del mercado por ruido de corto plazo.</li></ul><span class="et">Preguntas de estudio</span><ul><li>¿Qué cambia en tu cuerpo y en tu foco cuando ves una baja fuerte en tus ahorros o inversiones?</li><li>¿Qué decisiones de dinero tomas hoy para evitar una pérdida rápida, en vez de sostener un plan de largo plazo?</li><li>¿Qué comisiones o fricciones ocultas están frenando tu progreso sin que las revises?</li><li>¿Cómo puedes adaptar estos principios de calma y diversificación a las reglas, la inflación y las herramientas de tu propio país?</li></ul><span class="et">Vigencia</span><p><b>Lo más vigente:</b> controlar las reacciones emocionales ante la volatilidad, cuidar las comisiones y diversificar siguen siendo bases sólidas para invertir con criterio.</p><p><b>Con filtro:</b> es un libro breve, pensado sobre todo desde el sistema financiero y de retiro de Estados Unidos. Hay que adaptarlo a las reglas impositivas, las monedas y las opciones disponibles en tu contexto local.</p></div></details>
+<details class="libro sin-num"><summary><span class="tit">El santo grial de la inversión<em>The Holy Grail of Investing · 2024 · Coescrito con Christopher Zook</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Cierre de su trilogía financiera, centrado en inversiones alternativas: capital privado, crédito privado, bienes raíces y capital de riesgo.</p></div></details>
+<p class="mono" style="margin:36px 0 4px;color:var(--accent)">Etapa 3 · Salud, energía y longevidad (2022)</p>
+<details class="libro sin-num"><summary><span class="tit">La fuerza de la vida<em>Life Force · 2022 · Coescrito con Peter H. Diamandis y Robert Hariri</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>El único libro dedicado íntegramente a la salud, la energía física y la longevidad de Robbins. Lo escribió junto a Peter H. Diamandis y Robert Hariri, tras entrevistar a más de 100 médicos e investigadores en medicina regenerativa.</p><span class="et">Arquitectura y pilares conceptuales</span><ul><li><b>Extender el healthspan (años de vida saludable):</b> el objetivo no es solo sumar años al calendario (lifespan), sino mantener fuerza física, inmunidad y claridad mental hasta el final.</li><li><b>Ser el «CEO» de tu propia salud:</b> Robbins propone pasar de una medicina reactiva, que espera el síntoma, a un rol activo basado en prevención, medición periódica y decisiones informadas.</li><li><b>Medicina regenerativa y de precisión:</b> repasa avances en terapias con células madre, péptidos, edición genética, diagnóstico temprano mediante análisis de sangre e inteligencia artificial.</li><li><b>Grandes grupos de riesgo:</b> dedica una sección a la prevención y detección temprana de enfermedades cardiovasculares, cáncer, enfermedades neurodegenerativas (como el Alzheimer), diabetes y trastornos autoinmunes.</li><li><b>Infraestructura diaria de energía:</b> sostiene que la tecnología médica no reemplaza los hábitos básicos: sueño profundo, movimiento diario, manejo del estrés, hidratación y alimentación limpia.</li></ul><span class="et">Herramientas y prácticos clave</span><p><b>Plan de acción en 7 pasos.</b> El cierre del libro propone ordenar tus prioridades de salud en siete frentes:</p><ol class="pasos"><li>Diagnóstico</li><li>Sueño</li><li>Movimiento</li><li>Nutrición</li><li>Manejo del estrés</li><li>Suplementación con criterio</li><li>Mentalidad</li></ol><ul><li><b>Chequeo preventivo por datos:</b> arma un panel anual de análisis clínicos básicos y marcadores metabólicos junto a tu médico, para detectar tendencias antes de que aparezcan síntomas.</li><li><b>Higiene del sueño y recuperación:</b> prioriza horarios regulares, oscuridad total y descanso nocturno como base para la reparación celular y el foco mental.</li><li><b>Entrenamiento de fuerza y movilidad:</b> combina trabajo cardiovascular con fuerza muscular para proteger la masa ósea, el metabolismo y la autonomía con el paso de los años.</li></ul><span class="et">Preguntas de estudio</span><ul><li>¿Qué hábito diario de descanso, alimentación o movimiento estás postergando hoy mientras buscas soluciones más complejas?</li><li>¿Con qué frecuencia mides tus indicadores básicos de salud, en lugar de guiarte solo por cómo te sientes en el momento?</li><li>¿Qué nivel de energía física necesitas sostener cada día para acompañar tus proyectos, tu familia y tus metas a largo plazo?</li><li>¿Cómo puedes integrar la prevención física con las herramientas de manejo del estrés y enfoque mental que ya trabajaste en sus otros libros?</li></ul><span class="et">Vigencia</span><p><b>Lo más vigente:</b> el enfoque preventivo, la importancia de la masa muscular, el sueño, el control metabólico y el rol activo del paciente frente a su propia salud son pilares sólidos y aplicables en cualquier lugar.</p><p><b>Con filtro:</b> gran parte del libro funciona como un catálogo de terapias experimentales, clínicas privadas y tecnologías costosas, disponibles sobre todo en Estados Unidos. También menciona suplementos como el NMN y tratamientos con evidencia desigual o regulación distinta según el país. Conviene usarlo como mapa general de divulgación y contrastar cualquier estudio, suplemento o tratamiento con un médico local.</p></div></details>
+</aside>
+
+<!-- Modal cuadrado: lectura moderna -->
+<div class="velo-m" id="veloM" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT" hidden>
+  <button class="cerrar-m" id="cerrarM" aria-label="Cerrar">Cerrar ×</button>
+  <h3 id="modalT">Método RPM</h3>
+  <div class="rpm">
+<p>El Método RPM (Rapid Planning Method) es el sistema de planificación estratégica de Tony Robbins, orientado a resultados y propósito. Está diseñado para reemplazar las listas interminables de tareas sueltas por bloques de acción con sentido claro.</p><h4>1. ¿Qué significa RPM?</h4><ul><li><b>R · Resultado (Result):</b> define exactamente qué quieres lograr. No una actividad vaga («trabajar en el proyecto»), sino un resultado verificable y formulado en positivo («tener el prototipo listo y probado con 3 usuarios el viernes»).</li><li><b>P · Propósito (Purpose):</b> responde por qué ese resultado importa de verdad para ti. Sin un motivo emocional y personal sólido, el plan pierde fuerza cuando aparece la fricción o el cansancio.</li><li><b>M · Plan de Acción Masiva (Massive Action Plan):</b> recién después de tener claros el Resultado y el Propósito, enumera las acciones concretas y de mayor impacto que te llevan a ese resultado.</li></ul><h4>2. Cómo funciona paso a paso</h4><ol class="pasos"><li><b>Vaciado mental (brain dump):</b> anota todo lo que tienes en mente o pendiente en distintos frentes (trabajo, proyectos, familia, salud, finanzas) sin ordenarlo todavía.</li><li><b>Agrupación por resultado:</b> junta las tareas sueltas que apuntan a un mismo objetivo y redacta una sola frase de Resultado por bloque.</li><li><b>Conexión con el propósito:</b> escribe al menos 2 o 3 razones reales por las que necesitas o quieres ese resultado: qué habilita para ti o para los tuyos.</li><li><b>Acciones de alto impacto y agenda:</b> elige los pasos más decisivos dentro del Plan de Acción Masiva y asígnalos a un momento concreto del día o de la semana.</li></ol><h4>3. Diferencia clave frente a una lista tradicional</h4><ul><li><b>Lista tradicional:</b> empieza por el «qué hacer» y acumula pendientes sin jerarquía ni sentido. Genera saturación: tachas cosas, pero no avanzas en lo importante.</li><li><b>Bloque RPM:</b> empieza por el Resultado y el Propósito, y usa las acciones solo como vehículo para llegar ahí.</li></ul><h4>4. Ejercicio rápido para probarlo hoy</h4><p>Toma un solo pendiente o proyecto que tengas hoy y completa estas tres líneas:</p><ul><li><b>Resultado:</b> [¿Qué va a estar hecho y cómo lo vas a notar?]</li><li><b>Propósito:</b> [¿Por qué vale la pena hacerlo hoy?]</li><li><b>Acción masiva #1:</b> [¿Cuál es el primer paso concreto que vas a dar hoy?]</li></ul><a class="btn-ej" href="https://www.youtube.com/watch?v=n_yV3KBzxx4" target="_blank" rel="noopener">Ver el video en YouTube →</a>
+  </div>
+  </div>
+
+<div class="velo-e" id="veloE" hidden></div>
+<div class="ej" id="ej" role="dialog" aria-modal="true" aria-labelledby="ejT" hidden>
+  <button class="cerrar-m" id="cerrarE" aria-label="Cerrar">Cerrar ×</button>
+  <p class="mono" style="color:var(--accent)">Poder sin límites · Ejercicio</p>
+  <h3 id="ejT">Ejercicio práctico guiado</h3>
+<p class="lead">Trabájalo sobre un proyecto, hábito o meta real que tengas en marcha ahora mismo.</p><h4>Paso 1 · Elige el foco de trabajo (2 minutos)</h4><p>Piensa en una situación o meta concreta donde sientas fricción, demora o falta de tracción hoy: un proyecto digital, un hábito diario, una decisión económica o un cambio personal.</p><ul><li>Escríbela en una frase: «Quiero lograr [X], pero en este momento me está costando [Y]».</li><li>Observa qué sientes en el cuerpo al leerla (tensión, apuro, pesadez, duda). Solo regístralo; no intentes forzarlo todavía.</li></ul><h4>Paso 2 · Auditoría de tus 5 valores rectores (5 minutos)</h4><p>En <i>Poder sin límites</i>, Robbins plantea que el conflicto interno aparece cuando tus acciones chocan con tu jerarquía de valores o cuando dos valores propios tiran en direcciones opuestas.</p><ol class="pasos"><li><b>Lista y ordena tus 5 valores principales.</b> Elige los cinco que más pesan cuando tomas decisiones importantes (por ejemplo: libertad, aprendizaje, impacto o contribución, familia, autonomía, claridad, calma, crecimiento, seguridad). Ordénalos del 1 al 5 según lo que priorizas en la práctica, no en el discurso.</li><li><b>Chequeo de congruencia.</b> Mira tu meta del Paso 1 y pregúntate:<ul><li>¿Este avance honra mis valores #1 y #2, o me exige sacrificarlos?</li><li>¿Hay algún valor oculto (como «evitar equivocarme» o «tener todo cerrado antes de mostrarlo») que hoy le gana la pulseada a mi valor de «crecimiento» o «acción»?</li></ul></li></ol><h4>Paso 3 · Detectar y editar la creencia limitante (5 minutos)</h4><p>Una creencia limitante suele presentarse como una regla disfrazada de realidad: «Si no está listo, no vale», «Tengo que hacerlo todo solo», «Si empujo más, me agoto».</p><ol class="pasos"><li><b>Captura la frase.</b> Completa con total honestidad: «Para lograr esto, el freno o la duda que aparece en mí es que...».</li><li><b>Aplica el reencuadre de Poder sin límites.</b><ul><li><b>Reencuadre de contexto:</b> ¿En qué situación esta precaución o postura sí me ha protegido o servido bien? Reconoce su función original sin pelear con ella.</li><li><b>Reencuadre de contenido:</b> ¿Qué otra lectura más útil puedo hacer de este obstáculo o demora? Pásalo de «señal de freno» a «dato o ajuste de diseño».</li><li><b>Edición de submodalidades:</b> imagina esa frase o escena limitante como una imagen pequeña, apagada y lejana; luego haz visible en primer plano una imagen clara y concreta de ti dando el siguiente paso pequeño con calma y decisión.</li></ul></li></ol><h4>Paso 4 · Micro-compromiso de cierre (2 minutos)</h4><p>No busques resolver toda la vida hoy. Define una sola acción concreta para las próximas 24 horas, coherente con tus valores principales, que ponga a prueba tu nuevo encuadre.</p><p>Si quieres, cuéntame qué situación elegiste y qué apareció en alguno de estos pasos (tus valores, la creencia o el siguiente paso) y lo trabajamos sobre ese caso concreto.</p><hr class="ej-sep"><h4>Cómo aplicarlo sobre una situación real</h4><p>Empieza por revisar si lo que quieres hacer está alineado con lo que realmente valoras y con tu ritmo actual.</p><h4>1. Auditoría de valores y congruencia</h4><ul><li><b>Ordena tus 5 valores clave del 1 al 5,</b> según cómo operan en tus decisiones reales (por ejemplo: autonomía, creación o impacto, familia y vínculos, aprendizaje o exploración, bienestar o calma, seguridad).</li><li><b>Detecta choques o puntos ciegos:</b> ¿Qué valor #1 o #2 se vería reforzado si avanzas con esta meta? ¿Qué valor o necesidad compite en silencio (buscar control, evitar fricción o proteger tu energía) y te está frenando?</li></ul><h4>2. Edición de la creencia limitante</h4><ul><li><b>Formula la creencia:</b> escribe en una línea qué te dices o das por hecho cuando aparece la duda o el estancamiento. Por ejemplo: «Si no está lo suficientemente pulido, no conviene moverlo» o «Si abro otro frente, me disperso».</li><li><b>Aplica el reencuadre.</b> Contexto: ¿En qué momento este mismo criterio sí te ha cuidado o evitado un error? Contenido: ¿Qué lectura más útil y operativa puedes darle hoy a esta traba?</li><li><b>Ajusta las submodalidades:</b> imagina la traba como una imagen pequeña, apagada y lejana, y pon al frente una escena clara, luminosa y cercana en la que das el siguiente paso con calma y foco.</li></ul><h4>3. Acción de 24 horas con enfoque RPM</h4><ul><li><b>R · Resultado:</b> ¿Qué avance concreto y verificable quieres tener en 24 horas?</li><li><b>P · Propósito:</b> ¿Por qué importa de verdad dar este paso hoy, conectado a tus valores y a tu energía?</li><li><b>M · Plan de Acción Masiva (siguiente paso):</b> ¿Cuál es la acción más clara, específica y alcanzable que vas a ejecutar hoy para empezar?</li></ul></div>
+<div class="velo-e" id="veloE2" hidden></div>
+<div class="ej" id="ej2" role="dialog" aria-modal="true" aria-labelledby="ej2T" hidden>
+  <button class="cerrar-m" id="cerrarE2" aria-label="Cerrar">Cerrar ×</button>
+  <p class="mono" style="color:var(--accent)">Despertando al gigante interior · Ejercicios</p>
+  <h3 id="ej2T">Ejercicio práctico guiado</h3>
+<p class="lead">Despertando al gigante interior · mapeo de necesidades y revisión de reglas</p><h4>1. Mapeo de las Seis Necesidades Humanas</h4><p>Robbins sostiene que toda conducta persigue cubrir necesidades de la personalidad (certeza, variedad, importancia, conexión/amor) y del espíritu (crecimiento, contribución). Un hábito que se repite, incluso si te frena, suele resolver varias necesidades a la vez.</p><ol class="pasos"><li><b>Elige un hábito o patrón actual.</b> Toma una conducta que quieras entender o ajustar: puede ser un hábito que te impulse o uno que te disperse o te haga postergar.</li><li><b>Identifica qué necesidades cubre.</b> Frente a esa conducta, pregúntate:<ul><li>¿Me da certeza o previsibilidad?</li><li>¿Me aporta variedad, novedad o cambio de ritmo?</li><li>¿Me hace sentir importancia, valor o capacidad?</li><li>¿Me conecta con otros o conmigo mismo?</li><li>¿Impulsa mi crecimiento o me hace sentir contribución?</li></ul></li><li><b>Diseña una alternativa sana.</b> Si el hábito tiene un costo alto, busca dos formas limpias y constructivas de cubrir esas mismas necesidades principales sin pagar ese precio.</li></ol><h4>2. Revisión de reglas y valores personales</h4><p>Los valores marcan lo que priorizas en la vida; las reglas son las condiciones que te exiges para sentir que cumples esos valores o que estás bien. Cuando las reglas son demasiado rígidas, difíciles de controlar o chocan entre sí, generan tensión constante.</p><ol class="pasos"><li><b>Identifica la regla en juego.</b> Elige un área (trabajo, proyectos, vínculos, dinero o descanso) y completa: «Para sentirme bien, conforme o en orden aquí, la regla que me pongo es que...».</li><li><b>Evalúa si la regla es útil o excesiva.</b><ul><li>¿Depende en gran medida de mí o exige controlar variables externas?</li><li>¿Es tan estrecha o exigente que hace casi imposible cumplirla sin desgaste?</li></ul></li><li><b>Reajusta la regla y el valor.</b><ul><li>Redacta una versión más flexible, realista y accionable de esa regla.</li><li>Verifica que no entre en choque con el valor principal que quieres sostener hoy.</li></ul></li></ol><h4>Preguntas de cierre</h4><ul><li>¿Qué necesidad humana estaba sosteniendo en silencio ese hábito o reacción?</li><li>¿Qué regla interna me conviene suavizar o reformular para ganar claridad y margen de acción?</li></ul></div>
+<div class="velo-e" id="veloGgs1" hidden></div>
+<div class="ej" id="gs1" role="dialog" aria-modal="true" aria-labelledby="gs1T" hidden>
+  <button class="cerrar-m" id="cerrargs1" aria-label="Cerrar">Cerrar ×</button>
+  <p class="mono" style="color:var(--accent)">Giant Steps · Mapa</p>
+  <h3 id="gs1T">Mapa de los 12 meses</h3>
+<p class="lead">Giant Steps · un tema por mes</p><ol class="pasos"><li><b>Mes 1 · El poder de las decisiones</b><br>Cortar la indecisión, asumir responsabilidad y dar el primer paso inmediato.</li><li><b>Mes 2 · Dolor y placer</b><br>Cambiar qué asocias al esfuerzo y a la postergación para moverte sin fricción.</li><li><b>Mes 3 · Creencias y convicciones</b><br>Detectar reglas invisibles, cuestionar límites autoimpuestos y construir certezas útiles.</li><li><b>Mes 4 · Estado emocional y fisiología</b><br>Regular el cuerpo, la respiración y la postura para salir rápido del bloqueo.</li><li><b>Mes 5 · Preguntas que transforman</b><br>Reemplazar preguntas de queja por preguntas orientadas a soluciones y aprendizaje.</li><li><b>Mes 6 · Vocabulario transformacional</b><br>Bajar la intensidad de palabras dramáticas y potenciar estados de claridad y gratitud.</li><li><b>Mes 7 · Metáforas globales</b><br>Revisar con qué metáfora describes tu vida (¿una batalla, un juego, un viaje, una obra?).</li><li><b>Mes 8 · Las diez emociones de poder</b><br>Cultivar gratitud, curiosidad, entusiasmo, determinación, flexibilidad, confianza y alegría.</li><li><b>Mes 9 · Valores y reglas</b><br>Ordenar prioridades reales y suavizar reglas exigentes que generan frustración.</li><li><b>Mes 10 · Identidad y autoconcepto</b><br>Expandir cómo te defines a ti mismo para sostener nuevos estándares.</li><li><b>Mes 11 · Relaciones y comunicación</b><br>Escuchar necesidades del otro, cuidar el vínculo y entrar en sintonía (rapport).</li><li><b>Mes 12 · Finanzas, tiempo y contribución</b><br>Cuidar la energía vital, gestionar el tiempo por impacto y cerrar el año con aporte.</li></ol></div>
+<div class="velo-e" id="veloGgs2" hidden></div>
+<div class="ej" id="gs2" role="dialog" aria-modal="true" aria-labelledby="gs2T" hidden>
+  <button class="cerrar-m" id="cerrargs2" aria-label="Cerrar">Cerrar ×</button>
+  <p class="mono" style="color:var(--accent)">Giant Steps · Práctica diaria</p>
+  <h3 id="gs2T">Reflexiones y microacciones</h3>
+<p class="lead">Giant Steps · 12 bloques de 30 días</p><h4>Bloque 1 · Decisiones y acción</h4><p class="mono" style="margin:0 0 8px">Días 1–30</p><ul><li><b>Reflexión:</b> No son las condiciones de tu vida las que moldean tu destino, sino las decisiones que tomas en cada momento.</li><li><b>Microacción:</b> Elige una decisión que vienes postergando hace semanas y ejecuta hoy un primer paso irreversible de 5 minutos (una llamada, un mensaje, un borrador).</li></ul><h4>Bloque 2 · Palanca de dolor y placer</h4><p class="mono" style="margin:0 0 8px">Días 31–60</p><ul><li><b>Reflexión:</b> Postergas cuando tu cerebro asocia más dolor a actuar hoy que a quedarte donde estás.</li><li><b>Microacción:</b> Escribe 3 consecuencias reales de no cambiar un hábito en los próximos 3 años y 3 beneficios inmediatos de empezarlo hoy.</li></ul><h4>Bloque 3 · Creencias y filtros mentales</h4><p class="mono" style="margin:0 0 8px">Días 61–90</p><ul><li><b>Reflexión:</b> Una creencia no es un hecho; es una sensación de certeza sobre lo que significa algo.</li><li><b>Microacción:</b> Toma una frase limitante («no tengo tiempo para...») y busca tres ejemplos concretos donde sí lograste algo similar cuando era prioridad.</li></ul><h4>Bloque 4 · Fisiología y estado</h4><p class="mono" style="margin:0 0 8px">Días 91–120</p><ul><li><b>Reflexión:</b> La emoción se crea en el movimiento; cambiar la postura y la respiración altera tu estado antes que el análisis.</li><li><b>Microacción:</b> Haz 10 respiraciones profundas (inhala en 4 tiempos, sostén 4, exhala en 8) con la espalda erguida antes de abordar tu tarea más exigente.</li></ul><h4>Bloque 5 · Preguntas de poder</h4><p class="mono" style="margin:0 0 8px">Días 121–150</p><ul><li><b>Reflexión:</b> La calidad de tu vida depende de la calidad de las preguntas que te haces de forma habitual.</li><li><b>Microacción:</b> Ante un problema, prohíbete preguntar «¿por qué pasa esto?» y pregunta tres veces: «¿qué tiene de bueno o de útil esta situación y cómo puedo aprovecharlo?».</li></ul><h4>Bloque 6 · Vocabulario transformacional</h4><p class="mono" style="margin:0 0 8px">Días 151–180</p><ul><li><b>Reflexión:</b> Las palabras que eliges no solo describen lo que sientes; fabrican la intensidad de lo que sientes.</li><li><b>Microacción:</b> Sustituye hoy una palabra extrema («estoy desbordado», «es imposible») por una más suave («tengo varios frentes abiertos», «todavía no encontré la forma»).</li></ul><h4>Bloque 7 · Metáforas de vida</h4><p class="mono" style="margin:0 0 8px">Días 181–210</p><ul><li><b>Reflexión:</b> Si describes tu trabajo o tu vida como «una lucha constante», vivirás siempre en guardia.</li><li><b>Microacción:</b> Completa «Mi vida o proyecto hoy es como...» y cámbialo deliberadamente por una metáfora más expansiva, por ejemplo «un taller de exploración» o «una travesía de montaña».</li></ul><h4>Bloque 8 · Emociones de poder</h4><p class="mono" style="margin:0 0 8px">Días 211–240</p><ul><li><b>Reflexión:</b> Las llamadas emociones negativas son señales de acción, no sentencias; piden cambiar tu percepción o tu conducta.</li><li><b>Microacción:</b> Escribe 3 cosas concretas por las que sientes gratitud hoy mientras revives la sensación física de cada una durante 60 segundos.</li></ul><h4>Bloque 9 · Valores y reglas</h4><p class="mono" style="margin:0 0 8px">Días 241–270</p><ul><li><b>Reflexión:</b> Muchas personas se sienten frustradas no porque fracasen, sino porque tienen reglas casi imposibles para permitirse sentir éxito o calma.</li><li><b>Microacción:</b> Revisa una exigencia diaria y hazla más simple y bajo tu control directo.</li></ul><h4>Bloque 10 · Identidad</h4><p class="mono" style="margin:0 0 8px">Días 271–300</p><ul><li><b>Reflexión:</b> La fuerza más poderosa de la personalidad humana es la necesidad de ser coherente con cómo te defines a ti mismo.</li><li><b>Microacción:</b> Agrega dos adjetivos nuevos a tu identidad actual (por ejemplo, sereno, metódico, resolutivo) y actúa durante el día como alguien que ya los encarna.</li></ul><h4>Bloque 11 · Relaciones y aporte</h4><p class="mono" style="margin:0 0 8px">Días 301–330</p><ul><li><b>Reflexión:</b> El secreto de los vínculos duraderos es enfocarte en lo que puedes dar y comprender antes que en lo que esperas recibir.</li><li><b>Microacción:</b> Envía hoy un mensaje breve de reconocimiento genuino a alguien, sin pedir nada a cambio.</li></ul><h4>Bloque 12 · Energía, tiempo y legado</h4><p class="mono" style="margin:0 0 8px">Días 331–365</p><ul><li><b>Reflexión:</b> La mejora constante y sin fin (CANI) convierte pequeños ajustes diarios en resultados extraordinarios con el paso del tiempo.</li><li><b>Microacción:</b> Cierra el día respondiendo: ¿Qué aprendí hoy, qué aporté hoy y cuál será mi paso de 1 % de mejora mañana?</li></ul></div>
+<script>
+  // Panel lateral
+  const panel = document.getElementById('panel');
+  const velo = document.getElementById('velo');
+  const abrirPanel = document.getElementById('abrirPanel');
+  function abrirP(){ panel.classList.add('abierto'); velo.classList.add('abierto'); abrirPanel.setAttribute('aria-expanded','true'); document.getElementById('cerrarPanel').focus(); }
+  function cerrarP(){ panel.classList.remove('abierto'); velo.classList.remove('abierto'); abrirPanel.setAttribute('aria-expanded','false'); abrirPanel.focus(); }
+  abrirPanel.addEventListener('click', abrirP);
+  document.getElementById('cerrarPanel').addEventListener('click', cerrarP);
+  velo.addEventListener('click', cerrarP);
+
+  // Acordeón de obras: una abierta a la vez
+  const cols = document.querySelectorAll('[data-col]');
+  cols.forEach(col => {
+    const btn = col.querySelector('.col-btn');
+    const body = col.querySelector('.col-body');
+    btn.addEventListener('click', () => {
+      const abierto = col.classList.contains('open');
+      cols.forEach(c => {
+        c.classList.remove('open');
+        c.querySelector('.col-btn').setAttribute('aria-expanded', 'false');
+        c.querySelector('.col-body').hidden = true;
+      });
+      if (!abierto) {
+        col.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        body.hidden = false;
+      }
+    });
+  });
+
+  // Modal cuadrado
+  const modal = document.getElementById('modal');
+  const veloM = document.getElementById('veloM');
+  const abrirModal = document.getElementById('abrirModal');
+  function abrirM(){ modal.hidden = false; veloM.hidden = false; abrirModal.setAttribute('aria-expanded','true'); document.getElementById('cerrarM').focus(); }
+  function cerrarM(){ modal.hidden = true; veloM.hidden = true; abrirModal.setAttribute('aria-expanded','false'); abrirModal.focus(); }
+  abrirModal.addEventListener('click', abrirM);
+  document.getElementById('cerrarM').addEventListener('click', cerrarM);
+  veloM.addEventListener('click', cerrarM);
+
+  // Menú hamburguesa
+  (function(){
+    var b = document.getElementById('menuBtn'), m = document.getElementById('menu');
+    function s(o){ m.classList.toggle('on', o); b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); m.setAttribute('aria-hidden', String(!o)); }
+    b.addEventListener('click', function(){ s(!m.classList.contains('on')); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('on')) { s(false); b.focus(); } });
+  })();
+
+  // Ejercicio práctico guiado
+  const ej = document.getElementById('ej');
+  const veloE = document.getElementById('veloE');
+  const abrirEj = document.getElementById('abrirEj');
+  function abrirE(){ ej.hidden = false; veloE.hidden = false; abrirEj.setAttribute('aria-expanded','true'); document.getElementById('cerrarE').focus(); }
+  function cerrarE(){ ej.hidden = true; veloE.hidden = true; abrirEj.setAttribute('aria-expanded','false'); abrirEj.focus(); }
+  abrirEj.addEventListener('click', abrirE);
+  document.getElementById('cerrarE').addEventListener('click', cerrarE);
+  veloE.addEventListener('click', cerrarE);
+
+  // Ejercicios de Despertando al gigante interior
+  const ej2 = document.getElementById('ej2');
+  const veloE2 = document.getElementById('veloE2');
+  const abrirEj2 = document.getElementById('abrirEj2');
+  function abrirE2(){ ej2.hidden = false; veloE2.hidden = false; abrirEj2.setAttribute('aria-expanded','true'); document.getElementById('cerrarE2').focus(); }
+  function cerrarE2(){ ej2.hidden = true; veloE2.hidden = true; abrirEj2.setAttribute('aria-expanded','false'); abrirEj2.focus(); }
+  abrirEj2.addEventListener('click', abrirE2);
+  document.getElementById('cerrarE2').addEventListener('click', cerrarE2);
+  veloE2.addEventListener('click', cerrarE2);
+
+  // Giant Steps: mapa de meses y bloques de práctica
+  [['gs1','abrirGs1'],['gs2','abrirGs2']].forEach(([id, btnId]) => {
+    const box = document.getElementById(id), vel = document.getElementById('veloG' + id), btn = document.getElementById(btnId);
+    function abre(){ box.hidden = false; vel.hidden = false; btn.setAttribute('aria-expanded','true'); document.getElementById('cerrar' + id).focus(); }
+    function cierra(){ box.hidden = true; vel.hidden = true; btn.setAttribute('aria-expanded','false'); btn.focus(); }
+    btn.addEventListener('click', abre);
+    document.getElementById('cerrar' + id).addEventListener('click', cierra);
+    vel.addEventListener('click', cierra);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) cierra(); });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!ej.hidden) { cerrarE(); return; }
+    if (!ej2.hidden) { cerrarE2(); return; }
+    if (!modal.hidden) cerrarM();
+    if (panel.classList.contains('abierto')) cerrarP();
+  });
+</script>
+</body>
+</html>

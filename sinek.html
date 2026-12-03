@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Sinek · Súper cerebro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e; --ink: #efede8; --muted: #8d887e; --line: #2a2926; --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
+  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-top { padding-right: 72px; }
+  .cover h1 { font: 700 clamp(90px, 21vw, 340px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; }
+  .retrato img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% center; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(480px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel h4 { font: 700 19px/1.25 var(--grotesk); color: var(--accent); margin: 26px 0 10px; }
+  .panel ul { list-style: none; padding: 0; margin: 0 0 10px; }
+  .panel ul li { font-size: 15px; line-height: 1.6; color: #d4d1ca; padding: 14px 0; border-top: 1px solid var(--line); }
+  .panel ul li strong { color: var(--ink); }
+
+  /* Dicotomía */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; margin: 0; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; font-size: 16px; max-width: 42ch; }
+
+  .modal.amplio { aspect-ratio: auto; width: min(680px, 92vw); max-height: 86vh; }
+  .modal.amplio p { font-size: 14.5px; line-height: 1.6; color: #d4d1ca; margin: 0 0 10px; }
+  /* Clave */
+  .clave { padding: 96px 6vw; }
+  .clave h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 40px; }
+  .clave p { color: var(--muted); max-width: 60ch; }
+  /* Preguntas profundas: editorial */
+  .preg { padding: 96px 6vw; border-top: 1px solid var(--line); }
+  .preg h2 { font: italic 400 clamp(48px, 7vw, 104px)/0.98 var(--serif); margin: 0 0 56px; max-width: 14ch; }
+  .preg p { color: var(--muted); max-width: 60ch; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(480px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel p { font-size: 15px; line-height: 1.6; color: #d4d1ca; margin: 0 0 10px; }
+  .lista-obra { list-style: none; padding: 0; margin: 0 0 26px; }
+  .lista-obra li { font-size: 16px; line-height: 1.6; color: #d4d1ca; padding: 16px 0; border-top: 1px solid var(--line); }
+  .lista-obra li strong { color: var(--ink); }
+  .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--accent); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .btn-ej:hover, .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  /* Preguntas profundas: acordeón */
+  .preguntas { padding: 120px 6vw; border-top: 1px solid var(--line); }
+  .preguntas h2 { font: italic 400 clamp(48px, 7vw, 104px)/0.98 var(--serif); margin: 0 0 40px; max-width: 14ch; }
+  .preguntas .intro { font: italic 400 clamp(22px, 2.4vw, 30px)/1.35 var(--serif); max-width: 40ch; margin: 0 0 80px; color: var(--ink); }
+  .acc-preg { border-top: 1px solid var(--line); }
+  .acc-preg details { border-bottom: 1px solid var(--line); }
+  .acc-preg summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 80px 1fr 48px; align-items: center; padding: 34px 0; }
+  .acc-preg summary::-webkit-details-marker { display: none; }
+  .acc-preg summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .acc-preg .num { font: 500 12px/1 var(--mono); letter-spacing: .12em; color: var(--accent); }
+  .acc-preg .tit { font: 700 clamp(30px, 4.4vw, 60px)/1 var(--grotesk); letter-spacing: -0.03em; transition: color .25s ease; }
+  .acc-preg summary:hover .tit { color: var(--accent); }
+  .acc-preg .flecha { justify-self: end; font: 300 40px/1 var(--grotesk); transition: transform .4s cubic-bezier(.2, .7, .2, 1), color .25s ease; }
+  .acc-preg details[open] .flecha { transform: rotate(180deg); color: var(--accent); }
+  .acc-preg .cuerpo { padding: 0 0 56px 80px; }
+  .acc-preg .cuerpo h4 { font: italic 400 clamp(26px, 3vw, 40px)/1.15 var(--serif); color: var(--muted); margin: 0 0 36px; }
+  .acc-preg ul.pregs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .acc-preg ul.pregs li { border-top: 1px solid var(--line); padding: 28px 0 34px; }
+  .acc-preg .q { font: 500 clamp(18px, 1.8vw, 22px)/1.4 var(--grotesk); margin: 0 0 14px; color: var(--ink); }
+  .acc-preg .nota { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  @media (max-width: 860px) {
+    .acc-preg summary { grid-template-columns: 44px 1fr 32px; }
+    .acc-preg .cuerpo { padding-left: 0; }
+    .acc-preg ul.pregs { grid-template-columns: 1fr; }
+  }
+  /* Pilares conceptuales */
+  .pilares { padding: 120px 6vw; }
+  .pilares h2 { font: 700 clamp(48px, 8vw, 120px)/0.9 var(--grotesk); letter-spacing: -0.045em; margin: 0 0 80px; }
+  .pilares h2 span { color: var(--accent); }
+  .pilares-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .pilar { display: flex; flex-direction: column; gap: 18px; padding: 44px 36px 52px 0; border-bottom: 1px solid var(--line); min-height: 300px; }
+  .pilar:nth-child(3n+2), .pilar:nth-child(3n+3) { padding-left: 36px; border-left: 1px solid var(--line); }
+  .pilar .num { font: 500 12px/1 var(--mono); letter-spacing: .12em; color: var(--accent); }
+  .pilar h3 { font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .pilar p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .pilar.ancho { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2fr; gap: 48px; padding: 52px 0; border-left: 0; min-height: 0; }
+  .pilar.ancho .texto { display: flex; flex-direction: column; gap: 18px; }
+  ol.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; }
+  ol.pasos li { counter-increment: paso; position: relative; padding: 16px 0 16px 64px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.5; color: #d4d1ca; }
+  ol.pasos li:last-child { border-bottom: 1px solid var(--line); }
+  ol.pasos li::before { content: counter(paso, decimal-leading-zero); position: absolute; left: 0; top: 17px; font: 500 13px/1.6 var(--mono); color: var(--accent); }
+  ol.pasos li strong { color: var(--ink); font-weight: 700; }
+  @media (max-width: 860px) {
+    .pilares-grid { grid-template-columns: 1fr; }
+    .pilar, .pilar:nth-child(3n+2), .pilar:nth-child(3n+3) { padding-left: 0; border-left: 0; min-height: 0; }
+    .pilar.ancho { grid-template-columns: 1fr; gap: 24px; }
+  }
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col.caja-verde:not(.open) { background: var(--accent); }
+  .col.caja-verde:not(.open) .mono, .col.caja-verde:not(.open) .col-t, .col.caja-verde:not(.open) .col-plus { color: var(--bg); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+
+  /* Modales */
+  .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 20; }
+  .velo-m[hidden] { display: none; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Menú hamburguesa */
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  .menu-idx { display: inline-block; margin-top: 32px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+  .menu-idx:hover, .menu-idx:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 860px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .ml { grid-template-columns: 48px 1fr; row-gap: 8px; }
+    .ml .mest { grid-column: 2; justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
+<li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
+<li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li>
+<li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li>
+<li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li>
+<li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li>
+<li><a class='ml hecho' href='katie.html'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li>
+<li><a class='ml hecho' href='tracy.html'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li>
+<li><a class='ml hecho' href='robbins.html'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
+<li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
+<li><a class='ml hecho' href='brown.html'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
+<li><a class='ml inactiva actual' href='sinek.html' aria-current='page'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho' href='ries.html'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
+</ul></div></nav>
+
+<header class="cover">
+  <div class="cover-top mono">
+    <span>Práctica del súper cerebro</span>
+    <span>Reino Unido y Estados Unidos · Liderazgo</span>
+  </div>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Simon<br>Sinek
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/simon-sinek.png" alt="Simon Sinek sonriendo de lado, con gafas de montura oscura y una camiseta de manga larga, frente a un fondo negro.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="sub">Contenido pendiente de tu material.</p>
+    <p class="mono">Nacimiento: pendiente de verificar · Vive<br><span class="acc">D</span> documentado &nbsp; · &nbsp; <span>I</span> interpretación</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <em>La brújula de propósito, confianza y visión infinita</em>
+        <p>Simon Sinek aporta la brújula de propósito, confianza y visión infinita dentro de un sistema de alto rendimiento. Nacido en Inglaterra y criado entre Sudáfrica, Londres y Hong Kong, su formación en antropología cultural y su paso por el mundo de la publicidad en Nueva York lo llevaron a estudiar las organizaciones como tribus humanas.</p>
+        <p>Tras atravesar una crisis personal de sentido profesional en 2005, descubrió que los líderes y proyectos más inspiradores no comunican desde lo que hacen (Qué), sino desde la causa profunda que los mueve (Por qué), dando origen al Círculo Dorado.</p>
+        <p>A lo largo de obras clave como Empieza con el porqué, Los líderes comen al final y El juego infinito, Sinek trasladó ese principio a la cultura de equipos y a la estrategia de largo plazo. Plantea que los grandes líderes construyen un Círculo de Seguridad que protege a las personas de amenazas externas y fomenta la confianza biológica y psicológica, al tiempo que adoptan una mentalidad infinita: entender que el trabajo, los negocios y la vida no tienen una meta final donde se "gana" para siempre, sino que exigen sostener una Causa Justa, rodearse de equipos de confianza y mantener flexibilidad existencial para adaptarse sin traicionar la esencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>La gente no compra lo que hacés; compra <span>el porqué lo hacés.</span></p>
+  <button class="enlace" id="abrirValores" aria-controls="panelValores" aria-expanded="false" style="margin-top:14px">Sus valores <span aria-hidden="true">↗</span></button>
+</section>
+
+<section>
+  <div class="dicotomia">
+    <div class="lado">
+      <div class="bloque si">
+        <span class="mono">Juego infinito</span>
+        <ul>
+          <li>causa justa</li>
+          <li>equipos de confianza</li>
+          <li>flexibilidad para adaptarse sin traicionar la esencia</li>
+        </ul>
+        <h3>Infinito</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Tratar el trabajo y la vida como algo que se sostiene en el tiempo, no como una meta que se gana para siempre. <span class="acc">I</span></dd></div>
+        <div><dt>Prueba</dt><dd>¿Qué decisión de esta semana sirve a una causa que valga la pena sostener dentro de diez años?</dd></div>
+        <div><dt>Error común</dt><dd>Creer que la integridad se negocia cuando el resultado del trimestre aprieta.</dd></div>
+      </dl>
+    </div>
+    <div class="lado">
+      <div class="bloque no">
+        <span class="mono">Juego finito</span>
+        <ul>
+          <li>métricas de corto plazo</li>
+          <li>ganar un trimestre</li>
+          <li>sacrificar la cultura para ganar</li>
+        </ul>
+        <h3>Finito</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Tratar cada resultado como un final, con un ganador y un perdedor definitivos. <span class="acc">I</span></dd></div>
+        <div><dt>Prueba</dt><dd>¿Qué pasaría con la cultura de mi equipo si esta meta se cumpliera a cualquier costo?</dd></div>
+        <div><dt>Error común</dt><dd>Ganar una métrica y perder la confianza de quienes la lograron contigo.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="pilares">
+  <div class="cap" style="padding:0 0 80px">
+    <div class="n">02</div>
+    <div><h2>Pilares<br>conceptuales<span>.</span></h2></div>
+  </div>
+  <div class="pilares-grid">
+    <article class="pilar">
+      <span class="num">01</span>
+      <h3>El Círculo Dorado (Por qué - Cómo - Qué)</h3>
+      <p>La mayoría de las personas y empresas comunican desde afuera hacia adentro (dicen qué hacen y cómo lo hacen, pero rara vez por qué existen). Los líderes y marcas que inspiran invierten el orden: parten de su causa o propósito (Por qué), definen sus principios y diferenciadores (Cómo) y usan sus productos o acciones como prueba tangible (Qué).</p>
+    </article>
+    <article class="pilar">
+      <span class="num">02</span>
+      <h3>La Ley de Difusión de la Innovación</h3>
+      <p>Sinek conecta el Círculo Dorado con la adopción de ideas nuevas: para cruzar el abismo hacia el mercado masivo necesitás convencer primero a los innovadores y primeros adoptantes (quienes compran o apoyan por qué hacés lo que hacés), en lugar de persuadir solo con precio o funciones.</p>
+    </article>
+    <article class="pilar">
+      <span class="num">03</span>
+      <h3>El Círculo de Seguridad (Circle of Safety)</h3>
+      <p>Inspirado en la biología evolutiva y en la tradición militar de que los oficiales comen al final, plantea que un líder crea confianza cuando protege al equipo de las amenazas externas en vez de fomentar competencia o miedo interno. Cuando hay seguridad psicológica, las personas cooperan, innovan y asumen riesgos sanos.</p>
+    </article>
+    <article class="pilar">
+      <span class="num">04</span>
+      <h3>Química del liderazgo (EDSO)</h3>
+      <p>Explica cuatro neuroquímicos que moldean la conducta en el trabajo: endorfina y dopamina (impulsan el logro individual y metas de corto plazo, pero pueden volvernos adictos a métricas rápidas) frente a serotonina y oxitocina (se activan con el reconocimiento, la generosidad y los vínculos humanos, sosteniendo la lealtad y la confianza).</p>
+    </article>
+    <article class="pilar">
+      <span class="num">05</span>
+      <h3>Juegos finitos frente a juegos infinitos</h3>
+      <p>Retomando al filósofo James P. Carse, distingue entre juegos finitos (jugadores conocidos, reglas fijas y un ganador claro, como un partido) y juegos infinitos (jugadores cambiantes, reglas adaptables y sin línea de meta final, como los negocios, el liderazgo o la vida misma). Muchos problemas surgen por jugar un juego infinito con mentalidad finita ("ganar el trimestre" a costa de destruir la cultura).</p>
+    </article>
+    <article class="pilar ancho">
+      <div class="texto">
+        <span class="num">06</span>
+        <h3>Las 5 prácticas de la mentalidad infinita</h3>
+        <p>Para jugar el juego infinito hacen falta estas cinco prácticas.</p>
+      </div>
+      <ol class="pasos">
+        <li><strong>Causa Justa:</strong> una visión de futuro tan valiosa que merece sacrificio.</li>
+        <li><strong>Equipos de Confianza</strong></li>
+        <li><strong>Rivales Dignos:</strong> competidores cuyas fortalezas revelan nuestras áreas de mejora.</li>
+        <li><strong>Flexibilidad Existencial:</strong> capacidad de dar un giro estratégico radical para proteger la causa.</li>
+        <li><strong>Coraje para Liderar</strong></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="preguntas">
+  <div class="cap" style="padding:0 0 56px">
+    <div class="n">03</div>
+    <div>
+      <h2>Preguntas profundas para estudiar a Simon Sinek</h2>
+      <p class="intro">Las preguntas más valiosas de Simon Sinek funcionan como auditorías de sentido, confianza y horizonte temporal. Obligándote a revisar para qué hacés lo que hacés, cómo tratás a quienes te rodean y a qué juego estás jugando realmente.</p>
+    </div>
+  </div>
+  <div class="acc-preg">
+    <details>
+      <summary><span class="num">01</span><span class="tit">Preguntas sobre propósito</span><span class="flecha" aria-hidden="true">↓</span></summary>
+      <div class="cuerpo">
+        <h4>Empieza con el porqué / Encuentra tu porqué</h4>
+        <ul class="pregs">
+          <li><p class="q">"¿Por qué existe tu proyecto o tu trabajo más allá de ganar dinero?"</p><p class="nota">(El dinero es un resultado, nunca un propósito; si desapareciera tu empresa o rol mañana, ¿qué perdería el mundo realmente?)</p></li>
+          <li><p class="q">"¿En qué momento de tu vida o carrera sentiste mayor orgullo y plenitud por algo que hiciste, y cuál fue el hilo conductor detrás de esas experiencias?"</p><p class="nota">(La pregunta clave de su método para descubrir tu contribución natural y tu impacto).</p></li>
+          <li><p class="q">"¿Lo que hacés hoy (Qué) y la forma en que trabajás (Cómo) son una prueba coherente de lo que decís creer (Por qué)?"</p></li>
+          <li><p class="q">"¿Estás intentando manipular comportamientos con urgencia y presión, o inspirar compromiso genuino?"</p></li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">02</span><span class="tit">Preguntas sobre liderazgo</span><span class="flecha" aria-hidden="true">↓</span></summary>
+      <div class="cuerpo">
+        <h4>Los líderes comen al final</h4>
+        <ul class="pregs">
+          <li><p class="q">"¿Las personas que trabajan o conviven con vos sienten que las respaldás cuando las cosas salen mal, o sienten que tienen que protegerse de vos?"</p></li>
+          <li><p class="q">"¿Cuándo fue la última vez que sacrificaste tu propia comodidad, ego o beneficio inmediato para cuidar el crecimiento de alguien de tu equipo?"</p></li>
+          <li><p class="q">"¿En tu entorno se premia decir la verdad incómoda a tiempo o se premia fingir que todo está bajo control?"</p></li>
+          <li><p class="q">"¿Estás midiendo solo números de corto plazo o también el nivel de confianza, seguridad y energía humana con el que se logran esos números?"</p></li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary><span class="num">03</span><span class="tit">Preguntas sobre visión de largo plazo y estrategia</span><span class="flecha" aria-hidden="true">↓</span></summary>
+      <div class="cuerpo">
+        <h4>El juego infinito</h4>
+        <ul class="pregs">
+          <li><p class="q">"¿Estás jugando un juego finito (obsesionado con 'ganar' el mes, el trimestre o a un competidor) o un juego infinito (construir algo sano que siga creciendo en 10 o 20 años)?"</p></li>
+          <li><p class="q">"¿Cuál es tu Causa Justa —una visión de futuro tan valiosa que merece esfuerzo y sacrificio incluso cuando no hay aplausos inmediatos?"</p></li>
+          <li><p class="q">"¿Quién es tu 'Rival Digno' y qué virtud suya está exponiendo una debilidad tuya que todavía no quisiste mirar?"</p></li>
+          <li><p class="q">"Si mañana descubrieras que tu producto, método o estrategia actual ya no sirve a tu causa profunda, ¿tendrías el coraje de abandonarlo (flexibilidad existencial) o te aferrarías a lo que te dio éxito ayer?"</p></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="trama" aria-hidden="true"></div>
+</section>
+
+<section>
+  <div class="wrap cap" style="padding-bottom:0">
+    <div class="n">04</div>
+    <div>
+      <h2>Obras</h2>
+      <p>Libros de Simon Sinek.</p>
+    </div>
+  </div>
+  <div class="wrap obras">
+    <div class="acordeon" id="acordeon">
+      <article class="col caja-verde">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-1">
+          <span class="mono">D</span>
+          <span class="col-t">Empieza con el porqué</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-1" hidden>
+          <h4>Empieza con el porqué</h4>
+          <p class="mono">Start with Why · 2009</p>
+          <ul class="lista-obra">
+            <li><strong>Tema central:</strong> Cómo los grandes líderes e instituciones inspiran acción al comunicar desde adentro hacia afuera mediante el Círculo Dorado</li>
+            <li><strong>Aporte clave:</strong> Demuestra que las personas no compran ni siguen lo que hacés, sino por qué lo hacés, diferenciando la inspiración genuina de la manipulación comercial o emocional.</li>
+          </ul>
+          <button class="btn-ej" id="abrirPorque" aria-controls="panelPorque" aria-expanded="false">Explorar →</button>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-2">
+          <span class="mono">D</span>
+          <span class="col-t">Los líderes comen al final</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-2" hidden>
+          <h4>Los líderes comen al final</h4>
+          <p class="mono">Leaders Eat Last · 2014</p>
+          <p>Contenido pendiente de tu material.</p>
+          <button class="btn-ej btn-obra" data-titulo="Los líderes comen al final">Explorar →</button>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-3">
+          <span class="mono">D</span>
+          <span class="col-t">Juntos es mejor</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-3" hidden>
+          <h4>Juntos es mejor</h4>
+          <p class="mono">Together is Better: A Little Book of Inspiration · 2016</p>
+          <p>Contenido pendiente de tu material.</p>
+          <button class="btn-ej btn-obra" data-titulo="Juntos es mejor">Explorar →</button>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-4">
+          <span class="mono">D</span>
+          <span class="col-t">Encuentra tu porqué</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-4" hidden>
+          <h4>Encuentra tu porqué</h4>
+          <p class="mono">Find Your Why · 2017</p>
+          <p>Contenido pendiente de tu material.</p>
+          <button class="btn-ej btn-obra" data-titulo="Encuentra tu porqué">Explorar →</button>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-5">
+          <span class="mono">D</span>
+          <span class="col-t">El juego infinito</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-5" hidden>
+          <h4>El juego infinito</h4>
+          <p class="mono">The Infinite Game · 2019</p>
+          <p>Contenido pendiente de tu material.</p>
+          <button class="btn-ej btn-obra" data-titulo="El juego infinito">Explorar →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap legado">
+    <div class="cap" style="padding:0 0 56px">
+      <div class="n">05</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Simon</span>
+      <button class="lect-btn" id="abrirLegado" aria-expanded="false" aria-controls="legado">Sinek<span class="etiqueta">I · Su legado</span></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="mono">Verifica cada dato en la fuente original</span>
+  <span class="mono">Práctica del súper cerebro</span>
+</footer>
+
+<div class="velo-m" id="veloM" hidden></div>
+<div class="velo" id="velo"></div>
+
+<aside class="panel" id="panelPorque" role="dialog" aria-modal="true" aria-labelledby="panelPorqueT" aria-hidden="true">
+  <button class="cerrar" id="cerrarPorque">Cerrar</button>
+  <h3 id="panelPorqueT">Empieza con el porqué</h3>
+  <h4>1. El Círculo Dorado y la biología de la decisión</h4>
+  <p>Sinek organiza el comportamiento humano en tres anillos concéntricos que van de adentro hacia afuera:</p>
+  <ul>
+    <li><strong>Por qué (el núcleo):</strong> Tu causa, creencia o propósito central. Explica por qué existís más allá de facturar o cumplir metas.</li>
+    <li><strong>Cómo (el anillo medio):</strong> Tus principios, procesos y decisiones prácticas que hacen tangible ese Por qué.</li>
+    <li><strong>Qué (el anillo externo):</strong> Lo que hacés, vendés o entregás en concreto. Es lo más visible, pero rara vez genera lealtad profunda por sí solo.</li>
+  </ul>
+  <p>En el libro, Sinek vincula este modelo con la estructura del cerebro humano: el neocórtex procesa datos, lógica y características (Qué), mientras que el cerebro límbico rige emociones, confianza y decisiones de conducta. Cuando comunicás desde el Por qué, conectás primero con el nivel emocional y de valores antes de justificar con argumentos racionales.</p>
+
+  <h4>2. Inspiración frente a manipulación y el punto de inflexión</h4>
+  <ul>
+    <li><strong>Manipulación frente a inspiración:</strong> Recurrir a descuentos agresivos, miedo, urgencia artificial o presión constante puede mover números a corto plazo, pero desgasta la confianza. La inspiración convoca a personas que comparten tus valores y eligen sumarse por convicción.</li>
+    <li><strong>Ley de Difusión de la Innovación:</strong> Sinek señala que para ganar tracción sostenida no necesitás convencer a todos de entrada, sino conectar con los innovadores y primeros adoptantes (el primer tramo de la curva, alrededor del 15% al 18%). Ellos eligen por afinidad con el Por qué y luego ayudan a arrastrar a la mayoría pragmática.</li>
+  </ul>
+
+  <h4>3. La dupla "Por qué" y "Cómo" (y la trampa del éxito)</h4>
+  <ul>
+    <li><strong>Por qué sin Cómo se queda en el aire:</strong> Tener una gran visión o pasión no alcanza si nadie construye los sistemas, procesos y estándares diarios que la sostienen. Sinek destaca que las grandes historias suelen combinar perfiles orientados al Por qué con perfiles orientados al Cómo que bajan la idea a tierra.</li>
+    <li><strong>Cómo sin Por qué llega a un techo:</strong> Quien domina el Cómo y el Qué puede construir cosas eficientes o rentables, pero corre más riesgo de perder rumbo o quedarse sin alma cuando cambia el contexto.</li>
+    <li><strong>Perder el Por qué al crecer:</strong> Con el tamaño y el éxito, muchas organizaciones desplazan la causa original por cuotas, métricas de corto plazo o competencia externa. Sinek muestra cómo ese desvío erosiona la cultura y la diferenciación.</li>
+  </ul>
+</aside>
+<aside class="panel" id="panelValores" role="dialog" aria-modal="true" aria-labelledby="panelValoresT" aria-hidden="true">
+  <button class="cerrar" id="cerrarValores">Cerrar</button>
+  <h3 id="panelValoresT">Sus valores</h3>
+  <h4>1. Sus valores fundamentales</h4>
+  <ul>
+    <li><strong>Propósito antes que transacción (Why first):</strong> Creer que las decisiones importantes deben nacer de una convicción clara sobre el impacto positivo que queremos generar, y no solo de oportunismo o manipulación de corto plazo.</li>
+    <li><strong>Empatía y cuidado mutuo:</strong> Entender el liderazgo como una responsabilidad humana, no como un rango o privilegio. Para Sinek, cuidar del bienestar emocional y psicológico de quienes nos rodean es la base de cualquier equipo sólido.</li>
+    <li><strong>Confianza y seguridad psicológica:</strong> Valorar entornos donde las personas pueden decir la verdad, equivocarse sin miedo a represalias y colaborar sin tener que defenderse todo el tiempo de sus propios compañeros.</li>
+    <li><strong>Optimismo realista y coraje:</strong> Sostener la convicción de que el futuro puede ser mejor si trabajamos juntos para construirlo, asumiendo el costo personal o estratégico de tomar decisiones difíciles cuando los principios están en juego.</li>
+    <li><strong>Visión de largo plazo (mentalidad infinita):</strong> Priorizar la continuidad, la salud de la cultura y la integridad por encima de "ganar" una métrica rápida, un trimestre o una competencia puntual.</li>
+    <li><strong>Humildad y aprendizaje continuo:</strong> Reconocer que nadie tiene todas las respuestas, que los "rivales dignos" nos muestran dónde mejorar y que siempre hay espacio para evolucionar sin arrogancia.</li>
+  </ul>
+</aside>
+
+<div class="modal amplio" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
+  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar">Cerrar ×</button>
+  <h3 id="legT">Su legado</h3>
+  <p>Contenido pendiente de tu material.</p>
+</div>
+
+<div class="modal amplio" id="modalObra" role="dialog" aria-modal="true" aria-labelledby="obraT" hidden>
+  <button class="cerrar-m" id="cerrarObra" aria-label="Cerrar">Cerrar ×</button>
+  <h3 id="obraT">Obra</h3>
+  <p>Contenido pendiente de tu material.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const veloM = $('veloM');
+function abrirLeg(){ $('legado').hidden = false; veloM.hidden = false; $('abrirLegado').setAttribute('aria-expanded','true'); $('cerrarLeg').focus(); }
+function cerrarLeg(){ $('legado').hidden = true; veloM.hidden = true; $('abrirLegado').setAttribute('aria-expanded','false'); $('abrirLegado').focus(); }
+$('abrirLegado').addEventListener('click', abrirLeg);
+$('cerrarLeg').addEventListener('click', cerrarLeg);
+veloM.addEventListener('click', () => { if (!$('legado').hidden) cerrarLeg(); if (!$('modalObra').hidden) cerrarObra(); });
+
+function abrirObra(titulo){ $('obraT').textContent = titulo; $('modalObra').hidden = false; veloM.hidden = false; $('cerrarObra').focus(); }
+function cerrarObra(){ $('modalObra').hidden = true; veloM.hidden = true; $('cerrarObra').blur(); }
+document.querySelectorAll('.btn-obra').forEach(b => b.addEventListener('click', () => abrirObra(b.dataset.titulo)));
+$('cerrarObra').addEventListener('click', cerrarObra);
+
+const velo = $('velo'), pVal = $('panelValores');
+function abrirVal(){ pVal.classList.add('abierto'); velo.classList.add('abierto'); pVal.setAttribute('aria-hidden','false'); $('abrirValores').setAttribute('aria-expanded','true'); $('cerrarValores').focus(); }
+function cerrarVal(){ pVal.classList.remove('abierto'); velo.classList.remove('abierto'); pVal.setAttribute('aria-hidden','true'); $('abrirValores').setAttribute('aria-expanded','false'); $('abrirValores').focus(); }
+$('abrirValores').addEventListener('click', abrirVal);
+$('cerrarValores').addEventListener('click', cerrarVal);
+velo.addEventListener('click', () => { if (pVal.classList.contains('abierto')) cerrarVal(); if (pPorque.classList.contains('abierto')) cerrarPorque(); });
+
+const pPorque = $('panelPorque');
+function abrirPorque(){ pPorque.classList.add('abierto'); velo.classList.add('abierto'); pPorque.setAttribute('aria-hidden','false'); $('abrirPorque').setAttribute('aria-expanded','true'); $('cerrarPorque').focus(); }
+function cerrarPorque(){ pPorque.classList.remove('abierto'); velo.classList.remove('abierto'); pPorque.setAttribute('aria-hidden','true'); $('abrirPorque').setAttribute('aria-expanded','false'); $('abrirPorque').focus(); }
+$('abrirPorque').addEventListener('click', abrirPorque);
+$('cerrarPorque').addEventListener('click', cerrarPorque);
+
+document.querySelectorAll('.col-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const col = btn.parentElement, body = col.querySelector('.col-body'), abre = !col.classList.contains('open');
+    document.querySelectorAll('.col').forEach(c => { c.classList.remove('open'); c.querySelector('.col-btn').setAttribute('aria-expanded','false'); const b = c.querySelector('.col-body'); if (b) b.hidden = true; });
+    if (abre) { col.classList.add('open'); btn.setAttribute('aria-expanded','true'); body.hidden = false; }
+  });
+});
+
+const menuBtn = $('menuBtn'), menu = $('menu');
+menuBtn.addEventListener('click', () => {
+  const abre = !menu.classList.contains('on');
+  menu.classList.toggle('on', abre);
+  menu.setAttribute('aria-hidden', String(!abre));
+  menuBtn.setAttribute('aria-expanded', String(abre));
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (menu.classList.contains('on')) { menu.classList.remove('on'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.focus(); }
+  else if (!$('legado').hidden) cerrarLeg();
+  else if (!$('modalObra').hidden) cerrarObra();
+  else if (pVal.classList.contains('abierto')) cerrarVal();
+  else if (pPorque.classList.contains('abierto')) cerrarPorque();
+});
+</script>
+</body>
+</html>

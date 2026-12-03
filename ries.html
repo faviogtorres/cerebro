@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Ries · Súper cerebro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e; --ink: #efede8; --muted: #8d887e; --line: #2a2926; --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
+  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-top { padding-right: 72px; }
+  .cover h1 { font: 700 clamp(90px, 21vw, 340px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; }
+  .retrato img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% center; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dicotomía */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; margin: 0; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; font-size: 16px; max-width: 42ch; }
+
+  .modal.amplio { aspect-ratio: auto; width: min(680px, 92vw); max-height: 86vh; }
+  .modal.amplio h4 { font: 700 19px/1.2 var(--grotesk); color: var(--accent); margin: 26px 0 10px; }
+  .modal.amplio ul { padding-left: 18px; margin: 0 0 10px; }
+  .modal.amplio li { font-size: 14.5px; line-height: 1.6; color: #d4d1ca; margin-bottom: 8px; }
+  .modal.amplio p { font-size: 14.5px; line-height: 1.6; color: #d4d1ca; margin: 0 0 10px; }
+  .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--accent); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .btn-ej:hover, .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  .pp-btn { display: inline-block; margin-top: 28px; }
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(480px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel ul { list-style: none; padding: 0; margin: 0; }
+  .panel li.pil { border-top: 1px solid var(--line); padding: 18px 0; font-size: 15px; line-height: 1.6; color: #d4d1ca; }
+  .panel li.pil b { display: block; font: 700 19px/1.25 var(--grotesk); color: var(--accent); margin-bottom: 8px; }
+  /* Clave */
+  .clave { padding: 96px 6vw; }
+  .clave h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 40px; }
+  .clave h3 { font: 700 clamp(26px, 3vw, 36px)/1.1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 14px; }
+  .clave .bloque-c { border-top: 1px solid var(--line); padding: 28px 0 36px; display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  .clave .bloque-c p { margin: 0; color: var(--muted); font-size: 16px; max-width: 60ch; }
+  ol.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; max-width: 60ch; }
+  ol.pasos li { counter-increment: paso; position: relative; padding: 0 0 12px 56px; font-size: 16px; }
+  ol.pasos li::before { content: counter(paso, decimal-leading-zero); position: absolute; left: 0; top: 0; font: 500 13px/1.6 var(--mono); color: var(--accent); }
+  .clave dl { display: grid; gap: 18px; margin: 0; max-width: 60ch; }
+  .clave dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .clave dd { margin: 4px 0 0; font-size: 16px; }
+  @media (max-width: 760px) { .clave .bloque-c { grid-template-columns: 1fr; } }
+  /* Preguntas profundas: editorial */
+  .preg { padding: 96px 6vw; border-top: 1px solid var(--line); }
+  .preg h2 { font: italic 400 clamp(48px, 7vw, 104px)/0.98 var(--serif); margin: 0 0 56px; max-width: 14ch; }
+  .preg ol { list-style: none; counter-reset: pg; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .preg li { counter-increment: pg; position: relative; border-top: 1px solid var(--line); padding: 36px 36px 40px 0; }
+  .preg li:nth-child(even) { padding-left: 36px; border-left: 1px solid var(--line); }
+  .preg li::before { content: counter(pg, decimal-leading-zero); display: block; font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--accent); margin-bottom: 22px; }
+  .preg li p { margin: 0; font: italic 400 clamp(24px, 2.6vw, 34px)/1.2 var(--serif); color: var(--ink); max-width: 22ch; }
+  @media (max-width: 760px) { .preg ol { grid-template-columns: 1fr; } .preg li:nth-child(even) { padding-left: 0; border-left: 0; } }
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col-body > p a { color: var(--accent); }
+  .col:nth-child(3) .col-body > p { color: var(--bg); opacity: .8; }
+  .col:nth-child(3) .col-body > p a { color: var(--bg); }
+  .col-body dl { display: grid; gap: 18px; margin: 0; }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+  .col-body dd { margin: 4px 0 0; font-size: 16px; }
+  .col:nth-child(3) .col-body dd .acc { color: var(--bg); text-decoration: underline; }
+  .col:nth-child(3) .btn-ej { color: var(--bg); border-color: var(--bg); }
+  .col:nth-child(3) .btn-ej:hover, .col:nth-child(3) .btn-ej:focus-visible { background: var(--bg); color: var(--accent); }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+
+  /* Paneles y modales */
+  .velo, .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .velo-m { background: rgba(0, 0, 0, .6); z-index: 20; opacity: 1; pointer-events: auto; }
+  .velo-m[hidden] { display: none; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Menú hamburguesa */
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  .menu-idx { display: inline-block; margin-top: 32px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+  .menu-idx:hover, .menu-idx:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 860px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .ml { grid-template-columns: 48px 1fr; row-gap: 8px; }
+    .ml .mest { grid-column: 2; justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .panel h4 { font: 700 19px/1.25 var(--grotesk); color: var(--accent); margin: 26px 0 10px; }
+  .panel p { font-size: 15px; line-height: 1.6; color: #d4d1ca; margin: 0 0 10px; }
+  .panel ul { list-style: none; padding: 0; margin: 0 0 10px; }
+  .panel ul li { font-size: 15px; line-height: 1.6; color: #d4d1ca; padding: 10px 0; border-top: 1px solid var(--line); }
+  .panel ol.pasos li { font-size: 15px; line-height: 1.6; color: #d4d1ca; padding-left: 56px; }
+  .panel li strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
+<li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
+<li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li>
+<li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li>
+<li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li>
+<li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li>
+<li><a class='ml hecho' href='katie.html'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li>
+<li><a class='ml hecho' href='tracy.html'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li>
+<li><a class='ml hecho' href='robbins.html'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
+<li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
+<li><a class='ml hecho' href='brown.html'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
+<li><a class='ml inactiva' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho actual' href='ries.html' aria-current='page'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
+</ul></div></nav>
+
+<header class="cover">
+  <div class="cover-top mono">
+    <span>Práctica del súper cerebro</span>
+    <span>Estados Unidos · Emprendimiento</span>
+  </div>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Eric<br>Ries
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/eric-ries.png" alt="Eric Ries sonriendo, con gafas de montura oscura y camisa negra, frente a un fondo azul verdoso.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="sub">Un método para aprender rápido antes de escalar.</p>
+    <p class="mono">Nacimiento: 22 de septiembre de 1978 · Vive<br><span class="acc">D</span> documentado &nbsp; · &nbsp; <span>I</span> interpretación</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <em>Estudió en Yale y llevó la experimentación al centro de la creación de empresas.</em>
+        <p>Eric Ries nació en Estados Unidos el 22 de septiembre de 1978 y estudió en Yale. Fue cofundador y director técnico de IMVU, fundó el Long-Term Stock Exchange y Answer.AI.</p>
+        <p>Eric Ries creó el movimiento Lean Startup, que aplica la experimentación científica, la reducción del desperdicio y el aprendizaje validado a proyectos que nacen bajo incertidumbre.</p>
+        <p>Ries construyó su enfoque a partir de sus propias experiencias como fundador de startups —incluyendo tropiezos en sus primeros proyectos—, de la manufactura lean (inspirada en el sistema de producción de Toyota), del customer development y del desarrollo ágil. También ha impulsado iniciativas de gestión empresarial moderna y gobernanza de largo plazo, como The Startup Way y la Long-Term Stock Exchange.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>Construir, medir y aprender <span>antes de escalar.</span></p>
+  <button class="enlace" id="abrirPilares" aria-controls="panelPil" aria-expanded="false" style="margin-top:14px">Pilares conceptuales <span aria-hidden="true">↗</span></button>
+</section>
+
+<section>
+  <div class="dicotomia">
+    <div class="lado">
+      <div class="bloque si">
+        <span class="mono">Hipótesis</span>
+        <ul>
+          <li>definir qué queremos probar</li>
+          <li>construir lo mínimo</li>
+          <li>medir el resultado</li>
+        </ul>
+        <h3>Aprender</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Tratar cada idea de negocio como una hipótesis que hay que poner a prueba. <span class="acc">I</span></dd></div>
+        <div><dt>Prueba</dt><dd>¿Qué resultado concreto me diría que la idea no funciona?</dd></div>
+        <div><dt>Error común</dt><dd>Construir todo antes de saber si alguien lo necesita.</dd></div>
+      </dl>
+    </div>
+    <div class="lado">
+      <div class="bloque no">
+        <span class="mono">Decisión</span>
+        <ul>
+          <li>revisar los datos</li>
+          <li>girar o perseverar</li>
+          <li>registrar la decisión</li>
+        </ul>
+        <h3>Ajustar</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Decidir si conviene cambiar de rumbo o seguir, a partir de lo que mostraron los datos. <span class="acc">I</span></dd></div>
+        <div><dt>Prueba</dt><dd>Si los datos fueran distintos a lo esperado, ¿qué cambiaría de mi plan?</dd></div>
+        <div><dt>Error común</dt><dd>Seguir el plan original por orgullo, sin revisar la evidencia.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="clave">
+  <h2>Herramientas y prácticos clave del enfoque Ries</h2>
+  <dl>
+    <div><dt>Definir la hipótesis antes de construir</dt><dd>Escribí qué creés que hará el usuario y qué señal concreta confirmaría o refutaría esa idea.</dd></div>
+    <div><dt>Diseñar el MVP más acotado posible</dt><dd>Buscá el camino más corto para testear el supuesto central sin construir adornos prematuros.</dd></div>
+    <div><dt>Separar métricas vanidosas de señales de valor</dt><dd>Revisá qué números solo alimentan el ego y cuáles muestran retención, uso real o disposición a comprometerse.</dd></div>
+    <div><dt>Programar revisiones de «pivotar o perseverar»</dt><dd>Fijá momentos explícitos para evaluar los datos y decidir si ajustás el rumbo, en vez de esperar a quedarte sin energía o presupuesto.</dd></div>
+  </dl>
+</section>
+
+<section class="preg">
+  <h2>Preguntas profundas para estudiar a Eric Ries</h2>
+  <ol>
+    <li><p>¿Qué parte de un proyecto o hábito estoy construyendo o puliendo en silencio antes de probarlo con realidad concreta?</p></li>
+    <li><p>¿Qué «métricas vanidosas» (horas invertidas, ideas acumuladas, avances aparentes) me dan falsa sensación de progreso?</p></li>
+    <li><p>¿Cuál sería el experimento más pequeño y honesto que puedo hacer esta semana para validar una hipótesis clave?</p></li>
+    <li><p>¿Cuándo conviene perseverar con disciplina diaria y cuándo una señal real indica que hay que pivotar el enfoque?</p></li>
+  </ol>
+</section>
+
+<section>
+  <div class="trama" aria-hidden="true"></div>
+</section>
+
+<section>
+  <div class="wrap cap" style="padding-bottom:0">
+    <div class="n">02</div>
+    <div>
+      <h2>Obras</h2>
+      <p>Libros de Eric Ries.</p>
+    </div>
+  </div>
+  <div class="wrap obras">
+    <div class="acordeon" id="acordeon">
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-lean">
+          <span class="mono">D</span>
+          <span class="col-t">The Lean Startup</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-lean" hidden>
+          <h4>The Lean Startup</h4>
+          <p><a href="https://google.com/search?q=El+M%C3%A9todo+Lean+Startup&prds=catalogid%3A11132781526170434010%2Cgpcid%3A3862471427955092382%2CheadlineOfferDocid%3A128611711229891136%2Cmid%3A576462235221544934%2Cproductid%3A10833508688346534834%2Cpvo%3A38%2Cpvt%3Ahg%2Crds%3APC_3862471427955092382%7CPROD_PC_3862471427955092382&ibp=oshop&gemcid=c_f2fd2bf1cc9af3ae&gemrid=r_526eb4a329aaa26f&pvo=38&opi=103135050&gl=AR&hl=es&noiga=1&gemsp=AUrgUwq1hbk8rAR9FvcbrgBH3p9mpuLj8VopEPKZhDgQETPmwLCFd1hxbQ" target="_blank" rel="noopener">El Método Lean Startup</a> (The Lean Startup, 2011) propone un cambio de eje en la forma de crear productos y proyectos nuevos: en lugar de pasar meses escribiendo planes rígidos o construyendo una solución completa en secreto, su objetivo es descubrir lo antes posible qué aporta valor real mediante experimentos rápidos con personas reales.</p>
+          <button class="btn-ej" id="abrirLean" aria-controls="panelLean" aria-expanded="false">Más sobre el método →</button>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-way">
+          <span class="mono">D</span>
+          <span class="col-t">The Startup Way</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-way" hidden>
+          <h4>The Startup Way</h4>
+          <p><a href="https://google.com/search?q=El+Camino+Hacia+El+Lean+Startup+-+ERIC+RIES&prds=catalogid%3A17561568450283592038%2CheadlineOfferDocid%3A4235534978726859116%2Cproductid%3A11658235411990469840%2Cpvo%3A38%2Cpvt%3Ahg&ibp=oshop&gemcid=c_f2fd2bf1cc9af3ae&gemrid=r_589f1313939b6885&pvo=38&opi=103135050&gl=AR&hl=es&noiga=1&gemsp=AUrgUwoFad7Cc4Rbp6Qepcp5U82WshqwwlbLS895h8tM9guJ46yxcOAgVg" target="_blank" rel="noopener">El Camino Hacia El Lean Startup</a> (The Startup Way, 2017) es la evolución del primer libro de Eric Ries. Si El método Lean Startup explica cómo validar una idea desde cero en un equipo chico, esta obra aborda el problema siguiente: ¿cómo sostener la experimentación, la agilidad y el crecimiento a largo plazo dentro de empresas ya establecidas, organizaciones complejas o equipos que empiezan a escalar?</p>
+          <button class="btn-ej" id="abrirWay" aria-controls="panelWay" aria-expanded="false">Más sobre el método →</button>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-leader">
+          <span class="mono">D</span>
+          <span class="col-t">The Leader's Guide</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-leader" hidden>
+          <h4>The Leader's Guide</h4>
+          <p><a href="https://google.com/search?q=The+Leader%27s+Guide+by+Eric+Ries&prds=catalogid%3A10395543027458889628%2CheadlineOfferDocid%3A3725161638983330729%2Cproductid%3A17657713304430377531%2Cpvo%3A38%2Cpvt%3Ahg&ibp=oshop&gemcid=c_f2fd2bf1cc9af3ae&gemrid=r_786a12f36ba3eef0&pvo=38&opi=103135050&gl=AR&hl=es&noiga=1&gemsp=AUrgUwrvhj7We7zYCSMQcaqPtpYECI3733b4oh3OIXUxOON-7HPchqnNPg" target="_blank" rel="noopener">The Leader's Guide</a> (2015–2016) es una guía de campo nacida de un experimento del propio Eric Ries en Kickstarter. A diferencia de sus libros editoriales tradicionales, lo concibió como un manual práctico y vivo para emprendedores, líderes de producto y ejecutivos que ya entendían la teoría de El método Lean Startup pero necesitaban resolver las fricciones reales de aplicarla en equipos y organizaciones.</p>
+          <button class="btn-ej" id="abrirLeader" aria-controls="panelLeader" aria-expanded="false">Ver casos y herramientas →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap legado">
+    <div class="cap" style="padding:0 0 56px">
+      <div class="n">03</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Eric</span>
+      <button class="lect-btn" id="abrirLegado" aria-expanded="false" aria-controls="legado">Ries<span class="etiqueta">I · Su legado</span></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="mono">Verifica cada dato en la fuente original</span>
+  <span class="mono">Práctica del súper cerebro</span>
+</footer>
+
+<div class="velo" id="velo"></div>
+<div class="velo-m" id="veloM" hidden></div>
+
+<aside class="panel" id="panelPil" role="dialog" aria-modal="true" aria-labelledby="panelPilT" aria-hidden="true">
+  <button class="cerrar" id="cerrarPil">Cerrar</button>
+  <h3 id="panelPilT">Pilares conceptuales</h3>
+  <ul>
+    <li class="pil"><b>Startup como experimento bajo incertidumbre:</b> Para Ries, una startup no es solo una empresa tecnológica recién nacida, sino cualquier organización o iniciativa dedicada a crear algo nuevo en condiciones de alta incertidumbre.</li>
+    <li class="pil"><b>Aprendizaje validado (validated learning):</b> El progreso real no se mide por haber escrito un plan extenso ni por sumar funciones sin probar, sino por demostrar con evidencia conductual qué funciona y qué no.</li>
+    <li class="pil"><b>Circuito Construir–Medir–Aprender:</b> La unidad básica de avance consiste en convertir una hipótesis en un producto o prueba mínima (Construir), medir cómo responden las personas (Medir) y decidir si se Aprende para perseverar o pivotar.</li>
+    <li class="pil"><b>Producto Mínimo Viable (MVP):</b> Es la versión más simple de una propuesta que permite iniciar un ciclo completo de aprendizaje con el menor esfuerzo y tiempo posible, evitando gastar meses construyendo algo que nadie pide.</li>
+    <li class="pil"><b>Pivotar o perseverar:</b> Tras medir resultados reales, el equipo decide si mantiene el rumbo actual (perseverar) o hace un cambio estructurado de estrategia manteniendo los aprendizajes (pivotar), sin caer en la negación ni en los cambios caprichosos.</li>
+    <li class="pil"><b>Contabilidad de la innovación y métricas accionables:</b> Propone medir el avance de proyectos nuevos con hitos y métricas claras que reflejen conducta real, desconfiando de las métricas vanidosas (números que lucen bien en un gráfico pero no guían buenas decisiones).</li>
+  </ul>
+</aside>
+
+<aside class="panel" id="panelLean" role="dialog" aria-modal="true" aria-labelledby="panelLeanT" aria-hidden="true">
+  <button class="cerrar" id="cerrarLean">Cerrar</button>
+  <h3 id="panelLeanT">El Método Lean Startup</h3>
+  <h4>1. Los 5 principios rectores del libro <span class="mono">D</span></h4>
+  <p>Ries organiza toda la obra alrededor de cinco ideas base:</p>
+  <ol class="pasos">
+    <li><strong>Los emprendedores están en todas partes:</strong> Una startup no depende del tamaño de la oficina ni de la industria; es cualquier grupo o proyecto humano diseñado para crear un producto o servicio nuevo bajo incertidumbre extrema.</li>
+    <li><strong>El espíritu emprendedor es gestión (management):</strong> Innovar no significa improvisar sin orden; exige un tipo específico de gestión adaptado a entornos donde todavía no hay certezas.</li>
+    <li><strong>Aprendizaje validado (validated learning):</strong> El progreso real no se mide por cuánto código escribiste ni cuántas horas trabajaste, sino por demostrar con evidencia real qué funciona para los usuarios y qué hace sostenible el modelo.</li>
+    <li><strong>Circuito Crear–Medir–Aprender:</strong> Toda iniciativa avanza convirtiendo ideas en pruebas concretas (Crear), observando cómo reaccionan las personas (Medir) y decidiendo si continuar por el mismo camino o cambiar de rumbo (Aprender).</li>
+    <li><strong>Contabilidad de la innovación:</strong> Para rendir cuentas sin usar métricas tradicionales que aún no aplican, hace falta medir hitos de aprendizaje, establecer una línea base con un MVP y evaluar si cada ajuste mejora el comportamiento real de los usuarios.</li>
+  </ol>
+
+  <h4>2. Estructura del libro (3 partes) <span class="mono">D</span></h4>
+  <ul>
+    <li><strong>Parte I — Ver (Vision):</strong> Define qué es una startup, explica por qué los métodos de gestión tradicionales fallan cuando hay alta incertidumbre y presenta el aprendizaje validado como unidad real de progreso.</li>
+    <li><strong>Parte II — Dirigir (Steer):</strong> Es el corazón operativo del libro. Detalla el bucle Crear–Medir–Aprender, cómo formular las hipótesis más arriesgadas (hipótesis de valor e hipótesis de crecimiento), cómo diseñar un Producto Mínimo Viable (MVP), cómo leer métricas accionables frente a métricas vanidosas y cuándo pivotar o perseverar.</li>
+    <li><strong>Parte III — Acelerar (Accelerate):</strong> Explica cómo mantener la velocidad sin perder calidad a medida que el proyecto crece: trabajar en lotes pequeños, usar los tres motores de crecimiento (pegajoso, viral y remunerado), aplicar la técnica de los Cinco Porqués para resolver problemas de raíz e integrar la innovación continua.</li>
+  </ul>
+
+  <h4>3. Herramientas y prácticas clave del método <span class="mono">D</span></h4>
+  <ul>
+    <li><strong>Separar hipótesis de valor e hipótesis de crecimiento:</strong>
+      <ul>
+        <li><strong>Hipótesis de valor:</strong> ¿El producto entrega un beneficio real cuando alguien lo usa?</li>
+        <li><strong>Hipótesis de crecimiento:</strong> ¿Cómo lo descubren y adoptan nuevos usuarios de forma sostenida?</li>
+      </ul>
+    </li>
+    <li><strong>Construir el MVP más simple posible:</strong> Lanzar la versión mínima que permita validar el supuesto más riesgoso (puede ser un prototipo, una página de prueba o un servicio manual "conserje") antes de invertir en desarrollo completo.</li>
+    <li><strong>Distinguir métricas accionables de métricas vanidosas:</strong> Desconfiar de totales acumulados que siempre suben (visitas totales, descargas sueltas) y mirar tasas por cohorte, retención, activación o recurrencia que indiquen si una mejora realmente funcionó.</li>
+    <li><strong>Elegir el tipo de pivote cuando los datos lo piden:</strong> Si la evidencia refuta la hipótesis inicial, pivotar no es fracasar, sino cambiar la estrategia manteniendo la visión (por ejemplo, cambiar de segmento de usuario, de canal, de problema principal o de modelo de ingresos).</li>
+  </ul>
+
+  <h4>4. Preguntas profundas para estudiar el libro <span class="mono">I</span></h4>
+  <ul>
+    <li>¿Cuál es la suposición más arriesgada ("salto de fe") de mi proyecto actual que todavía no puse a prueba con usuarios reales?</li>
+    <li>¿Qué estoy construyendo hoy por perfeccionismo o costumbre que podría recortar para lanzar un MVP esta misma semana?</li>
+    <li>¿Qué número o indicador miro hoy que en realidad es una métrica vanidosa, y cuál sería una métrica accionable honesta?</li>
+    <li>¿Qué señales concretas me indicarían que debo perseverar y cuáles me dirían con claridad que es momento de pivotar?</li>
+  </ul>
+</aside>
+
+<aside class="panel" id="panelWay" role="dialog" aria-modal="true" aria-labelledby="panelWayT" aria-hidden="true">
+  <button class="cerrar" id="cerrarWay">Cerrar</button>
+  <h3 id="panelWayT">El Camino Hacia El Lean Startup</h3>
+  <h4>1. Tesis central: la gestión emprendedora como disciplina formal <span class="mono">D</span></h4>
+  <p>Ries plantea que las organizaciones modernas necesitan convivir con dos motores a la vez:</p>
+  <ul>
+    <li><strong>La gestión tradicional (general management):</strong> Excelente para ejecutar negocios maduros, predecibles y con procesos estables.</li>
+    <li><strong>La gestión emprendedora (entrepreneurial management):</strong> Una función formal y permanente (al mismo nivel que finanzas, marketing o producto) diseñada para explorar oportunidades nuevas bajo incertidumbre sin frenar el negocio central.</li>
+  </ul>
+
+  <h4>2. Los 5 principios de The Startup Way <span class="mono">D</span></h4>
+  <ol class="pasos">
+    <li><strong>Innovación continua:</strong> Dejar de depender de un único "golpe de suerte" o proyecto aislado para instalar sistemas repetibles de descubrimiento en toda la organización.</li>
+    <li><strong>La startup como unidad atómica de trabajo:</strong> Formar equipos pequeños, multifuncionales y autónomos capaces de ejecutar ciclos Crear–Medir–Aprender sin pedir diez aprobaciones burocráticas.</li>
+    <li><strong>La función que falta (emprendimiento):</strong> Crear roles, métricas y trayectorias profesionales propias para quienes lideran iniciativas nuevas, en lugar de juzgarlos con reglas de áreas maduras.</li>
+    <li><strong>La segunda fundación:</strong> Transformar una organización establecida exige rediseñar sus incentivos y su cultura con la misma seriedad con la que se fundó por primera vez.</li>
+    <li><strong>Transformación continua:</strong> Aceptar que la adaptación no es un evento único con fecha de cierre, sino una capacidad permanente del ADN de la organización.</li>
+  </ol>
+
+  <h4>3. Herramientas y mecanismos prácticos del libro <span class="mono">D</span></h4>
+  <ul>
+    <li><strong>Islas de libertad (Islands of Freedom):</strong> Espacios protegidos donde un equipo pequeño puede experimentar con reglas propias y riesgo acotado sin poner en peligro toda la estructura principal.</li>
+    <li><strong>Financiación medida (Metered Funding):</strong> En lugar de aprobar presupuestos gigantes basados en pronósticos teóricos a cinco años, liberar recursos por etapas a medida que el equipo demuestra aprendizaje validado con usuarios reales.</li>
+    <li><strong>Hitos redefinidos:</strong> Medir el avance de proyectos nuevos por hitos de aprendizaje y tracción real (retención, activación, comportamiento), no por cumplir fechas de un cronograma rígido.</li>
+    <li><strong>Sistemas de incentivos y carrera:</strong> Premiar el aprendizaje riguroso —incluso cuando un experimento refuta una idea a tiempo y ahorra recursos— en vez de castigar el error honesto.</li>
+  </ul>
+  <p>Hoja de ruta en 3 fases para transformar una organización:</p>
+  <ol class="pasos">
+    <li><strong>Masa crítica:</strong> Empezar con pocos proyectos piloto y campeones internos que demuestren resultados concretos.</li>
+    <li><strong>Escalamiento:</strong> Extender herramientas, métricas y capacitación a más equipos y áreas.</li>
+    <li><strong>Sistemas profundos:</strong> Rediseñar finanzas, recursos humanos, gobernanza y cultura para que el cambio no dependa solo del entusiasmo inicial.</li>
+  </ol>
+
+  <h4>4. Preguntas profundas para estudiar el libro <span class="mono">I</span></h4>
+  <ul>
+    <li>¿Qué espacio protegido ("isla de libertad") puedo crear hoy para probar ideas nuevas sin desordenar mis compromisos principales?</li>
+    <li>¿En qué proyectos estoy asignando tiempo o dinero "todo de golpe" en lugar de hacerlo por etapas según evidencia real?</li>
+    <li>¿Qué reglas, hábitos o métricas viejas de mi entorno castigan el experimento rápido y premian solo lo predecible?</li>
+    <li>¿Cómo puedo combinar la agilidad experimental de Ries con la disciplina diaria de Tracy, la visión de largo plazo de Buffett y la regulación emocional de Dispenza?</li>
+  </ul>
+</aside>
+
+<aside class="panel" id="panelLeader" role="dialog" aria-modal="true" aria-labelledby="panelLeaderT" aria-hidden="true">
+  <button class="cerrar" id="cerrarLeader">Cerrar</button>
+  <h3 id="panelLeaderT">The Leader's Guide</h3>
+  <h4>Qué hace especial a este libro <span class="mono">I</span></h4>
+  <ul>
+    <li><strong>Un libro creado como un MVP:</strong> Ries lo lanzó mediante una campaña exclusiva en Kickstarter (con más de 9.600 patrocinadores) acompañada de una comunidad cerrada de practicantes (beta testers). Las preguntas, bloqueos y casos reales que surgieron en esa comunidad alimentaron directamente la escritura de El camino hacia el Lean Startup (The Startup Way).</li>
+    <li><strong>Puente entre teoría y fricción cotidiana:</strong> Mientras El método Lean Startup explica el marco conceptual, esta guía responde preguntas concretas de implementación: qué hacer cuando un área financiera o legal frena un experimento, cómo medir equipos nuevos sin matarlos con métricas viejas y cómo liderar sin microgestionar.</li>
+  </ul>
+
+  <h4>1. Ejes prácticos que trabaja The Leader's Guide <span class="mono">D</span></h4>
+  <ol class="pasos">
+    <li><strong>Separar visión, estrategia y producto:</strong> Ries insiste en que la visión es el destino (lo que rara vez cambia), la estrategia es la ruta para llegar (lo que cambia mediante un pivote) y el producto es la expresión concreta (lo que cambia constantemente mediante optimización). Muchos conflictos de liderazgo ocurren por confundir un ajuste de estrategia con una traición a la visión.</li>
+    <li><strong>Desarmar los "saltos de fe" en conductas observables:</strong> Propone abandonar los planes de negocio extensos basados en proyecciones de hojas de cálculo para aislar las suposiciones de conducta humana más riesgosas (qué tiene que hacer un usuario real para que el modelo funcione) y probarlas con prototipos de bajo costo antes de escribir código complejo.</li>
+    <li><strong>Convertir áreas tradicionales en aliadas:</strong> Aborda cómo trabajar con finanzas, recursos humanos, tecnología o legales para que pasen de bloquear experimentos a diseñar reglas de juego protegidas (presupuestos por etapas, métricas de aprendizaje y autonomía acotada).</li>
+    <li><strong>Liderazgo con humildad y ética del esfuerzo:</strong> Subraya que el mayor desperdicio no es solo dinero, sino el tiempo y el talento de las personas construyendo algo que nadie quiere. Liderar bajo este enfoque exige empatía con el usuario, honestidad frente a los datos y disposición a corregir el rumbo sin ego.</li>
+  </ol>
+
+  <h4>2. Herramientas y preguntas clave para el líder o creador <span class="mono">I</span></h4>
+  <ul>
+    <li><strong>Auditoría de visión frente a estrategia:</strong> ¿Qué parte de mi proyecto es el propósito no negociable y qué parte es solo una hipótesis de camino que debería estar dispuesto a pivotar?</li>
+    <li><strong>Prueba antes del costo alto:</strong> ¿Qué puedo validar hoy con un prototipo ligero o una conversación real antes de comprometer semanas de construcción o capital?</li>
+    <li><strong>Protección del equipo y del foco:</strong> ¿Cómo protejo un espacio claro de experimentación para que la urgencia operativa del día a día no aplaste el aprendizaje nuevo?</li>
+  </ul>
+
+  <h4>Por qué es tan valioso este manual práctico <span class="mono">I</span></h4>
+  <ul>
+    <li><strong>El libro mismo fue un experimento en vivo:</strong> Ries lo lanzó exclusivamente por Kickstarter como un MVP con más de 9.600 patrocinadores. En lugar de escribir a puertas cerradas, iteró los borradores con lectores reales para descubrir qué ejemplos y herramientas destrababan los bloqueos más frecuentes.</li>
+    <li><strong>Saca el método del mundo del software:</strong> Muestra cómo validar rápido cuando fabricás piezas físicas, operás en sectores regulados (salud, dispositivos médicos, industria) o trabajás dentro de áreas internas de una empresa.</li>
+    <li><strong>Ataca el problema humano del liderazgo ("lo que mata la confianza"):</strong> Explica por qué los equipos dejan de experimentar cuando los líderes cambian las métricas sin acuerdo, quitan recursos apenas aparece una mala noticia o castigan el "fracaso productivo" (cuando un experimento ahorra millones al refutar una mala idea a tiempo).</li>
+    <li><strong>Da tácticas concretas de MVP sin humo:</strong> En lugar de quedarse en definiciones abstractas, baja seis estrategias repetibles para probar valor antes de construir todo el producto.</li>
+  </ul>
+
+  <h4>3. Ejemplos reales y tácticas incluidas en The Leader's Guide <span class="mono">D</span></h4>
+  <p>En sus adelantos y capítulos prácticos, Ries recoge casos reales de equipos con los que trabajó (muchos presentados originalmente con nombres anonimizados durante la etapa de prueba del libro):</p>
+  <ol class="pasos">
+    <li><strong>Manufactura e industria física — Pasar de 18 semanas a 24 horas:</strong> Un equipo industrial descubrió que los moldes de plástico tradicionales frenaban todo su aprendizaje porque cada iteración tardaba 18 semanas y era carísima. Cambiaron el material de los prototipos usando corte láser e impresión 3D, bajando el ciclo de prueba a 24 horas para validar diseños antes de mandar a fabricar los moldes definitivos.</li>
+    <li><strong>Dispositivos médicos y regulación — Vender con folletos antes de fabricar:</strong> Un equipo que desarrollaba equipamiento médico asumía que necesitaba terminar el dispositivo y aprobar toda la regulación antes de hablar con hospitales o compradores. Con apoyo temprano del área legal, diseñaron folletos basados en el diseño propuesto ("hacer hoy lo que pensabas hacer después") para medir interés real de compra antes de gastar años en ingeniería.</li>
+    <li><strong>Fundadores atrapados en el perfeccionismo — Recortar la función "indispensable":</strong> Ries relata el caso de unos cofundadores que frenaban el lanzamiento de su plataforma web porque faltaba una función que creían crítica para que la gente entendiera el sitio. Al hacerse dos preguntas simples ("¿El sitio funciona sin esto?" y "¿La gente puede completar la acción principal?"), lanzaron sin esa función y comprobaron que los usuarios avanzaban igual.</li>
+    <li><strong>Sistemas internos de IT — Tratar al usuario interno como cliente:</strong> Un equipo corporativo de tecnología dejó de diseñar sistemas nuevos "a puertas cerradas" para luego entregarlos por decreto a otras áreas. Adoptaron una mentalidad de servicio al cliente interno, co-creando prototipos tempranos con quienes iban a usar el sistema todos los días para evitar construir herramientas que nadie adoptara.</li>
+    <li><strong>General Electric (GE) y grandes organizaciones — "Islas de libertad" y juntas de crecimiento:</strong> En su trabajo con líderes como Jeff Immelt en GE, Ries sistematizó cómo armar equipos pequeños y dedicados (4 a 5 personas multifuncionales) con presupuesto acotado por etapas (metered funding) y revisiones periódicas frente a una junta de crecimiento (Growth Board) que decide si duplicar la apuesta, pivotar o cerrar el proyecto sin castigar al equipo por traer datos honestos.</li>
+  </ol>
+
+  <h4>4. Herramientas operativas que podés llevarte hoy <span class="mono">I</span></h4>
+  <ul>
+    <li><strong>Registro de predicciones (Predictions Log):</strong> Antes de lanzar una prueba, anotá por escrito qué esperás que pase y qué número confirmaría tu hipótesis; así evitás reinterpretar los resultados a tu favor después.</li>
+    <li><strong>La pregunta de las dos condiciones antes de lanzar:</strong> Si estás demorando algo por agregar detalles, preguntate: "¿Funciona sin esto?" y "¿El usuario puede completar la acción clave?". Si ambas respuestas son sí, lanzá.</li>
+    <li><strong>Regla de confianza del líder:</strong> Definí de antemano "qué es lo peor que puede pasar si este experimento sale mal" y acotá ese límite; dentro de ese marco, premiá traer la verdad rápido aunque sea una mala noticia.</li>
+  </ul>
+</aside>
+
+<div class="modal amplio" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
+  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar">Cerrar ×</button>
+  <h3 id="legT">Su legado</h3>
+  <p>El legado de Eric Ries consiste en haber transformado la creación de productos y proyectos de un acto de intuición o planificación rígida en una disciplina científica de aprendizaje rápido y reducción de desperdicio.</p>
+  <h4>Sus principales aportes (lo que queda en la cultura de trabajo)</h4>
+  <ul>
+    <li><strong>Vocabulario común para innovar bajo incertidumbre:</strong> Instaló conceptos hoy universales —MVP (Producto Mínimo Viable), pivote, aprendizaje validado, métricas vanidosas frente a accionables y el circuito Crear–Medir–Aprender— que permiten a equipos de diseño, ingeniería y negocio hablar un mismo idioma.</li>
+    <li><strong>Redefinir qué es "avanzar":</strong> Cambió el foco desde cuánto construís o planificás hacia cuánto aprendés sobre el comportamiento real de las personas con el menor gasto de tiempo y capital posible.</li>
+    <li><strong>Sacar el emprendimiento del "garaje" hacia cualquier organización:</strong> Con El camino hacia el Lean Startup (The Startup Way) y The Leader's Guide, demostró que los equipos pequeños, autónomos y financiados por etapas (metered funding) pueden convivir dentro de empresas grandes e instituciones sin romperlas.</li>
+    <li><strong>Conectar agilidad con ética y largo plazo:</strong> A través de la Long-Term Stock Exchange (LTSE) y su obra más reciente Incorruptibles, amplió su legado hacia cómo diseñar estructuras y reglas de gobernanza que protejan la misión de una organización frente a la presión del corto plazo.</li>
+  </ul>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const velo = $('velo'), veloM = $('veloM');
+const paneles = [
+  ['abrirPilares', 'panelPil', 'cerrarPil'],
+  ['abrirLean', 'panelLean', 'cerrarLean'],
+  ['abrirWay', 'panelWay', 'cerrarWay'],
+  ['abrirLeader', 'panelLeader', 'cerrarLeader']
+];
+function abrirPanel(bId, pId, cId){ const p = $(pId); p.classList.add('abierto'); velo.classList.add('abierto'); p.setAttribute('aria-hidden','false'); $(bId).setAttribute('aria-expanded','true'); $(cId).focus(); }
+function cerrarPanel(bId, pId){ const p = $(pId); p.classList.remove('abierto'); velo.classList.remove('abierto'); p.setAttribute('aria-hidden','true'); $(bId).setAttribute('aria-expanded','false'); $(bId).focus(); }
+function panelAbierto(){ return paneles.find(([b, p]) => $(p).classList.contains('abierto')); }
+paneles.forEach(([b, p, c]) => {
+  $(b).addEventListener('click', () => abrirPanel(b, p, c));
+  $(c).addEventListener('click', () => cerrarPanel(b, p));
+});
+velo.addEventListener('click', () => { const a = panelAbierto(); if (a) cerrarPanel(a[0], a[1]); });
+function abrirLeg(){ $('legado').hidden = false; veloM.hidden = false; $('abrirLegado').setAttribute('aria-expanded','true'); $('cerrarLeg').focus(); }
+function cerrarLeg(){ $('legado').hidden = true; veloM.hidden = true; $('abrirLegado').setAttribute('aria-expanded','false'); $('abrirLegado').focus(); }
+$('abrirLegado').addEventListener('click', abrirLeg);
+$('cerrarLeg').addEventListener('click', cerrarLeg);
+veloM.addEventListener('click', () => { if (!$('legado').hidden) cerrarLeg(); });
+
+document.querySelectorAll('.col-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const col = btn.parentElement, body = col.querySelector('.col-body'), abre = !col.classList.contains('open');
+    document.querySelectorAll('.col').forEach(c => { c.classList.remove('open'); c.querySelector('.col-btn').setAttribute('aria-expanded','false'); const b = c.querySelector('.col-body'); if (b) b.hidden = true; });
+    if (abre) { col.classList.add('open'); btn.setAttribute('aria-expanded','true'); body.hidden = false; }
+  });
+});
+
+const menuBtn = $('menuBtn'), menu = $('menu');
+menuBtn.addEventListener('click', () => {
+  const abre = !menu.classList.contains('on');
+  menu.classList.toggle('on', abre);
+  menu.setAttribute('aria-hidden', String(!abre));
+  menuBtn.setAttribute('aria-expanded', String(abre));
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (menu.classList.contains('on')) { menu.classList.remove('on'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.focus(); }
+  else if (!$('legado').hidden) cerrarLeg();
+  else { const a = panelAbierto(); if (a) cerrarPanel(a[0], a[1]); }
+});
+</script>
+</body>
+</html>

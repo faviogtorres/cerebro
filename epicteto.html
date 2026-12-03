@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epicteto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
+  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover h1 { font: 700 clamp(110px, 26vw, 420px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Persona con retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(260px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+  .retrato figcaption { margin-top: 8px; }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dicotomía */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; max-width: 42ch; }
+
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col:nth-child(3) .col-body > p { color: var(--bg); opacity: .8; }
+  .col-body dl { display: grid; gap: 18px; margin: 0; }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+  .col-body dd { margin: 4px 0 0; font-size: 16px; }
+  .col-body dd .acc { color: var(--accent); }
+  .col:nth-child(3) .col-body dd .acc { color: var(--bg); text-decoration: underline; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+  .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 20; }
+  .velo-m[hidden] { display: none; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  /* Panel lateral del libro */
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(460px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel dl { display: grid; gap: 22px; margin: 0; }
+  .panel dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .panel dd { margin: 6px 0 0; font-size: 16px; }
+  .panel .nota { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; }
+  .indice-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .ind { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); font: 500 11px/1 var(--mono); color: var(--muted); background: none; padding: 0; cursor: pointer; }
+  .ind:hover, .ind:focus-visible { border-color: var(--accent); outline: none; }
+  .ind:disabled { opacity: .25; cursor: default; }
+  .detalle { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; font-size: 16px; min-height: 96px; }
+  .ind.actual { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .col-body[hidden] { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Menú hamburguesa: perfiles de mentores */
+  .cover-top { padding-right: 72px; }
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
+<li><a class='ml hecho actual' href='epicteto.html' aria-current='page'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
+<li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li>
+<li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li>
+<li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li>
+<li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li>
+<li><a class='ml hecho' href='katie.html'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li>
+<li><a class='ml hecho' href='tracy.html'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li>
+<li><a class='ml hecho' href='robbins.html'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
+<li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
+<li><a class='ml hecho' href='brown.html'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
+<li><a class='ml inactiva' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho' href='ries.html'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
+</ul></div></nav>
+
+<header class="cover">
+  <div class="cover-top mono">
+    <span>Práctica del súper cerebro</span>
+    <span>Hierápolis, Frigia</span>
+  </div>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Epicteto
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/epicteto.png" alt="Pintura de un hombre barbado de perfil, en tonos cálidos y fondo oscuro. Autor y fecha por verificar.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="sub">Un hombre que nació esclavo y enseñó a elegir.</p>
+    <p class="mono">Nacimiento: año no conocido · entre c. 50 y 60<br><span class="acc">D</span> documentado &nbsp; · &nbsp; <span>I</span> interpretación</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <em>Nació esclavo. La libertad que enseñó no dependía de su condición.</em>
+        <p>Fue liberado y se formó con Musonio Rufo. Enseñó en Roma hasta que Domiciano expulsó a los filósofos, y después fundó una escuela en Nicópolis. No escribió nada: lo que sabemos llega por su discípulo Arriano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>Lo que nos perturba no son las cosas, <span>sino la opinión</span> que nos formamos de ellas.</p>
+  <p class="mono" style="margin-top:28px">Enquirídion, cap. 5 · <span class="acc">D</span></p>
+  <button class="enlace" id="abrirCap5" aria-controls="panel" aria-expanded="false" style="margin-top:14px">Ficha del libro <span class="flecha" aria-hidden="true">↗</span></button>
+</section>
+
+<section>
+  <div class="wrap dicotomia">
+    <div class="lado">
+      <div class="bloque si">
+        <span class="mono">Depende de mí</span>
+        <ul>
+          <li>juicio</li>
+          <li>impulso</li>
+          <li>deseo</li>
+          <li>aversión</li>
+        </ul>
+        <h3>Lo que es nuestro</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Nuestra manera de responder: juzgar, desear, rechazar y actuar.</dd></div>
+        <div><dt>Prueba</dt><dd>¿Puedo hacer esto aunque el resultado no esté en mis manos? Si sí, es nuestro.</dd></div>
+        <div><dt>Error común</dt><dd>Creer que controlar nuestra respuesta significa controlar lo que pasa.</dd></div>
+      </dl>
+    </div>
+    <div class="lado">
+      <div class="bloque no">
+        <span class="mono">No depende de mí</span>
+        <ul>
+          <li>cuerpo</li>
+          <li>bienes</li>
+          <li>reputación</li>
+          <li>cargos</li>
+        </ul>
+        <h3>Lo que no controlamos</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Lo que llega, se va o depende de otros, aunque nos importe.</dd></div>
+        <div><dt>Prueba</dt><dd>¿Depende sólo de mí? Si no, no es mío para decidir.</dd></div>
+        <div><dt>Error común</dt><dd>Creer que no importa. Lo que pide es no poner ahí la paz, no desentenderse.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap"><p class="mono" style="padding-bottom:96px">Enquirídion, cap. 1 · <span class="acc">D</span></p></div>
+</section>
+
+<section>
+  <div class="trama" aria-hidden="true"></div>
+</section>
+
+<section>
+  <div class="wrap cap" style="padding-bottom:0">
+    <div class="n">02</div>
+    <div>
+      <h2>Obras</h2>
+      <p>Lo que escribió o se conserva de él, en el orden en que conviene leerlo.</p>
+    </div>
+  </div>
+  <div class="wrap obras">
+    <div class="acordeon" id="acordeon">
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-enq">
+          <span class="mono">D</span>
+          <span class="col-t">Enquirídion</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-enq" hidden>
+          <h4>El manual corto</h4>
+          <p>Compuesto por Arriano. Empieza por la distinción entre lo que depende de nosotros y lo que no.</p>
+          <dl>
+            <div><dt>Qué es</dt><dd>Un manual breve de 53 capítulos, compilado por Arriano a partir de las lecciones de Epicteto. No es un tratado escrito por él, sino una guía corta para practicar. Simplicio escribió después un comentario sobre él. <span class="acc">D</span></dd></div>
+            <div><dt>Idea central</dt><dd>Distinguir lo que depende de nosotros (juicio, impulso, deseo y aversión) de lo que no (cuerpo, bienes, reputación y cargos). Casi todo el manual se apoya en esa línea. <span class="acc">D</span></dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Un capítulo por día, despacio. Al terminar, vuelve al capítulo 1 y comprueba si la distinción funciona en una situación concreta de tu semana. <span class="acc">I</span></dd></div>
+            <div><dt>Lo que no es</dt><dd>No es una lista de reglas para aplicar mecánicamente. Cada capítulo es un ejercicio de atención sobre la propia respuesta.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-cla">
+          <span class="mono">D</span>
+          <span class="col-t">Las clases</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-cla" hidden>
+          <h4>Las clases</h4>
+          <p>Anotadas por Arriano. Son diálogos con ejemplos concretos, no un tratado.</p>
+          <dl>
+            <div><dt>Qué son</dt><dd>Lecciones dialogadas que Epicteto impartió a sus alumnos, transcritas por Arriano. Originalmente eran ocho libros; se conservan cuatro. <span class="acc">D</span></dd></div>
+            <div><dt>Forma</dt><dd>Son conversaciones con preguntas, objeciones y ejemplos cotidianos, no un sistema cerrado. Por eso se entienden mejor como diálogos que como doctrina. <span class="acc">D</span></dd></div>
+            <div><dt>Temas recurrentes</dt><dd>La facultad de juzgar, el uso correcto de las impresiones, el progreso de quien estudia, la relación con los demás y con la muerte. <span class="acc">D</span></dd></div>
+            <div><dt>Cómo leerlas</dt><dd>Un fragmento al día. Señala cada pasaje en que el texto te interpela personalmente, porque ahí está el trabajo real. <span class="acc">I</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-fra">
+          <span class="mono">D</span>
+          <span class="col-t">Lo que sobrevivió en citas</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-fra" hidden>
+          <h4>Lo que sobrevivió en citas</h4>
+          <p>Frases conservadas por otros autores. Conviene buscar siempre su contexto.</p>
+          <dl>
+            <div><dt>Qué son</dt><dd>Frases y pasajes que otros autores citaron y que no formaban parte de una obra completa. Llegan principalmente a través de Estobeo, Aulo Gelio y Simplicio. <span class="acc">D</span></dd></div>
+            <div><dt>Riesgo</dt><dd>Una cita sacada de su contexto puede sonar distinta a como la pensó quien la dijo. Antes de citarla, verifica quién la transmite y en qué obra aparece. <span class="acc">D</span></dd></div>
+            <div><dt>Qué aportan</dt><dd>Formulaciones breves que sirven para memorizar, como las que reúne el capítulo 53 del Enquiridión. <span class="acc">I</span></dd></div>
+            <div><dt>Cómo estudiarlas</dt><dd>Lee cada fragmento junto al pasaje completo de las Diatribas cuando exista, para no quedarte solo con la frase. <span class="acc">I</span></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap legado">
+    <div class="cap" style="padding:0 0 56px">
+      <div class="n">03</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Arriano</span>
+      <span class="serif">Marco Aurelio</span>
+      <button class="lect-btn" aria-expanded="false" aria-controls="ld-tc">Terapia cognitiva<span class="etiqueta">I · lectura moderna</span><svg class="lect-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+    </div>
+    <div class="modal" id="ld-tc" role="dialog" aria-modal="true" aria-labelledby="mTC" hidden>
+      <button class="cerrar-m" id="cerrarM">Cerrar</button>
+      <h3 id="mTC">Terapia cognitiva</h3>
+      <dl style="display:grid;gap:22px;margin:0">
+        <div><dt>Qué es</dt><dd>Corrientes de psicoterapia que parten de una idea sencilla: no son los hechos los que más nos alteran, sino la interpretación que hacemos de ellos. <span class="acc">D</span></dd></div>
+        <div><dt>Albert Ellis</dt><dd>Desarrolló la terapia racional emotiva conductual a partir de los años cincuenta, con el modelo A-B-C: el suceso, la creencia sobre él y la consecuencia emocional. Ellis citó explícitamente a Epicteto como antecedente. <span class="acc">D</span></dd></div>
+        <div><dt>Aaron Beck</dt><dd>Su terapia cognitiva describe los pensamientos automáticos y las distorsiones que los acompañan, y trabaja con registros donde la persona anota el suceso y lo que pensó en ese momento. <span class="acc">D</span></dd></div>
+        <div><dt>Puente con Epicteto</dt><dd>La idea de que el juicio precede a la emoción es la misma que recorre el capítulo 5 del Enquirídion. La terapia moderna la convirtió en técnica verificable. <span class="acc">I</span></dd></div>
+        <div><dt>Cómo probarlo hoy</dt><dd>Anota un suceso que te moleste, la frase que te dijiste y la emoción que sentiste. Luego pregunta qué parte de esa frase depende de ti. Si el malestar es persistente, conviene consultar a una persona profesional. <span class="acc">I</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="mono">Verifica cada capítulo en tu traducción</span>
+  <span class="mono">Práctica del súper cerebro</span>
+</footer>
+
+<div class="velo" id="velo"></div>
+<div class="velo-m" id="veloM" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitulo" aria-hidden="true">
+  <button class="cerrar" id="cerrar">Cerrar</button>
+  <h3 id="panelTitulo">Enquirídion</h3>
+  <p class="serif">Capítulo 5 · los hechos no perturban</p>
+  <dl>
+    <div><dt>Qué es</dt><dd>Un manual breve compuesto por Arriano a partir de las clases de Epicteto.</dd></div>
+    <div><dt>Qué dice el capítulo</dt><dd>Lo que perturba a las personas no son las cosas, sino las opiniones que se forman sobre ellas.</dd></div>
+    <div><dt>Qué mirar al leerlo</dt><dd>Un mismo hecho, como un insulto o una pérdida, puede doler más o menos según el juicio que lo acompaña.</dd></div>
+    <div><dt>Tipo de afirmación</dt><dd><span class="acc">D</span> el contenido. La aplicación a tu vida es <span>I</span>, tuya para revisar.</dd></div>
+  </dl>
+
+  <p class="mono" style="margin:36px 0 14px">Índice del Enquirídion · 53 capítulos</p>
+  <div class="indice-grid" id="indiceGrid"></div>
+  <div class="detalle" id="detalle"></div>
+
+</aside>
+
+<script>
+const abrir = document.getElementById("abrirCap5");
+const panel = document.getElementById("panel");
+const velo = document.getElementById("velo");
+const cerrar = document.getElementById("cerrar");
+const CAPS = {
+  1: "Aquí se traza la línea que sostiene todo el manual: lo que depende de nosotros son nuestros juicios, deseos y aversiones; lo que no depende son el cuerpo, los bienes, la fama y los cargos. Esa distinción no es teórica, porque de ella depende dónde colocamos la paz. Quien confunde ambos campos sufre por lo que no puede gobernar.",
+  2: "Si el deseo se dirige a lo que no controlamos, la frustración es segura. El texto propone orientar el deseo y la aversión sólo hacia lo que está en nuestro poder, y frente a lo ajeno, moderarse. No se trata de dejar de querer, sino de no depositar la felicidad en resultados que dependen de otros.",
+  3: "Todo lo que amamos es, por naturaleza, prestado y perecedero. Recordarlo no es un ejercicio de frialdad, sino de honestidad: si sabemos que una taza puede romperse, no nos desespera su rotura. El capítulo invita a amar con esa conciencia, para que la pérdida duela menos.",
+  4: "Antes de actuar conviene conocer la naturaleza de la acción: bañarse, por ejemplo, implica agua fría, un lugar concurrido y el riesgo de salpicaduras. Si lo sabemos de antemano, un contratiempo no nos sorprende ni nos saca de quicio. La calma nace de la anticipación lúcida, no de la suerte.",
+  5: "La muerte, el dolor o la pobreza no son en sí mismos terribles; lo que los vuelve temibles es la opinión que nos formamos de ellos. Por eso el mismo suceso puede doler mucho a una persona y apenas afectar a otra. Cambiar el juicio es, para el estoico, el camino principal hacia la serenidad.",
+  6: "Lo que nos pertenece de verdad es nuestra forma de reaccionar ante las apariencias, no las cosas que aparentamos tener. Presumir de bienes prestados es una trampa, porque luego dependemos de que los demás los vean. El capítulo pide mirar hacia dentro antes de medir el valor propio por lo de fuera.",
+  7: "La imagen es la de un barco anclado en la costa: no está ya en alta mar, pero tampoco hundido, y se mantiene listo para zarpar. Así debe vivir quien filosofa, con la atención dispuesta a responder cuando la vida lo llame. Estar anclado no equivale a estar inmóvil.",
+  8: "Exigir que el mundo ocurra según nuestros deseos es la fuente más frecuente de angustia. El capítulo propone querer que las cosas sucedan tal como suceden, porque eso es lo que realmente ocurre. Aceptar no implica resignación pasiva, sino dejar de pelear con lo que ya es.",
+  9: "Una enfermedad, una cojera o cualquier dolor físico afecta al cuerpo, pero no a la capacidad de elegir cómo responder. El texto distingue entre lo que padece el cuerpo y lo que decide la mente. Esa distinción no niega el dolor, sino que coloca la libertad donde sí puede ejercerse.",
+  10: "Cada situación difícil ofrece una oportunidad para practicar alguna virtud: paciencia ante la demora, templanza ante la tentación, valentía ante el miedo. En lugar de preguntar cómo evitar el mal, se pregunta qué virtud puede ejercerse ahora. Así cada suceso se convierte en materia de entrenamiento.",
+  11: "Lo que tenemos —un hijo, un amigo, una casa— nos fue dado para un tiempo, y cuando se pierde, en cierto sentido, sólo se devuelve. Tratar lo recibido como préstamo cambia la forma de usarlo y de despedirse. El capítulo busca una gratitud que no se vuelva apego.",
+  12: "Es preferible tener poco sin angustia que tener mucho y vivir temiendo perderlo. El texto sugiere empezar el entrenamiento con cosas pequeñas, como privarse de un alimento o de una comodidad menor, para ganar confianza. Son ejercicios modestos que preparan para situaciones mayores.",
+  13: "Para avanzar, hay que aceptar que otros nos vean como necios, porque el progreso interior suele parecer extraño desde fuera. El capítulo advierte contra la propia importancia, esa tendencia a creer que nuestras opiniones o nuestro lugar merecen más atención de la que tienen. Desconfiar de uno mismo es el primer paso.",
+  14: "Pretender controlar a hijos, parejas o extraños es un error de cálculo, porque sus actos no están en nuestro poder. Sólo se domina quien desea lo que está en su propio ámbito. El texto propone cambiar la pregunta: no qué harán los demás, sino qué me corresponde hacer.",
+  15: "Lo que llega debe recibirse con medida, sin hacerlo indispensable; lo que aún no llega, esperarse sin ansiedad; y lo que pasa, dejarlo ir sin aferrarse. Son tres actitudes ante el tiempo que, juntas, evitan la mayor parte del sufrimiento que nace de la expectativa. Vivir con esa flexibilidad es parte del entrenamiento.",
+  16: "Cuando alguien nos cuenta una desgracia, el dolor que sentimos nace del juicio que hacemos sobre ella, no del hecho en sí. El capítulo pide no sumarse al lamento ajeno, porque eso convierte el mal de otro en propio. Podemos acompañar sin repetir la perturbación.",
+  17: "La vida es un drama escrito por otro, y a cada uno le toca un papel: corto o largo, de pobre o de rey. La tarea no es elegir el papel, sino representarlo bien. Esa imagen libera de la queja, porque el reparto no depende de nosotros, pero la actuación sí.",
+  18: "Ante un mal augurio o una señal inquietante, el texto recuerda que la señal no tiene poder sobre nosotros salvo el que le damos. Lo ocurrido, sea lo que sea, siempre puede aprovecharse como ocasión para practicar la virtud. Así, incluso un mal presagio se vuelve materia de aprendizaje.",
+  19: "Hay batallas que no podemos ganar, y entrar en ellas sólo añade dolor. El capítulo advierte también contra la envidia hacia quienes tienen poder, porque esa envidia nos pone en su órbita. Elegir bien las luchas es una forma de sabiduría práctica.",
+  20: "Un insulto sólo lastima si lo tomamos como verdadero o como una amenaza a nuestro valor. El texto sugiere, ante una ofensa, ganar tiempo: respirar, no responder en caliente, preguntarse qué juicio estamos haciendo. Ese intervalo separa al suceso de la reacción.",
+  21: "Pensar en la muerte y en el exilio no es morboso, sino un modo de medir lo que realmente importa. Quien recuerda que todo puede perderse valora menos los bienes pasajeros y se contiene ante la codicia. El ejercicio busca una perspectiva que ordene los deseos.",
+  22: "Quien decide vivir como filósofo se expone a la burla de quienes no comparten su camino. El texto pide perseverar, porque con el tiempo muchos de los que se burlan terminan admirando esa coherencia. La crítica inicial es parte del precio, no una señal de error.",
+  23: "Quien vive buscando la aprobación ajena arruina su propio proyecto de vida. El capítulo sugiere que basta con sentirse y actuar como filósofo, sin necesidad de aplausos ni títulos. La aprobación externa siempre llega tarde y nunca alcanza.",
+  24: "Que otros nos deshonren es asunto de ellos; lo que sí depende de nosotros es mantener nuestra honra y fidelidad. El texto pide poner el valor en la coherencia interna, no en la reputación. Una injuria ajena no puede quitarnos lo que nosotros no entregamos.",
+  25: "Envidiar a quien recibe favores o honores es perder el tiempo en lo que tiene un precio que no estamos dispuestos a pagar. Los bienes externos suelen exigir concesiones, y el texto invita a preguntarnos qué estamos dispuestos a entregar a cambio. Con esa pregunta la envidia pierde fuerza.",
+  26: "Cuando sufrimos una pérdida, tendemos a juzgarla de forma más severa que la de otro. El capítulo pide aplicarnos la misma medida que usamos con los demás, porque lo humano vale para todos. Ese cambio de perspectiva suaviza el dolor propio sin negarlo.",
+  27: "Un arquero no apunta para errar la diana, y los errores ocurren sin que la diana esté hecha para fallar. Del mismo modo, el mal no es un componente deliberado del mundo, sino un fallo de quien no ve bien. Entender esto cambia la forma de reaccionar ante quien se equivoca.",
+  28: "Permitir que cualquiera altere nuestra mente con falsas creencias o emociones nos debería avergonzar tanto como dejar que nos golpee. El texto equipara el daño interior con el exterior para mostrar la gravedad del descuido. Cuidar la mente es, por tanto, una responsabilidad directa.",
+  30: "Cada persona tiene deberes según el lugar que ocupa: hijo, padre, ciudadano, amigo. Esos deberes se miden por la relación, no por lo que haga el otro. El capítulo pide cumplir nuestra parte aunque la otra persona no cumpla la suya.",
+  31: "Para el estoico, la piedad no es sólo un rito, sino una actitud: pensar bien de lo divino y aceptar con gusto lo que sucede. Quien confía en el orden del mundo no necesita reclamarle cada revés. El texto vincula así la religiosidad con la aceptación activa.",
+  32: "Consultar a un adivino puede ser razonable si no se hace con ansiedad. El suceso que anuncia no es bueno ni malo en sí, y lo que hacemos con él sí depende de nosotros. El capítulo recuerda que la decisión final siempre es nuestra.",
+  33: "El texto propone hablar poco y de temas que valgan la pena, evitar espectáculos vulgares y cuidar el cuerpo sólo en lo necesario. Estas recomendaciones funcionan como lista de comprobación diaria. No son reglas arbitrarias, sino formas de no dispersar la atención.",
+  34: "Cuando un placer se presenta con fuerza, conviene detenerse y anticipar lo que vendrá después: el cansancio, el remordimiento, la dependencia. Ese intervalo de reflexión separa el impulso de la decisión. Es un ejercicio sencillo que se entrena con la repetición.",
+  35: "Si nuestra conducta es correcta, no hace falta esconderla. Puede que algunos nos critiquen con injusticia, y el texto pide no cambiar lo que hacemos sólo para evitar esa crítica. La mirada ajena no debe dictar nuestro juicio.",
+  36: "En un banquete, la tentación es servirse primero y lo mejor. El texto señala que esa elección atiende al apetito, pero olvida la cortesía debida al anfitrión y a los demás. Un gesto pequeño revela cuál de las dos cosas guía nuestra conducta.",
+  37: "Querer representar un papel que supera nuestras capacidades suele terminar en fracaso y en abandono de lo que sí podíamos hacer bien. El capítulo pide medir con honestidad lo que podemos sostener. Así la acción queda al alcance y puede completarse.",
+  38: "Así como cuidamos los pies al caminar por un terreno difícil, debemos cuidar la mente en cada acción. Un descuido en un momento de distracción puede derivar en un error grave. La atención constante es la forma práctica de esa vigilancia.",
+  39: "El cuerpo tiene una medida natural de lo que necesita: comida, abrigo, descanso. Una vez superada esa medida, el deseo no encuentra límite. El texto propone reconocer ese punto para no caer en el exceso.",
+  40: "El capítulo propone formar a las jóvenes en la modestia y la discreción, no sólo en el cuidado de la apariencia. Lo que se enseña en la infancia marca la forma en que cada persona valora lo externo. La educación debe orientar hacia lo que de verdad perdura.",
+  41: "Gastar gran parte de la vida en el cuidado del cuerpo revela una atención mal orientada. El texto pide que ese cuidado sea breve y proporcionado. El tiempo que sobra debe dedicarse a lo que hace mejor a la persona.",
+  42: "Quien nos ofende casi siempre cree estar haciendo lo correcto, aunque se equivoque. Recordarlo permite entender su conducta sin justificarla, y eso facilita soportar la injuria con serenidad. La ofensa dice más de su juicio que de nuestro valor.",
+  43: "Toda situación puede agarrarse por dos asas, como un recipiente con dos asideros. Ante la falta de un hermano, podemos tomarlo por su injusticia o por el vínculo que nos une. El texto pide elegir el asidero que mantiene la relación.",
+  44: "Tener más dinero, hablar mejor o ser más admirado no convierte a nadie en mejor persona. Esas cualidades son externas y pueden cambiar en un instante. Lo que somos depende de la calidad de nuestros juicios y de nuestras acciones.",
+  45: "Antes de condenar una acción conviene conocer la intención que la movió. Muchas veces la apariencia engaña, y juzgar sin saber lleva a error. El capítulo pide suspender el juicio hasta comprender mejor.",
+  46: "El texto desaconseja presumir de filósofo y lanzar teorías a quienes no las entienden. Es preferible actuar según lo que se sabe, porque la coherencia convence más que la palabrería. La doctrina se demuestra en la conducta.",
+  47: "La sobriedad es el eje de este capítulo: vivir con poco, entrenarse por cuenta propia y no buscar aplausos. Quien se entrena en privado desarrolla una fuerza que no depende del público. El texto pide que la mejora sea un asunto íntimo.",
+  48: "La mayoría de las personas espera que su bien o su mal venga de fuera: de la suerte, de los demás, de las circunstancias. El filósofo, en cambio, pone su expectativa en sí mismo, en su juicio y su acción. El capítulo marca esa diferencia como el punto de partida de toda formación.",
+  49: "Citar con soltura a Crisipo o a otros maestros no vale nada si no se vive de acuerdo con lo que enseñan. El texto pide dejar de lado la erudición vanidosa y atender a lo esencial: vivir según la naturaleza. El conocimiento sólo tiene valor cuando transforma la conducta.",
+  50: "Una vez elegidas, las normas morales deben cumplirse como si fueran leyes sagradas. El capítulo pide no atender a lo que los demás digan de nosotros mientras las cumplimos. Su fuerza nace de la fidelidad a uno mismo, no de la aprobación ajena.",
+  51: "Muchos ya conocen los principios y, aun así, siguen posponiendo su aplicación. El texto invita a dejar de aplazar la mejora y a actuar como adulto que asume su responsabilidad. Saber sin hacer no transforma nada.",
+  52: "Para el estoico, primero vienen las normas que orientan la conducta y después la demostración teórica que las justifica. El capítulo observa que hoy se invierte ese orden, y se privilegia la discusión sobre la práctica. Lo esencial, que es vivir bien, queda descuidado.",
+  53: "El capítulo reúne a Cleantes, Eurípides y el Critón de Platón para mostrar que la aceptación del destino con confianza es una idea compartida. Sus palabras sirven como material para memorizar y repetir. La confianza en el orden del mundo sostiene la serenidad en los momentos difíciles."
+};
+const indice = document.getElementById("indiceGrid");
+const detalle = document.getElementById("detalle");
+function mostrarCap(n) {
+  indice.querySelectorAll(".ind").forEach(c => c.classList.toggle("actual", Number(c.dataset.n) === n));
+  detalle.innerHTML = "";
+  const t = document.createElement("span");
+  t.className = "mono";
+  t.textContent = "Capítulo " + n;
+  const p = document.createElement("p");
+  p.style.margin = "10px 0 0";
+  p.textContent = CAPS[n] || "Este número no aparece en esta edición.";
+  detalle.append(t, p);
+}
+for (let i = 1; i <= 53; i++) {
+  const c = document.createElement("button");
+  c.type = "button";
+  c.className = "ind";
+  c.dataset.n = i;
+  c.textContent = String(i).padStart(2, "0");
+  if (!CAPS[i]) c.disabled = true;
+  c.onclick = () => mostrarCap(i);
+  indice.appendChild(c);
+}
+mostrarCap(5);
+
+/* Acordeón de obras: una columna abierta a la vez */
+document.querySelectorAll(".col-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    const col = b.parentElement;
+    const cuerpo = document.getElementById(b.getAttribute("aria-controls"));
+    const estabaAbierta = b.getAttribute("aria-expanded") === "true";
+    document.querySelectorAll(".col").forEach(c => {
+      c.classList.remove("open");
+      c.querySelector(".col-btn").setAttribute("aria-expanded", "false");
+      c.querySelector(".col-body").hidden = true;
+    });
+    if (!estabaAbierta) {
+      col.classList.add("open");
+      b.setAttribute("aria-expanded", "true");
+      cuerpo.hidden = false;
+    }
+  });
+});
+
+function abrirPanel() {
+  panel.classList.add("abierto");
+  velo.classList.add("abierto");
+  panel.setAttribute("aria-hidden", "false");
+  abrir.setAttribute("aria-expanded", "true");
+  cerrar.focus();
+}
+function cerrarPanel() {
+  panel.classList.remove("abierto");
+  velo.classList.remove("abierto");
+  panel.setAttribute("aria-hidden", "true");
+  abrir.setAttribute("aria-expanded", "false");
+  abrir.focus();
+}
+/* Modal cuadrado de Terapia cognitiva */
+const veloM = document.getElementById("veloM");
+let botonModal = null;
+function abrirModal(b) {
+  botonModal = b;
+  const m = document.getElementById(b.getAttribute("aria-controls"));
+  m.hidden = false;
+  veloM.hidden = false;
+  b.setAttribute("aria-expanded", "true");
+  document.getElementById("cerrarM").focus();
+}
+function cerrarModal() {
+  document.querySelectorAll(".modal").forEach(m => m.hidden = true);
+  veloM.hidden = true;
+  if (botonModal) { botonModal.setAttribute("aria-expanded", "false"); botonModal.focus(); }
+}
+document.querySelectorAll(".lect-btn").forEach(b => b.addEventListener("click", () => abrirModal(b)));
+document.getElementById("cerrarM").addEventListener("click", cerrarModal);
+veloM.addEventListener("click", cerrarModal);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !veloM.hidden) cerrarModal(); });
+abrir.addEventListener("click", abrirPanel);
+cerrar.addEventListener("click", cerrarPanel);
+velo.addEventListener("click", cerrarPanel);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("abierto")) cerrarPanel(); });
+</script>
+<script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+</body>
+</html>

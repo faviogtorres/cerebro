@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byron Katie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
+  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover h1 { font: 700 clamp(80px, 19vw, 300px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; max-width: 42ch; }
+
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col:nth-child(3) .col-body > p { color: var(--bg); opacity: .8; }
+  .col-body dl { display: grid; gap: 18px; margin: 0; }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+  .col-body dd { margin: 4px 0 0; font-size: 16px; }
+  .col-body dd .acc { color: var(--accent); }
+  .col:nth-child(3) .col-body dd .acc { color: var(--bg); text-decoration: underline; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+
+  /* Paneles y modales */
+  .velo, .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .velo-m { background: rgba(0, 0, 0, .6); z-index: 20; opacity: 1; pointer-events: auto; }
+  .velo-m[hidden] { display: none; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(460px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel dl { display: grid; gap: 22px; margin: 0; }
+  .panel dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .panel dd { margin: 6px 0 0; font-size: 16px; }
+  .indice-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .ind { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); font: 500 11px/1 var(--mono); color: var(--muted); background: none; padding: 0; cursor: pointer; }
+  .ind:hover, .ind:focus-visible { border-color: var(--accent); outline: none; }
+  .ind.actual { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .detalle { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; font-size: 16px; min-height: 96px; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .col-body[hidden] { display: none; }
+    .indice-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .practica ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 17px; max-width: 60ch; }
+  .practica li { margin-bottom: 10px; }
+  .practica li b { color: var(--ink); font-weight: 700; }
+  .practica .cap p { margin-bottom: 18px; }
+  .ej { border-left: 1px solid var(--accent); padding: 4px 0 4px 22px; margin: 26px 0 0; max-width: 60ch; }
+  .ej .mono { display: block; margin-bottom: 10px; color: var(--accent); }
+  .ej p { margin: 0 0 10px; color: var(--ink); font-size: 17px; max-width: 60ch; }
+  .cuatro { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 760px; }
+  .cuatro div { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 70px 1fr; gap: 18px; }
+  .cuatro b { font: 500 13px/1.6 var(--mono); color: var(--accent); }
+  .cuatro span { color: var(--ink); font-size: 18px; }
+  .cuatro small { display: block; color: var(--muted); font-size: 15px; margin-top: 6px; max-width: 58ch; }
+  .paso-head { cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; outline: none; }
+  .paso-head h2 { margin: 0 0 14px; }
+  .paso-head em { margin-bottom: 0; }
+  .paso-head::after { content: "+"; flex: none; font: 300 40px/1 var(--grotesk); color: var(--accent); transition: transform .4s ease; margin-top: 4px; }
+  .paso-head[aria-expanded="true"]::after { transform: rotate(45deg); }
+  .paso-head:hover h2, .paso-head:focus-visible h2 { color: var(--accent); }
+  .paso-head:focus-visible { outline: 1px solid var(--accent); outline-offset: 8px; }
+  .paso-cuerpo { margin-top: 36px; }
+  .paso-cuerpo[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Menú hamburguesa: perfiles de mentores */
+  .cover-top { padding-right: 72px; }
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
+<li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
+<li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li>
+<li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li>
+<li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li>
+<li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li>
+<li><a class='ml hecho actual' href='katie.html' aria-current='page'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li>
+<li><a class='ml hecho' href='tracy.html'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li>
+<li><a class='ml hecho' href='robbins.html'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
+<li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
+<li><a class='ml hecho' href='brown.html'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
+<li><a class='ml inactiva' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho' href='ries.html'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
+</ul></div></nav>
+
+<header class="cover">
+  <div class="cover-top mono">
+    <span>Práctica del súper cerebro</span>
+    <span>Breckenridge, Texas</span>
+  </div>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Byron<br>Katie
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/byron-katie.png" alt="Retrato en blanco y negro de Byron Katie, sonriente, con la mano apoyada en la mejilla.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="sub">Cuestionar un pensamiento antes de creerlo.</p>
+    <p class="mono">Nacimiento: 1942 · Breckenridge, Texas<br><span class="acc">D</span> documentado &nbsp; · &nbsp; <span>I</span> interpretación</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <em>Tras años de depresión, un despertar en 1986 le dio origen a un método.</em>
+        <p>Nació en Breckenridge, Texas, y creció en Barstow, California. Atravesó una depresión en sus treinta años. En 1986 describe un despertar que dio origen a The Work, su método de indagación. Hoy lo enseña en talleres y sesiones en vivo, y está casada con el escritor Stephen Mitchell.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>El sufrimiento nace de <span>creer un pensamiento,</span> no de la realidad.</p>
+  <p class="mono" style="margin-top:28px">Idea central de The Work · <span class="acc">D</span> (verificar cita exacta)</p>
+  <button class="enlace" id="abrirPreguntas" aria-controls="panel" aria-expanded="false" style="margin-top:14px">Ficha de las cuatro preguntas <span class="flecha" aria-hidden="true">↗</span></button>
+</section>
+
+<section>
+  <div class="wrap dicotomia">
+    <div class="lado">
+      <div class="bloque si">
+        <span class="mono">Lo que pienso</span>
+        <ul>
+          <li>juicio</li>
+          <li>historia</li>
+          <li>creencia</li>
+        </ul>
+        <h3>El pensamiento</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Una frase que la mente repite como verdad: "esto no debería pasar", "él tiene que cambiar". <span class="acc">D</span></dd></div>
+        <div><dt>Prueba</dt><dd>Escribe el pensamiento y pregúntate si es verdad. Luego observa cómo te sientes cuando lo crees. <span class="acc">I</span></dd></div>
+        <div><dt>Error común</dt><dd>Creer que el pensamiento describe la realidad, cuando en realidad es una interpretación.</dd></div>
+      </dl>
+    </div>
+    <div class="lado">
+      <div class="bloque no">
+        <span class="mono">Lo que es</span>
+        <ul>
+          <li>hechos</li>
+          <li>lo que ocurre</li>
+          <li>lo que no discutes</li>
+        </ul>
+        <h3>La realidad</h3>
+      </div>
+      <dl class="profundo">
+        <div><dt>Qué es</dt><dd>Lo que ocurrió, sin el juicio que le agregamos. Katie la considera el terreno donde se puede actuar. <span class="acc">D</span></dd></div>
+        <div><dt>Prueba</dt><dd>¿Puedo señalar un hecho concreto que demuestre el pensamiento? Si no, es una interpretación. <span class="acc">I</span></dd></div>
+        <div><dt>Error común</dt><dd>Creer que aceptar la realidad significa resignarse. El método pide verla con claridad, no aprobarla.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap"><p class="mono" style="padding-bottom:96px">Método The Work · <span class="acc">D</span> (estructura) · <span>I</span> (aplicación)</p></div>
+</section>
+
+<section>
+  <div class="trama" aria-hidden="true"></div>
+</section>
+
+<section>
+  <div class="wrap cap" style="padding-bottom:0">
+    <div class="n">02</div>
+    <div>
+      <h2>Obras</h2>
+      <p>Lo que escribió Katie, en el orden en que conviene leerlo.</p>
+    </div>
+  </div>
+  <div class="wrap obras">
+    <div class="acordeon" id="acordeon">
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-lwi">
+          <span class="mono">D</span>
+          <span class="col-t">Loving What Is</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-lwi" hidden>
+          <h4>Loving What Is</h4>
+          <p>Libro de 2002 que explica el método The Work con su propia historia de despertar.</p>
+          <dl>
+            <div><dt>Qué es</dt><dd>Su obra más conocida. Relata el despertar de 1986 y presenta The Work como un proceso de cuatro preguntas y un giro. <span class="acc">D</span></dd></div>
+            <div><dt>Qué contiene</dt><dd>Ejemplos de indagación con personas reales, que muestran cómo se aplica el método a conflictos cotidianos. <span class="acc">D</span></dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Lee un caso al día y escribe el pensamiento que más te movió. Luego aplica una de las preguntas. <span class="acc">I</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-inyl">
+          <span class="mono">D</span>
+          <span class="col-t">I Need Your Love</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-inyl" hidden>
+          <h4>I Need Your Love—Is That True?</h4>
+          <p>Libro dedicado a cuestionar las creencias sobre el amor y la dependencia afectiva.</p>
+          <dl>
+            <div><dt>Qué es</dt><dd>Un libro que aplica The Work a las relaciones y a la necesidad de ser querido por otros. <span class="acc">D</span></dd></div>
+            <div><dt>Por qué importa</dt><dd>Muestra cómo una creencia sobre el amor puede convertirse en fuente de sufrimiento cuando depende de lo que hace el otro. <span class="acc">I</span></dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Escribe una frase que empiece con "necesito que..." y somete esa frase a las cuatro preguntas. <span class="acc">I</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-amh">
+          <span class="mono">D</span>
+          <span class="col-t">A Mind at Home</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-amh" hidden>
+          <h4>A Mind at Home with Itself</h4>
+          <p>Escrito con Stephen Mitchell. Reúne preguntas y respuestas sobre el método y la vida interior.</p>
+          <dl>
+            <div><dt>Qué es</dt><dd>Un libro de conversaciones y reflexiones sobre cómo la mente deja de discutir consigo misma. <span class="acc">D</span></dd></div>
+            <div><dt>Forma</dt><dd>Diálogos y ejemplos cortos más que un tratado. Sirve para leer en pausas. <span class="acc">D</span></dd></div>
+            <div><dt>Cómo leerlo</dt><dd>Lee una página por día y anota la frase que te incomode más. <span class="acc">I</span></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="practica">
+  <div class="wrap cap" style="padding-bottom:0">
+    <div class="n">03</div>
+    <div>
+      <h2>La práctica</h2>
+      <p>Cómo se hace The Work, paso a paso. Escribir es parte del método, no un adorno.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cap" style="padding-top:72px;padding-bottom:72px">
+      <div class="n">A</div>
+      <div>
+        <h2>Antes de empezar</h2>
+        <em>¿Quieres de verdad conocer la verdad?</em>
+        <p>Esa es la pregunta con la que Katie abre sus hojas de trabajo. La práctica no sirve para ganar una discusión ni para convencerte de algo. Sirve para mirar un pensamiento hasta que deja de tener la fuerza que tenía. <span class="acc">D</span></p>
+        <p>Katie insiste en hacerlo por escrito. Si intentas The Work solo en la cabeza, la mente te gana la discusión. <span class="acc">D</span></p>
+      </div>
+    </div>
+    <div class="cap" style="padding-top:72px;padding-bottom:72px">
+      <div class="n">B</div>
+      <div>
+        <h2>Paso uno: la queja</h2>
+        <em>Me quejo de ___ porque ___.</em>
+        <p>Escribe la frase de la queja con oraciones cortas y simples. La queja puede ser sobre alguien vivo o muerto a quien aún no has perdonado del todo, o sobre cualquier pensamiento estresante. Puedes empezar con una lista de quejas, preocupaciones y juicios, y luego elegir una. <span class="acc">D</span></p>
+        <p>Si la frase empieza con “pero”, “porque” o “y”, sepáralo en otra frase. La hoja pide una afirmación por renglón. <span class="acc">I</span></p>
+      </div>
+    </div>
+    <div class="cap" style="padding-top:72px;padding-bottom:72px">
+      <div class="n">C</div>
+      <div>
+        <h2>Paso dos: las cuatro preguntas</h2>
+        <em>Se responden una por una, con honestidad.</em>
+        <div class="cuatro">
+          <div><b>01</b><span>¿Es verdad?<small>Responde sí o no. Si respondes sí, busca el hecho concreto que lo demuestra.</small></span></div>
+          <div><b>02</b><span>¿Puedes estar absolutamente seguro de que es verdad?<small>La pregunta separa la certeza de la costumbre de creer. Sigue siendo una respuesta de sí o no.</small></span></div>
+          <div><b>03</b><span>¿Cómo reaccionas cuando crees ese pensamiento?<small>Describe lo que ves, lo que sientes en el cuerpo, cómo tratas a la otra persona y qué le dices. Este paso muestra el costo del pensamiento.</small></span></div>
+          <div><b>04</b><span>¿Quién serías sin ese pensamiento?<small>Imagina la misma situación sin la frase. No hace falta llegar a una respuesta perfecta; basta con notar la diferencia.</small></span></div>
+        </div>
+        <p style="margin-top:26px">Katie aclara que la indagación es observación y conciencia, no un intento de cambiar pensamientos a la fuerza. <span class="acc">D</span></p>
+      </div>
+    </div>
+    <div class="cap" style="padding-top:72px;padding-bottom:72px">
+      <div class="n">D</div>
+      <div>
+        <h2>Paso tres: las vueltas</h2>
+        <em>Invierte la frase de tres maneras.</em>
+        <p>Cada frase de la hoja se vuelve del revés: hacia ti, hacia el otro y hacia lo contrario. Por ejemplo, “me dijo una mentira” puede volverse “me dije una mentira a mí mismo”, “no me dijo una mentira” o “yo le dije una mentira”. <span class="acc">I</span></p>
+        <p>Después, busca tres ejemplos concretos de cada vuelta que sean tan verdaderos, o más, que la frase original. Ahí está el trabajo: no basta con imaginarla, hay que encontrar pruebas. <span class="acc">D</span></p>
+      </div>
+    </div>
+    <div class="cap" style="padding-top:72px;padding-bottom:72px">
+      <div class="n">E</div>
+      <div>
+        <h2>La hoja “Juzga a tu vecino”</h2>
+        <em>La herramienta más conocida del método.</em>
+        <p>Katie la considera una de sus innovaciones más importantes. Sirve para escribir los juicios que tienes sobre alguien con quien te cuesta convivir, uno por uno. <span class="acc">D</span></p>
+        <ul>
+          <li><b>Elige una situación</b> estresante con una persona concreta. Vuelve a ese momento y describe qué sentiste.</li>
+          <li><b>Escribe cada juicio</b> en una frase corta. Suele haber varios sobre una misma persona.</li>
+          <li><b>Aplica las cuatro preguntas</b> a cada frase por separado, sin mezclar juicios.</li>
+          <li><b>Haz las vueltas</b> y busca tres ejemplos para cada una.</li>
+          <li><b>Revisa lo que cambió</b> en tu forma de ver a la persona y en tu reacción.</li>
+        </ul>
+        <p style="margin-top:22px">Katie aplica el mismo método a quienes ya no están, si aún no los has perdonado del todo. <span class="acc">D</span></p>
+      </div>
+    </div>
+    <div class="cap" style="padding-top:72px;padding-bottom:72px">
+      <div class="n">F</div>
+      <div>
+        <h2>Un ejemplo guiado</h2>
+        <em>Ilustrativo, no es un caso real de Katie.</em>
+        <div class="ej">
+          <span class="mono">Frase original</span>
+          <p>“Mi pareja nunca me escucha.”</p>
+          <span class="mono">Cuatro preguntas</span>
+          <p>¿Es verdad? Busco un hecho: la última vez que hablé de algo importante, me interrumpió. Respondo sí, pero la frase “nunca” no coincide con ese hecho.</p>
+          <p>¿Puedo estar seguro? No. Hay momentos en que sí escucha.</p>
+          <p>¿Cómo reacciono? Me pongo a la defensiva, me callo, le hablo con reproche.</p>
+          <p>¿Quién sería sin ese pensamiento? Hablaría con más calma y le pediría que escuchara un momento.</p>
+          <span class="mono">Vueltas</span>
+          <p>Yo nunca la escucho. Ella me escucha a veces. Yo la escucho a veces.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cap" style="padding-top:72px;padding-bottom:72px">
+      <div class="n">G</div>
+      <div>
+        <h2>Errores comunes</h2>
+        <em>Lo que hace que la práctica pierda fuerza.</em>
+        <ul>
+          <li><b>Esperar que el otro cambie.</b> El método busca cambiar tu relación con el pensamiento, no la conducta ajena. <span class="acc">I</span></li>
+          <li><b>Hacerlo solo en la cabeza.</b> Katie advierte que la mente se impone si no hay papel. <span class="acc">D</span></li>
+          <li><b>Forzar la respuesta.</b> La cuarta pregunta no tiene que sonar bonita. Basta con notar qué cambia. <span class="acc">I</span></li>
+          <li><b>Usarlo como terapia.</b> No reemplaza a una persona profesional cuando hay depresión o trauma. <span class="acc">I</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cap" style="padding-top:72px;padding-bottom:96px">
+      <div class="n">H</div>
+      <div>
+        <h2>Dónde practicar</h2>
+        <em>Los materiales oficiales.</em>
+        <p>En el sitio oficial, thework.com, hay hojas descargables: la queja, “Uno por uno” y “Juzga a tu vecino”. También hay sesiones en vivo de lunes a miércoles y videos de personas que trabajan con las preguntas. <span class="acc">D</span></p>
+        <p>Los videos sirven para ver el método en acción antes de hacerlo. Ver a otras personas trabajar con las preguntas puede dar una idea clara de la práctica. <span class="acc">D</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap legado">
+    <div class="cap" style="padding:0 0 56px">
+      <div class="n">04</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>The Work</span>
+      <span class="serif">Stephen Mitchell</span>
+      <button class="lect-btn" aria-expanded="false" aria-controls="ld-tw">Práctica del Work<span class="etiqueta">I · lectura moderna</span><svg class="lect-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="mono">Verifica cada cita en tu edición</span>
+  <span class="mono">Práctica del súper cerebro</span>
+</footer>
+
+<div class="velo" id="velo"></div>
+<div class="velo-m" id="veloM" hidden></div>
+
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitulo" aria-hidden="true">
+  <button class="cerrar" id="cerrar">Cerrar</button>
+  <h3 id="panelTitulo">Las cuatro preguntas</h3>
+  <p class="serif">Paso 1 · ¿es verdad?</p>
+  <dl>
+    <div><dt>Qué es</dt><dd>El método de indagación de The Work: cuatro preguntas y un giro, aplicados a un pensamiento que causa malestar.</dd></div>
+    <div><dt>Qué dice Katie</dt><dd>Un pensamiento se examina antes de aceptarlo como verdad. La primera pregunta busca saber si puede demostrarse.</dd></div>
+    <div><dt>Qué mirar al aplicarlo</dt><dd>Muchos pensamientos parecen verdaderos hasta que se les pide una prueba concreta.</dd></div>
+    <div><dt>Tipo de afirmación</dt><dd><span class="acc">D</span> el método. La aplicación a tu vida es <span>I</span>, tuya para revisar.</dd></div>
+  </dl>
+
+  <p class="mono" style="margin:36px 0 14px">Índice del método · 6 pasos</p>
+  <div class="indice-grid" id="indiceGrid"></div>
+  <div class="detalle" id="detalle"></div>
+</aside>
+
+<div class="modal" id="ld-tw" role="dialog" aria-modal="true" aria-labelledby="mTW" hidden>
+  <button class="cerrar-m" id="cerrarM">Cerrar</button>
+  <h3 id="mTW">Práctica del Work</h3>
+  <dl>
+    <div><dt>Paso 1</dt><dd>Escribe el pensamiento que te causa malestar, sin filtro. <span class="acc">I</span></dd></div>
+    <div><dt>Paso 2</dt><dd>Responde las cuatro preguntas: ¿es verdad?, ¿puedo estar seguro?, ¿cómo reacciono cuando lo creo?, ¿quién sería sin ese pensamiento? <span class="acc">D</span></dd></div>
+    <div><dt>Paso 3</dt><dd>Haz el giro: invierte la frase hacia ti, hacia el otro y hacia lo contrario, y busca un ejemplo real para cada una. <span class="acc">D</span></dd></div>
+    <div><dt>Qué no es</dt><dd>No sustituye terapia cuando hay depresión o trauma. Si el malestar es persistente, consulta a una persona profesional.</dd></div>
+  </dl>
+</div>
+
+<script>
+const abrir = document.getElementById("abrirPreguntas");
+const panel = document.getElementById("panel");
+const velo = document.getElementById("velo");
+const cerrar = document.getElementById("cerrar");
+const PASOS = {
+  1: "¿Es verdad? Busca una prueba concreta del pensamiento. Si no puedes demostrarlo con hechos, es una interpretación.",
+  2: "¿Puedo estar absolutamente seguro de que es verdad? Esta pregunta obliga a separar la certeza de la costumbre de creer.",
+  3: "¿Cómo reacciono cuando creo ese pensamiento? Observa el cuerpo, las emociones y las decisiones que ese pensamiento provoca.",
+  4: "¿Quién sería sin ese pensamiento? Imagina la misma situación sin la frase que la vuelve dolorosa. Así se ve la diferencia.",
+  5: "El giro: invierte la frase hacia ti, hacia el otro y hacia lo contrario, y busca un ejemplo real para cada una. Katie lo propone como forma de ver otras posibilidades.",
+  6: "Aplicarlo en la vida: elige un pensamiento que se repite esta semana y pásalo por las cuatro preguntas y el giro. Anota qué cambió en tu conducta."
+};
+const indice = document.getElementById("indiceGrid");
+const detalle = document.getElementById("detalle");
+function mostrarPaso(n) {
+  indice.querySelectorAll(".ind").forEach(c => c.classList.toggle("actual", Number(c.dataset.n) === n));
+  detalle.innerHTML = "";
+  const t = document.createElement("span");
+  t.className = "mono";
+  t.textContent = "Paso " + n;
+  const p = document.createElement("p");
+  p.style.margin = "10px 0 0";
+  p.textContent = PASOS[n];
+  detalle.append(t, p);
+}
+for (let i = 1; i <= 6; i++) {
+  const c = document.createElement("button");
+  c.type = "button";
+  c.className = "ind";
+  c.dataset.n = i;
+  c.textContent = String(i).padStart(2, "0");
+  c.onclick = () => mostrarPaso(i);
+  indice.appendChild(c);
+}
+mostrarPaso(1);
+
+/* Acordeón de obras: una columna abierta a la vez */
+document.querySelectorAll(".col-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    const col = b.parentElement;
+    const cuerpo = document.getElementById(b.getAttribute("aria-controls"));
+    const estabaAbierta = b.getAttribute("aria-expanded") === "true";
+    document.querySelectorAll(".col").forEach(c => {
+      c.classList.remove("open");
+      c.querySelector(".col-btn").setAttribute("aria-expanded", "false");
+      c.querySelector(".col-body").hidden = true;
+    });
+    if (!estabaAbierta) {
+      col.classList.add("open");
+      b.setAttribute("aria-expanded", "true");
+      cuerpo.hidden = false;
+    }
+  });
+});
+
+/* Modal de práctica */
+const veloM = document.getElementById("veloM");
+let botonModal = null;
+function abrirModal(b) {
+  botonModal = b;
+  document.getElementById(b.getAttribute("aria-controls")).hidden = false;
+  veloM.hidden = false;
+  b.setAttribute("aria-expanded", "true");
+  document.getElementById("cerrarM").focus();
+}
+function cerrarModal() {
+  document.querySelectorAll(".modal").forEach(m => m.hidden = true);
+  veloM.hidden = true;
+  if (botonModal) { botonModal.setAttribute("aria-expanded", "false"); botonModal.focus(); }
+}
+document.querySelectorAll(".lect-btn").forEach(b => b.addEventListener("click", () => abrirModal(b)));
+document.getElementById("cerrarM").addEventListener("click", cerrarModal);
+veloM.addEventListener("click", cerrarModal);
+
+/* Panel de preguntas */
+function abrirPanel() {
+  panel.classList.add("abierto");
+  velo.classList.add("abierto");
+  panel.setAttribute("aria-hidden", "false");
+  abrir.setAttribute("aria-expanded", "true");
+  cerrar.focus();
+}
+function cerrarPanel() {
+  panel.classList.remove("abierto");
+  velo.classList.remove("abierto");
+  panel.setAttribute("aria-hidden", "true");
+  abrir.setAttribute("aria-expanded", "false");
+  abrir.focus();
+}
+/* Pasos de la práctica: se muestra el título y se despliega el contenido */
+document.querySelectorAll(".practica .cap").forEach(cap => {
+  const cont = cap.querySelector(":scope > div:not(.n)");
+  const h2 = cont && cont.querySelector("h2");
+  if (!h2) return;
+  const em = cont.querySelector("em");
+  const cabeza = document.createElement("div");
+  cabeza.className = "paso-head";
+  cabeza.setAttribute("role", "button");
+  cabeza.setAttribute("tabindex", "0");
+  cabeza.setAttribute("aria-expanded", "false");
+  const cuerpo = document.createElement("div");
+  cuerpo.className = "paso-cuerpo";
+  cuerpo.hidden = true;
+  const bloqueTitulo = document.createElement("div");
+  bloqueTitulo.append(h2);
+  if (em) bloqueTitulo.append(em);
+  cabeza.append(bloqueTitulo);
+  Array.from(cont.children).forEach(x => cuerpo.appendChild(x));
+  cont.insertBefore(cabeza, cont.firstChild);
+  cont.appendChild(cuerpo);
+  const alternar = () => {
+    const abierto = cabeza.getAttribute("aria-expanded") === "true";
+    cabeza.setAttribute("aria-expanded", String(!abierto));
+    cuerpo.hidden = abierto;
+  };
+  cabeza.addEventListener("click", alternar);
+  cabeza.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } });
+});
+abrir.addEventListener("click", abrirPanel);
+cerrar.addEventListener("click", cerrarPanel);
+velo.addEventListener("click", cerrarPanel);
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (panel.classList.contains("abierto")) cerrarPanel();
+  if (!veloM.hidden) cerrarModal();
+});
+</script>
+<script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+</body>
+</html>

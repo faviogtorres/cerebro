@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brené Brown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
+  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover h1 { font: 700 clamp(96px, 22vw, 360px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Persona con retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(260px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dicotomía: dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); background: #161616; }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; max-width: 42ch; }
+  .dicotomia .si .profundo dt { color: var(--bg); }
+  .dicotomia .si dd { color: var(--bg); }
+
+  /* Trama decorativa de separación */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body .sub { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 22px; }
+  .col-body p { margin: 0 0 16px; font-size: 16px; }
+  .col:nth-child(3) .col-body .sub { color: var(--bg); opacity: .8; }
+  .col:nth-child(3) .col-body p { color: var(--bg); }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+
+  /* Modal cuadrado */
+  .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 20; }
+  .velo-m[hidden] { display: none; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  /* Panel lateral: índice de la obra principal */
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(460px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: n; }
+  .panel li { border-top: 1px solid var(--line); padding-top: 14px; font-size: 15px; line-height: 1.5; }
+  .panel li b { display: block; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .panel li span.n { font: 500 11px/1 var(--mono); color: var(--accent); letter-spacing: .08em; margin-right: 8px; }
+  .panel .nota { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; }
+
+  /* Pie */
+  .pie { padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+  .leyenda { display: flex; gap: 22px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .cap { grid-template-columns: 1fr; }
+    .dicotomia { grid-template-columns: 1fr; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 84px; border-left: none; border-top: 1px solid var(--line); transition: height .5s; }
+    .col.open { height: auto; min-height: 340px; flex-grow: 0; }
+    .col-btn { position: relative; height: 84px; width: 100%; flex-direction: row; padding: 0 22px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 18px 22px 26px; }
+    .modal { aspect-ratio: auto; max-height: 86vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Menú hamburguesa: perfiles de mentores */
+  .cover-top { padding-right: 72px; }
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  .menu-idx { display: inline-block; margin-top: 32px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+  .menu-idx:hover, .menu-idx:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+</style>
+</head>
+<body>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
+<li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
+<li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li>
+<li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li>
+<li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li>
+<li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li>
+<li><a class='ml hecho' href='katie.html'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li>
+<li><a class='ml hecho' href='tracy.html'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li>
+<li><a class='ml hecho' href='robbins.html'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
+<li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
+<li><a class='ml hecho actual' href='brown.html' aria-current='page'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
+<li><a class='ml inactiva' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho' href='ries.html'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
+</ul></div></nav>
+<div class="wrap">
+
+  <!-- 00 Portada -->
+  <header class="cover">
+    <div class="cover-top mono">
+      <span>Mentor 02 · Cerebro</span>
+      <span>Nace 1965 · Vive</span>
+    </div>
+    <h1><span class="persona" tabindex="0">Brené<figure class="retrato"><img src="img/brene-brown.png" alt="Brené Brown"></figure></span><br>Brown</h1>
+    <div class="cover-bottom">
+      <p class="sub">La vulnerabilidad como método de coraje.</p>
+      <p class="mono">D documentado · I interpretación</p>
+    </div>
+  </header>
+
+  <!-- 01 Origen -->
+  <section class="cap">
+    <div class="n">01</div>
+    <div>
+      <h2>Origen</h2>
+      <em>Una investigadora que escuchó historias antes que teorías.</em>
+      <p><span class="mono">D</span> Nace en Houston, Texas, en 1965. Es investigadora y profesora de trabajo social; empezó a estudiar la vergüenza y la conexión humana con entrevistas en profundidad. <span class="mono">Verificar fechas en fuente primaria.</span></p>
+    </div>
+  </section>
+
+  <!-- Frase central con panel lateral -->
+  <section class="frase">
+    <p>La vulnerabilidad no es debilidad: es <span>la medida de nuestro coraje.</span></p>
+    <button class="enlace" id="abrirPanel" aria-controls="panel" aria-expanded="false">Ficha de Los dones de la imperfección <span class="flecha">→</span></button>
+  </section>
+
+  <!-- Dos lados -->
+  <section class="dicotomia">
+    <div class="lado">
+      <div class="bloque no">
+        <div>
+          <p class="mono">Lado 01</p>
+          <h3>Vergüenza</h3>
+        </div>
+        <ul>
+          <li>Qué es: distinguir la culpa («hice algo malo») de la vergüenza («soy malo»). <span class="mono">D</span></li>
+          <li>Prueba: se alimenta del silencio y se reduce al nombrarla. <span class="mono">D</span></li>
+          <li>Error común: creer que se vence sola, con fuerza de voluntad. <span class="mono">I</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lado">
+      <div class="bloque si">
+        <div>
+          <p class="mono">Lado 02</p>
+          <h3>Vulnerabilidad</h3>
+        </div>
+        <ul>
+          <li>Qué es: incertidumbre, riesgo y exposición emocional. <span class="mono">D</span></li>
+          <li>Prueba: sin ella no hay conexión ni confianza. <span class="mono">D</span></li>
+          <li>Error común: confundirla con exponerse sin límites. <span class="mono">I</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trama -->
+  <div class="trama" aria-hidden="true"></div>
+
+  <!-- 02 Obras -->
+  <section class="obras">
+    <div class="cap" style="padding:0 0 40px;grid-template-columns:1fr 3fr">
+      <div class="n">02</div>
+      <div><h2>Obras</h2></div>
+    </div>
+    <div class="acordeon" id="acordeon">
+
+      <article class="col open" data-col>
+        <button class="col-btn" aria-expanded="true" aria-controls="obra-1">
+          <span class="col-t">Los dones de la imperfección</span>
+          <span class="mono">2010</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-1">
+          <h4>Los dones de la imperfección</h4>
+          <p class="sub">Dejar de ser quien crees que deberías ser</p>
+          <p><span class="mono">D</span> Su libro de difusión amplia. Organiza diez «dones» que describen prácticas como la autenticidad, la compasión y el descanso, y los conecta con la vergüenza.</p>
+          <p><span class="mono">I</span> Es la puerta de entrada al resto de su obra: antes de hablar de coraje, hay que soltar la imagen perfecta.</p>
+        </div>
+      </article>
+
+      <article class="col" data-col>
+        <button class="col-btn" aria-expanded="false" aria-controls="obra-2">
+          <span class="col-t">Daring Greatly</span>
+          <span class="mono">2012</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-2" hidden>
+          <h4>Daring Greatly</h4>
+          <p class="sub">La mentalidad de la vulnerabilidad</p>
+          <p><span class="mono">D</span> Trabaja la vulnerabilidad como base del coraje y plantea que quien se expone al juicio es quien se atreve de verdad.</p>
+          <p><span class="mono">I</span> La idea central: el coraje no se ve solo en el éxito, también en el riesgo de ser visto.</p>
+        </div>
+      </article>
+
+      <article class="col" data-col>
+        <button class="col-btn" aria-expanded="false" aria-controls="obra-3">
+          <span class="col-t">Atlas del corazón</span>
+          <span class="mono">2021</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-3" hidden>
+          <h4>Atlas del corazón</h4>
+          <p class="sub">Un vocabulario para nombrar lo que sentimos</p>
+          <p><span class="mono">D</span> Propone un lenguaje más preciso para las emociones, con el objetivo de nombrarlas antes de reaccionar.</p>
+          <p><span class="mono">I</span> Es la herramienta práctica del súper cerebro: si nombras lo que sientes, eliges mejor qué hacer con eso.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 03 Legado -->
+  <section class="legado">
+    <div class="cap" style="padding:0 0 48px;grid-template-columns:1fr 3fr">
+      <div class="n">03</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Brené</span>
+      <span class="serif">Brown</span>
+    </div>
+    <button class="lect-btn" id="abrirModal" aria-expanded="false" aria-controls="modal" style="margin-top:36px">
+      Lectura moderna <span class="etiqueta">Rising Strong</span>
+      <svg class="lect-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+    </button>
+  </section>
+
+  <footer class="pie">
+    <span class="mono">Súper cerebro · Mentor 02 de 12</span>
+    <div class="leyenda mono">
+      <span>D documentado</span>
+      <span>I interpretación</span>
+      <span>Fechas y obras por verificar</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Panel lateral: índice numerado de la obra principal -->
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Índice de Los dones de la imperfección">
+  <button class="cerrar" id="cerrarPanel" aria-label="Cerrar">Cerrar ×</button>
+  <h3>Los dones</h3>
+  <p class="serif">Índice de la obra principal</p>
+  <ol>
+    <li><b><span class="n">01</span>Autenticidad</b>Dejar de vivir para la aprobación de los demás. <span class="mono">I</span></li>
+    <li><b><span class="n">02</span>Sentido de valor</b>Soltar el perfeccionismo como condición para sentirte digno. <span class="mono">I</span></li>
+    <li><b><span class="n">03</span>Compasión</b>Cultivar la amabilidad hacia ti antes que la exigencia. <span class="mono">I</span></li>
+    <li><b><span class="n">04</span>Resiliencia</b>Aprender a sostener el dolor sin quedarte atrapado en él. <span class="mono">I</span></li>
+    <li><b><span class="n">05</span>Gratitud y alegría</b>Reconocer lo que ya tienes como práctica diaria. <span class="mono">I</span></li>
+    <li><b><span class="n">06</span>Intuición y fe</b>Confiar en lo que sabes, aun sin certezas completas. <span class="mono">I</span></li>
+    <li><b><span class="n">07</span>Creatividad</b>Permitirte crear sin esperar un resultado perfecto. <span class="mono">I</span></li>
+    <li><b><span class="n">08</span>Juego y descanso</b>Reconocer el descanso como parte del trabajo, no como premio. <span class="mono">I</span></li>
+    <li><b><span class="n">09</span>Calma y quietud</b>Hacer espacio para escucharte sin el ruido de la exigencia. <span class="mono">I</span></li>
+    <li><b><span class="n">10</span>Trabajo significativo</b>Elegir tareas que den sentido, aun cuando sean imperfectas. <span class="mono">I</span></li>
+  </ol>
+  <p class="nota mono">Títulos de los dones: verificar con la edición en uso. Las frases son lectura propia (I).</p>
+</aside>
+
+<!-- Modal cuadrado: lectura moderna -->
+<div class="velo-m" id="veloM" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT" hidden>
+  <button class="cerrar-m" id="cerrarM" aria-label="Cerrar">Cerrar ×</button>
+  <h3 id="modalT">Rising Strong</h3>
+  <dl>
+    <div>
+      <dt>Qué propone</dt>
+      <dd><span class="mono">D</span> Un proceso de tres pasos para volver a levantarse tras una caída: reconocer, enfrentar y cambiar la historia.</dd>
+    </div>
+    <div>
+      <dt>Los tres pasos</dt>
+      <dd>Reckoning (ajuste de cuentas): nombrar la emoción. Rumble (enfrentar la historia): revisar qué creíste. Revolution (cambiar la historia): decidir cómo actuar después.</dd>
+    </div>
+    <div>
+      <dt>Qué no es</dt>
+      <dd><span class="mono">I</span> No reemplaza a un profesional de la salud mental.</dd>
+    </div>
+  </dl>
+</div>
+
+<script>
+  // Panel lateral
+  const panel = document.getElementById('panel');
+  const velo = document.getElementById('velo');
+  const abrirPanel = document.getElementById('abrirPanel');
+  function abrirP(){ panel.classList.add('abierto'); velo.classList.add('abierto'); abrirPanel.setAttribute('aria-expanded','true'); document.getElementById('cerrarPanel').focus(); }
+  function cerrarP(){ panel.classList.remove('abierto'); velo.classList.remove('abierto'); abrirPanel.setAttribute('aria-expanded','false'); abrirPanel.focus(); }
+  abrirPanel.addEventListener('click', abrirP);
+  document.getElementById('cerrarPanel').addEventListener('click', cerrarP);
+  velo.addEventListener('click', cerrarP);
+
+  // Acordeón de obras: una abierta a la vez
+  const cols = document.querySelectorAll('[data-col]');
+  cols.forEach(col => {
+    const btn = col.querySelector('.col-btn');
+    const body = col.querySelector('.col-body');
+    btn.addEventListener('click', () => {
+      const abierto = col.classList.contains('open');
+      cols.forEach(c => {
+        c.classList.remove('open');
+        c.querySelector('.col-btn').setAttribute('aria-expanded', 'false');
+        c.querySelector('.col-body').hidden = true;
+      });
+      if (!abierto) {
+        col.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        body.hidden = false;
+      }
+    });
+  });
+
+  // Modal cuadrado
+  const modal = document.getElementById('modal');
+  const veloM = document.getElementById('veloM');
+  const abrirModal = document.getElementById('abrirModal');
+  function abrirM(){ modal.hidden = false; veloM.hidden = false; abrirModal.setAttribute('aria-expanded','true'); document.getElementById('cerrarM').focus(); }
+  function cerrarM(){ modal.hidden = true; veloM.hidden = true; abrirModal.setAttribute('aria-expanded','false'); abrirModal.focus(); }
+  abrirModal.addEventListener('click', abrirM);
+  document.getElementById('cerrarM').addEventListener('click', cerrarM);
+  veloM.addEventListener('click', cerrarM);
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!modal.hidden) cerrarM();
+    if (panel.classList.contains('abierto')) cerrarP();
+  });
+  (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();
+</script>
+</body>
+</html>

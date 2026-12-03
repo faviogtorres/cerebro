@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Tracy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px 6vw 36px; }
+  .cover-top, .cover-bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-top { padding-right: 72px; }
+  .cover h1 { font: 700 clamp(96px, 22vw, 360px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Persona con retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(260px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 60ch; color: #d4d1ca; font-size: 17px; }
+  .cap p + p { margin-top: 14px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dicotomía: dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); background: #161616; }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; font-size: 16px; line-height: 1.5; }
+  .dicotomia li b { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .dicotomia .si li b { color: var(--bg); opacity: .7; }
+
+  /* Trama decorativa de separación */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 760px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(600px, calc(100% - 84px)); padding: 44px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 14px; }
+  .col-body .sub { font: italic 400 21px/1.3 var(--serif); color: var(--muted); margin: 0 0 20px; }
+  .col-body .et { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 18px 0 6px; }
+  .col-body p { margin: 0 0 12px; font-size: 16px; line-height: 1.65; }
+  .col:nth-child(3) .col-body .sub { color: var(--bg); opacity: .8; }
+  .col:nth-child(3) .col-body p { color: var(--bg); }
+  .col:nth-child(3) .col-body .et { color: var(--bg); opacity: .75; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+  .legado-notas { margin-top: 48px; display: grid; gap: 14px; max-width: 70ch; }
+  .legado-notas p { margin: 0; font-size: 16px; color: #d4d1ca; }
+
+  /* Modal cuadrado */
+  .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 20; }
+  .velo-m[hidden] { display: none; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 18px; }
+  .modal dl { display: grid; gap: 12px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  /* Panel lateral: biblioteca */
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(620px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 40px 56px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .libro { border-top: 1px solid var(--line); }
+  .libro:last-of-type { border-bottom: 1px solid var(--line); }
+  .libro summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 12px; padding: 22px 0; }
+  .libro summary::-webkit-details-marker { display: none; }
+  .libro summary:hover .tit, .libro summary:focus-visible .tit { color: var(--accent); }
+  .libro summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .libro .num { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: .08em; }
+  .libro .tit { font: 700 24px/1.2 var(--grotesk); letter-spacing: -0.01em; }
+  .libro .tit em { display: block; font: italic 400 19px/1.35 var(--serif); color: var(--muted); margin-top: 6px; }
+  .libro .mas { font: 300 30px/1 var(--grotesk); color: var(--ink); text-align: center; transition: transform .3s ease; }
+  .libro[open] .mas { transform: rotate(45deg); }
+  .libro-c { padding: 0 0 28px 56px; animation: abrirLibro .35s ease; }
+  @keyframes abrirLibro { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .libro-c .et { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 18px 0 6px; }
+  .libro-c p { margin: 0; font-size: 16px; line-height: 1.65; color: #d4d1ca; }
+  ol.pasos { list-style: none; counter-reset: paso; margin: 12px 0 14px; padding: 0; }
+  ol.pasos li { counter-increment: paso; position: relative; padding-left: 44px; margin-bottom: 12px; font-size: 16px; line-height: 1.6; color: #d4d1ca; }
+  ol.pasos li::before { content: counter(paso, decimal-leading-zero); position: absolute; left: 0; top: 0; font: 500 12px/1.9 var(--mono); color: var(--accent); letter-spacing: .06em; }
+  .col-body ol.pasos li { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .libro-c { animation: none; } }
+  .panel .nota { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 16px; }
+
+  /* Menú hamburguesa: perfiles de mentores */
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  .menu-idx { display: inline-block; margin-top: 32px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+  .menu-idx:hover, .menu-idx:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+
+  /* Pie */
+  .pie { padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+  .leyenda { display: flex; gap: 22px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .cap { grid-template-columns: 1fr; }
+    .dicotomia { grid-template-columns: 1fr; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 84px; border-left: none; border-top: 1px solid var(--line); transition: height .5s; }
+    .col.open { height: auto; min-height: 340px; flex-grow: 0; }
+    .col-btn { position: relative; height: 84px; width: 100%; flex-direction: row; padding: 0 22px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 18px 22px 26px; }
+    .modal { aspect-ratio: auto; max-height: 86vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 12 mentores</p><ul class='menu-lista'>
+<li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li>
+<li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li>
+<li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li>
+<li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li>
+<li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li>
+<li><a class='ml hecho' href='katie.html'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li>
+<li><a class='ml hecho actual' href='tracy.html' aria-current='page'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li>
+<li><a class='ml hecho' href='robbins.html'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
+<li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
+<li><a class='ml hecho' href='brown.html'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
+<li><a class='ml inactiva' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho' href='ries.html'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
+</ul></div></nav>
+
+<div class="wrap">
+
+  <!-- 00 Portada -->
+  <header class="cover">
+    <div class="cover-top mono">
+      <span>Mentor 04 · Cerebro</span>
+      <span>Nace 1944 · Muere 2026</span>
+    </div>
+    <h1><span class="persona" tabindex="0">Brian<figure class="retrato"><img src="img/brian-tracy.png" alt="Brian Tracy"></figure></span><br>Tracy</h1>
+    <div class="cover-bottom">
+      <p class="sub">Hacer primero lo que más cuesta.</p>
+      <p class="mono">D documentado · I interpretación</p>
+    </div>
+  </header>
+
+  <!-- 01 Origen -->
+  <section class="cap">
+    <div class="n">01</div>
+    <div>
+      <h2>Origen</h2>
+      <em>De Charlottetown a más de ochenta libros sobre productividad y éxito.</em>
+      <p><span class="mono">D</span> Nace el 5 de enero de 1944 en Charlottetown, Isla del Príncipe Eduardo, Canadá, y estudia en la Universidad de Alberta. <span class="mono">Fuente: Wikipedia.</span></p>
+      <p><span class="mono">D</span> Según la prensa, dejó la escuela antes de terminar sus estudios y trabajó en varios oficios hasta encontrar su lugar en ventas y gestión. <span class="mono">Fuente: medios que reportan su muerte.</span></p>
+      <p><span class="mono">D</span> Se le atribuyen más de ochenta libros, traducidos a varios idiomas. Sus títulos más conocidos son <i>¡Tráguese ese sapo!</i>, <i>Metas</i> y <i>¡Sin excusas!</i>. <span class="mono">Fuente: Wikipedia.</span></p>
+      <p><span class="mono">I</span> Sus libros convierten ideas amplias, como la motivación o el éxito, en hábitos y acciones concretas que se practican cada día.</p>
+    </div>
+  </section>
+
+  <!-- Frase central con panel lateral -->
+  <section class="frase">
+    <p>Lo que decides hacer primero <span>define lo que consigues después.</span></p>
+    <button class="enlace" id="abrirPanel" aria-controls="panel" aria-expanded="false">Biblioteca: 11 libros <span class="flecha">→</span></button>
+  </section>
+
+  <!-- Dos lados -->
+  <section class="dicotomia">
+    <div class="lado">
+      <div class="bloque no">
+        <div>
+          <p class="mono">Lado 01</p>
+          <h3>Lo fácil primero</h3>
+        </div>
+        <ul>
+          <li><b>Qué es</b>Responder mensajes y ordenar lo pequeño antes que lo importante. <span class="mono">I</span></li>
+          <li><b>Prueba</b>La sensación de avance dura poco y deja pendiente el trabajo que cambia el resultado. <span class="mono">I</span></li>
+          <li><b>Error común</b>Creer que estar ocupado equivale a avanzar. <span class="mono">I</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lado">
+      <div class="bloque si">
+        <div>
+          <p class="mono">Lado 02</p>
+          <h3>Tragarse el sapo</h3>
+        </div>
+        <ul>
+          <li><b>Qué es</b>Empezar el día por la tarea más grande, difícil e importante. <span class="mono">D</span></li>
+          <li><b>Prueba</b>Es la metáfora central de <i>¡Tráguese ese sapo!</i>, que propone 21 estrategias. <span class="mono">D</span></li>
+          <li><b>Error común</b>Esperar a sentirte motivado para empezar. <span class="mono">I</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trama -->
+  <div class="trama" aria-hidden="true"></div>
+
+  <!-- 02 Obras -->
+  <section class="obras">
+    <div class="cap" style="padding:0 0 40px;grid-template-columns:1fr 3fr">
+      <div class="n">02</div>
+      <div><h2>Obras</h2></div>
+    </div>
+    <div class="acordeon" id="acordeon">
+
+      <article class="col open" data-col>
+        <button class="col-btn" aria-expanded="true" aria-controls="obra-1">
+          <span class="col-t">¡Tráguese ese sapo!</span>
+          <span class="mono">Eat That Frog!</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-1">
+          <h4>¡Tráguese ese sapo!</h4>
+          <p class="sub">Eat That Frog! · 21 estrategias</p>
+          <span class="et">Conceptos clave</span>
+          <p>El "sapo" es la tarea más grande, difícil e importante del día. Ley de la Eficiencia Forzada: nunca hay tiempo para hacerlo todo, pero siempre hay tiempo para lo más importante. Regla 80/20: el 20 % de tus actividades genera el 80 % de tus resultados.</p>
+          <span class="et">Herramientas</span>
+          <p>Método ABCDE para ordenar la lista diaria. Técnica del "salame" y del "queso suizo". Planificación nocturna de la lista del día siguiente.</p>
+          <span class="et">Preguntas profundas</span>
+          <p>¿Cuál es la única tarea que, si la hago de manera excelente hoy, tendrá el mayor impacto en mi carrera o vida?</p>
+        </div>
+      </article>
+
+      <article class="col" data-col>
+        <button class="col-btn" aria-expanded="false" aria-controls="obra-2">
+          <span class="col-t">Metas</span>
+          <span class="mono">Goals!</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-2" hidden>
+          <h4>Metas</h4>
+          <p class="sub">Goals! · Crea, persigue y logra tus metas</p>
+          <span class="et">Conceptos clave</span>
+          <p>Mecanismo cibernético mental: una meta escrita activa tu sistema reticular para detectar oportunidades. Ley del control: te sientes bien contigo en la medida en que controlas tu vida. Teoría de las restricciones: el cuello de botella principal está en ti (80 %: habilidad, miedo o hábito) y el 20 % es externo.</p>
+          <span class="et">Herramientas</span>
+          <p>El ejercicio de las 10 metas, cada mañana, en tiempo presente, en primera persona y con fecha límite. Sistema de 12 pasos:</p><ol class="pasos"><li>deseo ardiente</li><li>convicción</li><li>escribirlo</li><li>punto de partida</li><li>el porqué</li><li>fecha límite</li><li>obstáculos</li><li>conocimientos</li><li>personas clave</li><li>plan por prioridad</li><li>visualizar y perseverar</li></ol><p></p>
+          <span class="et">Preguntas profundas</span>
+          <p>Si tuvieras una varita mágica y tu vida fuera perfecta en cinco años en finanzas, salud, familia y carrera, ¿cómo se vería exactamente?</p>
+        </div>
+      </article>
+
+      <article class="col" data-col>
+        <button class="col-btn" aria-expanded="false" aria-controls="obra-3">
+          <span class="col-t">Sin excusas</span>
+          <span class="mono">No Excuses!</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-3" hidden>
+          <h4>Sin excusas</h4>
+          <p class="sub">No Excuses! · El poder de la autodisciplina</p>
+          <span class="et">Conceptos clave</span>
+          <p>Autodisciplina: la capacidad de hacer lo que debes hacer, cuando debes hacerlo, tengas ganas o no. El camino fácil hoy hace difícil el mañana; el difícil hoy hace fácil el mañana. Se aplica en tres pilares: carácter personal, negocios y finanzas, felicidad y relaciones.</p>
+          <span class="et">Herramientas</span>
+          <p>Regla de los 21 días: elige un hábito clave y mantenlo sin excepciones hasta automatizarlo. "Págate a ti mismo primero": separa un porcentaje fijo de cada ingreso. La Hora de Oro: los primeros 30 a 60 minutos de la mañana para estudiar tu campo.</p>
+          <span class="et">Preguntas profundas</span>
+          <p>¿Cuál es la excusa favorita que uso para justificar por qué aún no he alcanzado mi meta más importante?</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 03 Leyes mentales -->
+  <section class="leyes">
+    <div class="cap" style="padding:0 0 40px;grid-template-columns:1fr 3fr">
+      <div class="n">03</div>
+      <div><h2>Leyes mentales</h2></div>
+    </div>
+    <div style="margin-left:calc(25% + 24px);max-width:900px;padding-bottom:40px">
+      <p class="mono" style="margin-bottom:8px">Las leyes mentales centrales de Brian Tracy</p>
+<details class="libro"><summary><span class="num">01</span><span class="tit">Ley de Causa y Efecto</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Todo efecto tiene una causa específica. Si cambias las causas (hábitos, decisiones, métodos), cambias los efectos; si copias las causas de quienes logran un resultado, reproduces el resultado.</p></div></details>
+<details class="libro"><summary><span class="num">02</span><span class="tit">Ley de Correspondencia</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Tu mundo exterior (resultados financieros, relaciones, estado físico, nivel de orden) es un reflejo de tu mundo interior (pensamientos dominantes, creencias y autoconcepto).</p></div></details>
+<details class="libro"><summary><span class="num">03</span><span class="tit">Ley de Atracción</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Actúas como un imán vivo: atraes a tu vida personas, ideas, recursos y circunstancias en sintonía con aquello en lo que piensas y sientes con mayor intensidad y frecuencia.</p></div></details>
+<details class="libro"><summary><span class="num">04</span><span class="tit">Ley de Sustitución</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>La mente consciente solo puede sostener un pensamiento a la vez. Un pensamiento positivo y constructivo desplaza de forma automática a uno negativo o de miedo si lo introduces a propósito.</p></div></details>
+<details class="libro"><summary><span class="num">05</span><span class="tit">Ley de Concentración</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Aquello en lo que te enfocas de manera sostenida crece y se expande. Dividir la atención dispersa la energía; enfocarla en una prioridad multiplica el avance.</p></div></details>
+<details class="libro"><summary><span class="num">06</span><span class="tit">Ley de la Actividad Subconsciente</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Tu mente subconsciente acepta sin juzgar lo que le entregas de forma repetida y emocionalmente cargada, y trabaja las 24 horas buscando soluciones, ideas y conexiones para materializarlo.</p></div></details>
+<details class="libro"><summary><span class="num">07</span><span class="tit">Ley de la Emoción</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Toda sugestión o pensamiento gana fuerza en el subconsciente cuando va acompañado de emoción. La emoción actúa como combustible del hábito y de la convicción.</p></div></details>
+<details class="libro"><summary><span class="num">08</span><span class="tit">Ley de la Práctica</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Cualquier habilidad o patrón mental se vuelve automático mediante repetición deliberada. Lo que practicas todos los días se convierte en tu respuesta por defecto.</p></div></details>
+    </div>
+      </section>
+
+  <!-- 04 Prácticas -->
+  <section class="leyes">
+    <div class="cap" style="padding:0 0 40px;grid-template-columns:1fr 3fr">
+      <div class="n">04</div>
+      <div><h2>Prácticas</h2></div>
+    </div>
+    <div style="margin-left:calc(25% + 24px);max-width:900px;padding-bottom:40px">
+      <p class="mono" style="margin-bottom:8px">Prácticos para entrenar las leyes mentales</p>
+<details class="libro"><summary><span class="num">01</span><span class="tit">Anclaje nocturno del subconsciente</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Antes de dormir, define con claridad un problema o meta y formula una pregunta precisa (por ejemplo: "¿Cuál es la mejor manera de resolver X mañana?"). Suelta el análisis forzado y deja que trabaje durante el descanso.</p></div></details>
+<details class="libro"><summary><span class="num">02</span><span class="tit">Reemplazo inmediato (Ley de Sustitución)</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Cada vez que detectes una queja, preocupación o juicio limitante, nómbralo en silencio y sustitúyelo de inmediato por una frase orientada a la solución y a la acción presente.</p></div></details>
+<details class="libro"><summary><span class="num">03</span><span class="tit">Visualización con carga emocional</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Dedica unos minutos tranquilos a imaginar el resultado ya cumplido en primera persona, sumando detalles sensoriales (qué ves, qué escuchas, qué sientes al lograrlo) para activar la Ley de la Emoción.</p></div></details>
+<details class="libro"><summary><span class="num">04</span><span class="tit">Revisión del termostato personal</span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>Elige un área clave (finanzas, proyectos, salud o ritmo de trabajo) y anota qué límites invisibles te pones cuando las cosas empiezan a ir bien. Define una acción concreta que sostenga el nuevo estándar sin retroceder.</p></div></details>
+    </div>
+      </section>
+
+  <!-- 05 Legado -->
+  <section class="legado">
+    <div class="cap" style="padding:0 0 48px;grid-template-columns:1fr 3fr">
+      <div class="n">05</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Brian</span>
+      <span class="serif">Tracy</span>
+    </div>
+    <button class="lect-btn" id="abrirModal" aria-expanded="false" aria-controls="modal" style="margin-top:36px">
+      Lectura moderna <span class="etiqueta">Método ABCDE</span>
+      <svg class="lect-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+    </button>
+    <div class="legado-notas">
+      <p><span class="mono">D</span> Murió el 12 de noviembre de 2026, a los 82 años. <span class="mono">Fuente: Wikipedia y medios que reportan la noticia.</span></p>
+      <p><span class="mono">D</span> Se le atribuyen más de ochenta libros. <span class="mono">Fuente: Wikipedia.</span></p>
+      <p><span class="mono">I</span> Su legado es práctico: convertir la productividad en hábitos que se practican cada día, no en una frase motivacional.</p>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <span class="mono">Súper cerebro · Mentor 04 de 12</span>
+    <div class="leyenda mono">
+      <span>D documentado</span>
+      <span>I interpretación</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Panel lateral: biblioteca de 11 libros -->
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Biblioteca de Brian Tracy">
+  <button class="cerrar" id="cerrarPanel" aria-label="Cerrar">Cerrar ×</button>
+  <h3>Biblioteca</h3>
+  <p class="serif">11 libros principales</p>
+  <ol>
+    <details class="libro"><summary><span class="num">01</span><span class="tit">¡Tráguese ese sapo!<em>Eat That Frog!</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>El "sapo" es la tarea más grande, difícil e importante del día. Ley de la Eficiencia Forzada. Regla 80/20. Pensamiento a largo plazo: la claridad sobre tus consecuencias futuras determina tus decisiones presentes.</p>
+      <span class="et">Herramientas</span><p>Método ABCDE: A = muy importante (consecuencias graves si no se hace); B = deberías hacerlo (consecuencias leves); C = estaría bien hacerlo (sin consecuencias); D = delegar; E = eliminar. Nunca hagas una B mientras quede una A pendiente. Técnica del "salame" y del "queso suizo". Planificación nocturna.</p>
+      <span class="et">Preguntas profundas</span><p>¿Qué actividad puedo hacer yo, y solo yo, que marque una diferencia real? ¿Cuál es el uso más valioso de mi tiempo en este preciso instante?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">02</span><span class="tit">Metas<em>Goals!</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Mecanismo cibernético mental: tu mente necesita un blanco claro; escribir una meta programa el sistema reticular para detectar oportunidades. Ley del control. Teoría de las restricciones: el 80 % del cuello de botella está dentro de ti (habilidad, miedo o hábito) y el 20 % es externo.</p>
+      <span class="et">Herramientas</span><p>El ejercicio de las 10 metas, cada mañana, en tiempo presente, en primera persona y con fecha límite. Sistema de 12 pasos:</p><ol class="pasos"><li>deseo ardiente</li><li>convicción</li><li>escribirlo</li><li>analizar el punto de partida</li><li>definir el porqué</li><li>fijar fecha límite</li><li>identificar obstáculos</li><li>identificar conocimientos necesarios</li><li>identificar personas clave</li><li>plan ordenado por prioridad</li><li>visualizar</li><li>perseverar</li></ol><p></p>
+      <span class="et">Preguntas profundas</span><p>Si ganaras un millón de dólares hoy libre de impuestos, ¿qué cambiarías mañana y qué seguirías haciendo igual? ¿Qué te atreverías a soñar si supieras que es imposible fracasar?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">03</span><span class="tit">¡Sin excusas!<em>No Excuses! · The Power of Self-Discipline</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Autodisciplina: hacer lo que debes, cuando debes, tengas ganas o no. El camino fácil hoy hace difícil el mañana; el difícil hoy hace fácil el mañana. Tres pilares: carácter personal, negocios y finanzas, felicidad y relaciones.</p>
+      <span class="et">Herramientas</span><p>Regla de los 21 días para automatizar un hábito clave (levantarte temprano, ahorrar el 10 %, estudiar una hora). "Págate a ti mismo primero". La regla de los 30 a 60 minutos: la Hora de Oro de lectura en tu campo.</p>
+      <span class="et">Preguntas profundas</span><p>Si una cámara filmara mis acciones de hoy, ¿qué concluiría sobre mis verdaderas prioridades?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">04</span><span class="tit">Hábitos para ser millonario<em>Hábitos para ser millonario</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Determinismo del hábito: la mayoría de lo que piensas, sientes, haces y logras proviene de hábitos condicionados. Orientación al futuro: decisiones hoy pensando en dónde quieres estar en cinco o diez años. El valor del tiempo: tu activo más valioso es tu capacidad de generar ingresos.</p>
+      <span class="et">Herramientas</span><p>Método de siete pasos para crear un hábito:</p><ol class="pasos"><li>decisión firme</li><li>nunca una excepción al principio</li><li>contárselo a otros</li><li>visualizarte practicándolo</li><li>crear una afirmación positiva</li><li>persistir hasta que sea automático</li><li>recompensarte. Presupuesto base cero: revisar cada gasto como si empezaras de cero</li></ol><p></p>
+      <span class="et">Preguntas profundas</span><p>¿Qué habilidad única, si la desarrollara de forma excelente, tendría el mayor impacto en mis ingresos? ¿Qué hábitos me alejan de mi independencia financiera y cuáles debo reemplazar hoy?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">05</span><span class="tit">Si lo crees, lo creas<em>Believe It to Achieve It · con Christina Stein</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Programación subconsciente: tus creencias son filtros; no ves el mundo como es, sino como crees que es. Los bloqueos suelen venir de críticas en la infancia, miedo al fracaso o al rechazo, y la necesidad de tener la razón. Ley de sustitución: reemplazas un pensamiento negativo con uno positivo.</p>
+      <span class="et">Herramientas</span><p>Auditoría de creencias limitantes: anota qué te dices sobre tus áreas de estancamiento y cuestiona si es verdad. Perdón radical: lista el resentimiento y decide soltarlo. Dieta mental de siete días sin quejas ni críticas; si fallas, reinicias el conteo.</p>
+      <span class="et">Preguntas profundas</span><p>¿Qué creencia sobre mí estoy defendiendo con excusas, aunque me mantenga atrapado? ¿Cómo culpo a factores externos para evitar asumir el 100 % de mi vida?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">06</span><span class="tit">Habla menos, actúa más<em>Just Shut Up and Do It · 7 pasos para conquistar tus metas</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Sesgo hacia la acción: lo que separa a soñadores y realizadores es la velocidad con la que pasan de la idea a la ejecución. La regla de las dos cosas diarias: completa dos tareas verdaderamente importantes cada día.</p>
+      <span class="et">Herramientas</span><p>Método de siete pasos:</p><ol class="pasos"><li>elimina hábitos que roban tiempo</li><li>toma control de tus decisiones</li><li>avanza a pesar del miedo</li><li>decide con exactitud qué quieres</li><li>supera la procrastinación empezando ya</li><li>conviértete en aprendiz continuo</li><li>nunca te rindas. Regla de los cinco minutos: ante la resistencia, trabaja solo cinco minutos</li></ol><p></p>
+      <span class="et">Preguntas profundas</span><p>¿En qué proyecto llevo semanas pensando sin dar el primer paso concreto? ¿Qué dos acciones terminaré hoy antes de que acabe el día?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">07</span><span class="tit">Piensa en grande<em>Think Big for an Extraordinary Life</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Expansión del autoconcepto: nunca lograrás afuera más de lo que consideras posible y merecido por dentro. La resiliencia como músculo: el fracaso es retroalimentación temporal. El poder de las asociaciones: tu grupo de referencia pesa muchísimo en tu éxito.</p>
+      <span class="et">Herramientas</span><p>Pensamiento de base cero: "sabiendo lo que sé hoy, ¿volvería a empezar esto desde cero?". Si la respuesta es no, planifica tu salida. Círculo de influencia: evalúa a las cinco personas con las que más tiempo pasas y busca mentores y entornos de mayor nivel.</p>
+      <span class="et">Preguntas profundas</span><p>¿En qué área de mi vida estoy jugando a "no perder" en lugar de jugar a ganar en grande? ¿Qué decisión audaz estoy postergando por miedo a lo que opinen los demás?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">08</span><span class="tit">Las leyes del poder<em>The Laws of Power</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Ley de causa y efecto: si quieres un efecto distinto, replica sus causas. Ley de correspondencia: tu mundo exterior refleja tu mundo interior. Ley de atracción. Ley de concentración: lo que sostienes con atención crece. Ley de siembra y cosecha: cosechas lo que siembras, en una temporada posterior.</p>
+      <span class="et">Herramientas</span><p>Modelado de éxito: identifica a quienes ya tienen el resultado que buscas, estudia qué hacen y replica sus pasos. Visualización creativa diaria: diez minutos antes de dormir, imaginando el resultado ya logrado con emoción.</p>
+      <span class="et">Preguntas profundas</span><p>Si mi vida exterior es un espejo de mi interior, ¿qué me muestra mi situación actual sobre mis pensamientos dominantes? ¿Qué estoy sembrando hoy que espero cosechar dentro de un año?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">09</span><span class="tit">Máximo rendimiento<em>Maximum Achievement</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>Los siete ingredientes del éxito: paz mental, salud y energía, relaciones amorosas, libertad financiera, metas e ideales valiosos, autoconocimiento y autorrealización. La zona de confort del autoconcepto: un "termostato" interno que te hace sabotearte para volver a lo familiar cuando sales de tu rango.</p>
+      <span class="et">Herramientas</span><p>Reprogramación del autoconcepto: afirmaciones en presente, visualización vívida y cambio de postura y lenguaje para subir el termostato. Identificación de valores rectores: ordena tus cinco valores principales y úsalos como brújula.</p>
+      <span class="et">Preguntas profundas</span><p>¿Cuál es mi nivel de "termostato" financiero o personal donde tiendo a estancarme cada vez que progreso? ¿Mis acciones diarias están alineadas con mis valores más profundos?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">10</span><span class="tit">Psicología de ventas<em>The Psychology of Selling</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>El juego interno (80/20): el 80 % del éxito en ventas depende de la autoestima y actitud; solo el 20 % depende de técnicas. La regla del 10 %: el 20 % superior de los vendedores gana el 80 % del dinero. Compra emocional con justificación lógica. El miedo al rechazo es el mayor freno.</p>
+      <span class="et">Herramientas</span><p>Proporción preguntas/escucha: hablar el 30 % del tiempo y escuchar el 70 %. Propuesta de valor único en una frase. Afirmación de autoestima antes de cada llamada o reunión.</p>
+      <span class="et">Preguntas profundas</span><p>¿Qué miedo oculto, al fracaso o al rechazo, frena mi prospección o mis cierres? ¿Cuál es el dolor emocional principal que mi producto elimina en la vida de mi cliente?</p>
+    </div></details>
+    <details class="libro"><summary><span class="num">11</span><span class="tit">Emprende tu propio negocio<em>Start Your Own Business</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c">      <span class="et">Conceptos clave</span><p>La ley del servicio: tus recompensas son proporcionales al valor que entregas. El flujo de caja es el objetivo número uno al emprender. Un negocio pequeño sobrevive dominando un nicho con una ventaja clara, no compitiendo por precio.</p>
+      <span class="et">Herramientas</span><p>Plan de negocios de una página: cliente ideal, problema, solución, canales, estructura de costos y punto de equilibrio antes de invertir. Contratación lenta, despido rápido: tres entrevistas y pruebas en entornos reales antes de contratar.</p>
+      <span class="et">Preguntas profundas</span><p>¿Por qué un cliente me elegiría a mí por encima de cualquier alternativa? ¿Qué actividad genera el 80 % de mis ganancias y cómo le dedico más recursos?</p>
+    </div></details>
+  </ol>
+  </aside>
+
+<!-- Modal cuadrado: lectura moderna -->
+<div class="velo-m" id="veloM" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT" hidden>
+  <button class="cerrar-m" id="cerrarM" aria-label="Cerrar">Cerrar ×</button>
+  <h3 id="modalT">Método ABCDE</h3>
+  <dl>
+    <div>
+      <dt>Qué propone</dt>
+      <dd><span class="mono">D</span> Es el método de <i>¡Tráguese ese sapo!</i> para clasificar tu lista diaria antes de empezar. Está en el capítulo "Use the ABCDE Method Continually".</dd>
+    </div>
+    <div>
+      <dt>Cómo se hace</dt>
+      <dd><span class="mono">D</span> A: muy importante, con consecuencias graves si no se hace. B: deberías hacerlo, con consecuencias leves. C: estaría bien hacerlo, sin consecuencias. D: delegar. E: eliminar.<br><span class="mono">D</span> Nunca hagas una B mientras quede una A pendiente.</dd>
+    </div>
+    <div>
+      <dt>Qué no es</dt>
+      <dd><span class="mono">I</span> No es un sistema para llenar la agenda, sino para decidir qué no hacer.</dd>
+    </div>
+  </dl>
+  </div>
+
+<script>
+  // Panel lateral
+  const panel = document.getElementById('panel');
+  const velo = document.getElementById('velo');
+  const abrirPanel = document.getElementById('abrirPanel');
+  function abrirP(){ panel.classList.add('abierto'); velo.classList.add('abierto'); abrirPanel.setAttribute('aria-expanded','true'); document.getElementById('cerrarPanel').focus(); }
+  function cerrarP(){ panel.classList.remove('abierto'); velo.classList.remove('abierto'); abrirPanel.setAttribute('aria-expanded','false'); abrirPanel.focus(); }
+  abrirPanel.addEventListener('click', abrirP);
+  document.getElementById('cerrarPanel').addEventListener('click', cerrarP);
+  velo.addEventListener('click', cerrarP);
+
+  // Acordeón de obras: una abierta a la vez
+  const cols = document.querySelectorAll('[data-col]');
+  cols.forEach(col => {
+    const btn = col.querySelector('.col-btn');
+    const body = col.querySelector('.col-body');
+    btn.addEventListener('click', () => {
+      const abierto = col.classList.contains('open');
+      cols.forEach(c => {
+        c.classList.remove('open');
+        c.querySelector('.col-btn').setAttribute('aria-expanded', 'false');
+        c.querySelector('.col-body').hidden = true;
+      });
+      if (!abierto) {
+        col.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        body.hidden = false;
+      }
+    });
+  });
+
+  // Modal cuadrado
+  const modal = document.getElementById('modal');
+  const veloM = document.getElementById('veloM');
+  const abrirModal = document.getElementById('abrirModal');
+  function abrirM(){ modal.hidden = false; veloM.hidden = false; abrirModal.setAttribute('aria-expanded','true'); document.getElementById('cerrarM').focus(); }
+  function cerrarM(){ modal.hidden = true; veloM.hidden = true; abrirModal.setAttribute('aria-expanded','false'); abrirModal.focus(); }
+  abrirModal.addEventListener('click', abrirM);
+  document.getElementById('cerrarM').addEventListener('click', cerrarM);
+  veloM.addEventListener('click', cerrarM);
+
+  // Menú hamburguesa
+  (function(){
+    var b = document.getElementById('menuBtn'), m = document.getElementById('menu');
+    function s(o){ m.classList.toggle('on', o); b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); m.setAttribute('aria-hidden', String(!o)); }
+    b.addEventListener('click', function(){ s(!m.classList.contains('on')); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('on')) { s(false); b.focus(); } });
+  })();
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!modal.hidden) cerrarM();
+    if (panel.classList.contains('abierto')) cerrarP();
+  });
+</script>
+</body>
+</html>
