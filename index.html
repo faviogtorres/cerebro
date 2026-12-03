@@ -113,6 +113,10 @@
   .slide figcaption { margin-top: 18px; text-align: center; font: 400 28px/1.05 var(--serif); color: var(--ink); transition: opacity .6s ease; }
   .slide:not(.activo) figcaption { opacity: .45; }
   @media (prefers-reduced-motion: reduce) { .slide, .slide img, .slide figcaption { transition: none; } }
+  .indicador { display: flex; justify-content: center; align-items: flex-end; gap: 22px; height: 60px; margin-top: 12px; }
+  .tick { all: unset; box-sizing: border-box; cursor: pointer; width: 1px; height: 20px; background: var(--muted); transition: height .4s ease, width .4s ease, background .4s ease; }
+  .tick.activo { width: 3px; height: 50px; background: var(--ink); }
+  .tick:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
   /* Cómo funciona */
   .como { border-top: 1px solid var(--line); padding: 112px 6vw; display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
   .como h2 { font: 700 clamp(32px, 3.6vw, 52px)/1.02 var(--grotesk); letter-spacing: -0.03em; margin: 0; max-width: 12ch; }
@@ -180,6 +184,20 @@
       <figure class='slide'><img src='img/simon-sinek.png' alt='Simon Sinek' draggable='false'><figcaption>Simon Sinek</figcaption></figure>
       <figure class='slide'><img src='img/eric-ries.png' alt='Eric Ries' draggable='false'><figcaption>Eric Ries</figcaption></figure>
   </div>
+  <div class="indicador" id="indicador" aria-label="Mentores">
+    <button class='tick' type='button' aria-label='Ver Epicteto'></button>
+    <button class='tick' type='button' aria-label='Ver Marco Aurelio'></button>
+    <button class='tick' type='button' aria-label='Ver Charlie Munger'></button>
+    <button class='tick' type='button' aria-label='Ver Warren Buffett'></button>
+    <button class='tick' type='button' aria-label='Ver Jim Rohn'></button>
+    <button class='tick' type='button' aria-label='Ver Byron Katie'></button>
+    <button class='tick' type='button' aria-label='Ver Brian Tracy'></button>
+    <button class='tick' type='button' aria-label='Ver Tony Robbins'></button>
+    <button class='tick' type='button' aria-label='Ver Joe Dispenza'></button>
+    <button class='tick' type='button' aria-label='Ver Brené Brown'></button>
+    <button class='tick' type='button' aria-label='Ver Simon Sinek'></button>
+    <button class='tick' type='button' aria-label='Ver Eric Ries'></button>
+  </div>
 </section>
 
 <section class="central">
@@ -239,10 +257,11 @@
   var ruedo=document.getElementById('ruedo');
   if(!ruedo) return;
   var slides=Array.prototype.slice.call(ruedo.querySelectorAll('.slide'));
-  var N=slides.length, pos=0, dragging=false, moved=0, startX=0, startPos=0, espacio=230;
+  var N=slides.length, pos=0, dragging=false, moved=0, startX=0, startPos=0, espacio=340;
+  var ticks=Array.prototype.slice.call(document.querySelectorAll('#indicador .tick'));
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wrap(d){ d=((d%N)+N)%N; if(d>N/2) d-=N; return d; }
-  function ajustar(){ espacio=Math.min(230, window.innerWidth*0.55); render(); }
+  function ajustar(){ espacio=Math.min(340, window.innerWidth*0.4); render(); }
   function render(){
     slides.forEach(function(el,i){
       var d=wrap(i-pos), a=Math.abs(d);
@@ -252,8 +271,11 @@
       el.style.zIndex=String(100-Math.round(a*10));
       el.classList.toggle('activo', a<0.5);
     });
+    var cur=((Math.round(pos)%N)+N)%N;
+    ticks.forEach(function(t,i){ t.classList.toggle('activo', i===cur); });
   }
   function irA(delta){ pos+=delta; render(); }
+  ticks.forEach(function(t,i){ t.addEventListener('click',function(){ var cur=((Math.round(pos)%N)+N)%N; irA(wrap(i-cur)); }); });
 
   ruedo.addEventListener('pointerdown',function(e){
     if(e.button!==0 && e.pointerType==='mouse') return;
