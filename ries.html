@@ -225,6 +225,23 @@
   .pie-firma .corazon { color: var(--accent); }
   .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .pie-firma .ig:hover { color: var(--accent); }
+
+  .modal[hidden] { display: none; }
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; z-index: 21; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .cuerpo ul { margin: 0; padding-left: 18px; }
+  .modal .cuerpo li { font-size: 15px; line-height: 1.5; color: #0e0e0e; margin-bottom: 8px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid { grid-template-columns: 1fr; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -241,7 +258,7 @@
 <li><a class='ml hecho' href='robbins.html'><span class='mn'>08</span><span class='mnom'>Tony Robbins</span></a></li>
 <li><a class='ml hecho' href='dispenza.html'><span class='mn'>09</span><span class='mnom'>Joe Dispenza</span></a></li>
 <li><a class='ml hecho' href='brown.html'><span class='mn'>10</span><span class='mnom'>Brené Brown</span></a></li>
-<li><a class='ml inactiva' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
+<li><a class='ml hecho' href='sinek.html'><span class='mn'>11</span><span class='mnom'>Simon Sinek</span></a></li>
 <li><a class='ml hecho actual' href='ries.html' aria-current='page'><span class='mn'>12</span><span class='mnom'>Eric Ries</span></a></li>
 </ul></div></nav>
 
@@ -397,7 +414,7 @@
     </div>
     <div class="nombres">
       <span>Eric</span>
-      <button class="lect-btn" id="abrirLegado" aria-expanded="false" aria-controls="legado">Ries<span class="etiqueta">I · Su legado</span></button>
+      <button class="lect-btn" id="abrirLegado" aria-expanded="false" aria-controls="legado">Ries<span class="etiqueta">Su legado</span></button>
     </div>
   </div>
 </section>
@@ -556,17 +573,20 @@
   </ul>
 </aside>
 
-<div class="modal amplio" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
-  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar">Cerrar ×</button>
+<div class="modal" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
+  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="legT">Su legado</h3>
-  <p>El legado de Eric Ries consiste en haber transformado la creación de productos y proyectos de un acto de intuición o planificación rígida en una disciplina científica de aprendizaje rápido y reducción de desperdicio.</p>
-  <h4>Sus principales aportes (lo que queda en la cultura de trabajo)</h4>
-  <ul>
-    <li><strong>Vocabulario común para innovar bajo incertidumbre:</strong> Instaló conceptos hoy universales —MVP (Producto Mínimo Viable), pivote, aprendizaje validado, métricas vanidosas frente a accionables y el circuito Crear–Medir–Aprender— que permiten a equipos de diseño, ingeniería y negocio hablar un mismo idioma.</li>
-    <li><strong>Redefinir qué es "avanzar":</strong> Cambió el foco desde cuánto construís o planificás hacia cuánto aprendés sobre el comportamiento real de las personas con el menor gasto de tiempo y capital posible.</li>
-    <li><strong>Sacar el emprendimiento del "garaje" hacia cualquier organización:</strong> Con El camino hacia el Lean Startup (The Startup Way) y The Leader's Guide, demostró que los equipos pequeños, autónomos y financiados por etapas (metered funding) pueden convivir dentro de empresas grandes e instituciones sin romperlas.</li>
-    <li><strong>Conectar agilidad con ética y largo plazo:</strong> A través de la Long-Term Stock Exchange (LTSE) y su obra más reciente Incorruptibles, amplió su legado hacia cómo diseñar estructuras y reglas de gobernanza que protejan la misión de una organización frente a la presión del corto plazo.</li>
-  </ul>
+  <div class="grid">
+    <div class="tile ancho">
+      <p>El legado de Eric Ries consiste en haber transformado la creación de productos y proyectos de un acto de intuición o planificación rígida en una disciplina científica de aprendizaje rápido y reducción de desperdicio.</p>
+    </div>
+    <div class="tile ancho"><span class="chip">Sus principales aportes (lo que queda en la cultura de trabajo)</span><div class="cuerpo"><ul>
+      <li><b>Vocabulario común para innovar bajo incertidumbre:</b> Instaló conceptos hoy universales —MVP (Producto Mínimo Viable), pivote, aprendizaje validado, métricas vanidosas frente a accionables y el circuito Crear–Medir–Aprender— que permiten a equipos de diseño, ingeniería y negocio hablar un mismo idioma.</li>
+      <li><b>Redefinir qué es "avanzar":</b> Cambió el foco desde cuánto construís o planificás hacia cuánto aprendés sobre el comportamiento real de las personas con el menor gasto de tiempo y capital posible.</li>
+      <li><b>Sacar el emprendimiento del "garaje" hacia cualquier organización:</b> Con El camino hacia el Lean Startup (The Startup Way) y The Leader's Guide, demostró que los equipos pequeños, autónomos y financiados por etapas (metered funding) pueden convivir dentro de empresas grandes e instituciones sin romperlas.</li>
+      <li><b>Conectar agilidad con ética y largo plazo:</b> A través de la Long-Term Stock Exchange (LTSE) y su obra más reciente Incorruptibles, amplió su legado hacia cómo diseñar estructuras y reglas de gobernanza que protejan la misión de una organización frente a la presión del corto plazo.</li>
+    </ul></div></div>
+  </div>
 </div>
 
 <script>
@@ -642,6 +662,16 @@ document.addEventListener('keydown', e => {
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden])') || !!document.querySelector('.panel.abierto');
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>
