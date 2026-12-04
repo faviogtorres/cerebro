@@ -290,6 +290,71 @@
   .modal ol.pasos li { position: static; display: block; padding-left: 0; margin-bottom: 8px; color: #0e0e0e; font-size: 15px; line-height: 1.5; }
   .modal ol.pasos li::before { content: none; }
   .modal ol.pasos li b { font: 600 15px/1.5 var(--font-sans, system-ui), system-ui; letter-spacing: 0; color: #0e0e0e; }
+
+  /* Raíces, secuencia */
+  .raices { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 0 0 96px; }
+  .raices h3 { font: 700 clamp(32px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .raices > div:first-child p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 30ch; margin: 0; }
+  .raiz { border-top: 1px solid var(--line); padding: 26px 0 30px; display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 8px 36px; }
+  .raiz:last-child { border-bottom: 1px solid var(--line); }
+  .raiz h4 { font: italic 400 clamp(28px, 3vw, 40px)/1.05 var(--serif); margin: 0; }
+  .raiz p { margin: 0; color: #d4d1ca; font-size: 16px; line-height: 1.65; }
+  .secuencia { padding: 0 0 120px; }
+  .secuencia h3 { font: 700 clamp(32px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 40px; }
+  .tabla-wrap { overflow-x: auto; }
+  .secuencia table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  .secuencia th, .secuencia td { text-align: left; vertical-align: top; padding: 22px 22px 24px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.55; color: #d4d1ca; }
+  .secuencia thead th { font: 500 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border-top: 0; padding-bottom: 14px; }
+  .secuencia thead th em { font: inherit; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  .secuencia tbody th { font: 700 20px/1.2 var(--grotesk); color: var(--ink); width: 17%; }
+  .secuencia tbody th span { display: block; font: 500 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-top: 6px; }
+  .secuencia tbody td b { color: var(--ink); font-weight: 700; }
+  .secuencia tbody tr:last-child th, .secuencia tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+  @media (max-width: 900px) { .raices { grid-template-columns: 1fr; } .raiz { grid-template-columns: 1fr; gap: 10px; } }
+
+  /* Obra 1: listas y CTAs */
+  .col-body ul { list-style: none; padding: 0; margin: 0 0 14px; }
+  .col-body li { position: relative; padding-left: 18px; margin: 0 0 12px; font-size: 16px; line-height: 1.6; color: #d4d1ca; }
+  .col-body li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--accent); }
+  .col-body li b { color: var(--ink); }
+  .col-body .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .col-body .ctas .btn-ej { margin-top: 12px; }
+
+  /* Panel de contenido visual (CTA) */
+  #panelCTA { padding: 36px 40px 56px; }
+  #panelCTA .pn-kick { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 56px 0 10px; }
+  #panelCTA h3 { font: 700 clamp(30px, 3.6vw, 44px)/1.05 var(--grotesk); letter-spacing: -0.02em; margin: 14px 0 28px; }
+  #panelCTA .pn-kick + h3 { margin-top: 14px; }
+  #panelCTA .pn-lead { font: italic 400 clamp(19px, 1.8vw, 22px)/1.45 var(--serif); color: var(--ink); margin: 0 0 24px; }
+  #panelCTA .pn-card { background: #161616; border-top: 2px solid var(--accent); padding: 22px 24px 24px; margin: 0 0 14px; }
+  #panelCTA .pn-card.acento { background: var(--accent); color: var(--bg); border-top-color: var(--bg); }
+  #panelCTA .pn-card h4 { font: 700 clamp(20px, 2vw, 24px)/1.2 var(--grotesk); letter-spacing: -0.01em; margin: 0 0 12px; }
+  #panelCTA .pn-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #cfccc4; }
+  #panelCTA .pn-card.acento p { color: var(--bg); }
+  @media (max-width: 560px) { #panelCTA { padding: 28px 22px 44px; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
+
+  /* Obras: listas numeradas y unificación en filas */
+  .col-body ol.pasos { list-style: decimal; padding: 0 0 0 22px; margin: 0 0 14px; }
+  .col-body ol.pasos li { padding-left: 4px; margin: 0 0 12px; }
+  .col-body ol.pasos li::before { content: none; }
+  .col-body ol.pasos li ul { margin: 8px 0 0; }
+  .col:nth-child(3) .col-body li { color: var(--bg); }
+  .col:nth-child(3) .col-body li b { color: var(--bg); }
+  .col:nth-child(3) .col-body li::before { background: var(--bg); }
+  .col:nth-child(3) .col-body .ctas .btn-ej { color: var(--bg); border-color: var(--bg); }
+  .col:nth-child(3) .col-body .ctas .btn-ej:hover { background: var(--bg); color: var(--accent); }
+  .uni { margin: 8px 0 0; }
+  .uni-fila { border-top: 1px solid var(--line); padding: 26px 0 28px; }
+  .uni-fila h5 { font: 700 22px/1.2 var(--grotesk); margin: 0 0 16px; }
+  .uni-pares { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .uni-q { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .uni-fila p { margin: 0; font-size: 15px; line-height: 1.6; color: #d4d1ca; }
+  .uni-fila p b { color: var(--ink); }
+  .uni-sis { margin-top: 18px; background: var(--accent); color: var(--bg); padding: 18px 20px; }
+  .uni-sis .uni-q { color: var(--bg); opacity: .8; }
+  .uni-sis p, .uni-sis p b { color: var(--bg); }
+  @media (max-width: 700px) { .uni-pares { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -327,11 +392,47 @@
     <div class="n">01</div>
     <div>
       <h2>Origen</h2>
-      <em>De California a un imperio de seminarios y libros.</em>
-      <p><span class="mono">D</span> Nace el 29 de febrero de 1960 como Anthony J. Mahavoric. Las fuentes difieren sobre el lugar: North Hollywood según Wikipedia y su biografía, Glendora según Britannica. <span class="mono">Fuentes: Wikipedia, Britannica, biografía oficial.</span></p>
-      <p><span class="mono">D</span> Su seminario Unleash the Power Within lo llevó a la atención nacional después de que Oprah Winfrey caminara sobre brasas durante uno de ellos. <span class="mono">Fuente: Leaders.</span></p>
-      <p><span class="mono">D</span> Publica Unlimited Power en 1986 y Awaken the Giant Within en 1991. <span class="mono">Fuentes: Wikipedia, Britannica.</span></p>
-      <p><span class="mono">I</span> Su obra enseña que el cambio empieza en el cuerpo y en la atención, no solo en las ideas.</p>
+      <em>No nació en la comodidad, sino en la necesidad urgente de sobrevivir</em>
+      <p>Los orígenes de Tony Robbins (nacido Anthony J. Mahavoric en 1960 en North Hollywood, California) explican por qué su enfoque combina tanta intensidad emocional, cambio rápido de estado y foco obsesivo en la dirección y el resultado. Su historia personal no nació en la comodidad, sino en la necesidad urgente de sobrevivir, ordenar el caos familiar y encontrar herramientas concretas para transformar la psicología humana.</p>
+    </div>
+  </section>
+
+  <!-- Raíces intelectuales -->
+  <section class="raices">
+    <div>
+      <h3>Sus mentores y las raíces intelectuales de su método</h3>
+      <p>Robbins construyó su sistema sintetizando tres grandes vertientes prácticas a finales de los años 70 y principios de los 80.</p>
+    </div>
+    <div>
+      <article class="raiz">
+        <h4>Jim Rohn</h4>
+        <p>Su primer gran mentor. A los 17 años, un amigo le habló de un seminario de Jim Rohn. Robbins asistió, quedó impactado por la claridad filosófica de Rohn sobre la responsabilidad personal, las metas y el crecimiento, y poco después comenzó a trabajar para él organizando y promocionando sus eventos. De Rohn absorbió la base de que "para que las cosas cambien, vos tenés que cambiar" y el valor de las disciplinas diarias.</p>
+      </article>
+      <article class="raiz">
+        <h4>John Grinder y Richard Bandler</h4>
+        <p>Programación Neurolingüística (PNL). A principios de los años 80 estudió de cerca la PNL, enfocada en el modelado de la excelencia: observar los patrones mentales, lingüísticos y fisiológicos de personas con resultados extraordinarios para replicarlos en otros en poco tiempo.</p>
+      </article>
+      <article class="raiz">
+        <h4>Milton Erickson</h4>
+        <p>La psicología de la acción. Incorporó técnicas de comunicación persuasiva, reencuadre cognitivo y manejo del estado fisiológico (postura, respiración, movimiento) para romper bloqueos emocionales de manera inmediata, culminando en su célebre dinámica de caminar sobre brasas (firewalking) como metáfora física de atravesar el miedo.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Secuencia práctica -->
+  <section class="secuencia">
+    <h3>Secuencia práctica en 3 momentos del día</h3>
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr><th>Momento del día</th><th>Herramienta de <em>Unlimited Power</em></th><th>Acción concreta (2 a 5 minutos)</th><th>Conexión con tu Sistema Operativo</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Mañana<span>Arranque</span></th><td><b>Fisiología + Pregunta de Foco</b></td><td>Respiración profunda + movimiento breve + preguntar: «¿Qué haría que hoy sea un gran día?».</td><td>Prepara el estado antes de tragarte el sapo (<i>A-1</i> de <b>Brian Tracy</b>).</td></tr>
+          <tr><th scope="row">Mediodía<span>Reinicio</span></th><td><b>Interrupción de Patrón + Ancla</b></td><td>Cortar pantallas 5 minutos, estirar el cuerpo y reactivar tu ancla sensorial de foco.</td><td>Evita que el cansancio degrade la calidad de ejecución o las decisiones.</td></tr>
+          <tr><th scope="row">Noche<span>Cierre</span></th><td><b>Reencuadre + Foco en Gratitud</b></td><td>Revisar 3 avances concretos del día (aunque sean pequeños) y soltar pendientes por escrito.</td><td>Cierra el ciclo nervioso para descansar y sostener la coherencia (<b>Joe Dispenza</b> / <b>Jim Rohn</b>).</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -390,11 +491,24 @@
         </button>
         <div class="col-body" id="obra-1">
           <h4>Unlimited Power</h4>
-          <p class="sub">Unlimited Power: The New Science of Personal Achievement · 1986</p>
-          <span class="et">Qué es</span>
-          <p><span class="mono">D</span> Descrito como un «libro de entrenamiento físico para la mente». Incluye lecciones sobre descubrir tu motivación real, vencer el miedo y las fobias, crear rapport con las personas y recrear el éxito de otros. <span class="mono">Fuente: HubSpot.</span></p>
-          <span class="et">Dato</span>
-          <p><span class="mono">D</span> Es el libro con el que Robbins sienta las bases de su carrera como estratega de vida y negocios. <span class="mono">Fuente: HubSpot.</span></p>
+          <p class="sub">Se enfoca en la gestión del estado, el modelado y la acción como herramientas para el alto rendimiento. Muestra cómo tu estado mental y tus hábitos corporales determinan lo que realmente hacés.</p>
+          <span class="et">Ideas y marcos centrales</span>
+          <ul>
+            <li><b>El estado dirige la conducta:</b> Tu estado emocional filtra qué notás y cómo actuás. Cambiar la postura, la respiración o el foco puede modificar rápido un estado de bloqueo.</li>
+            <li><b>Modelar la excelencia:</b> Robbins toma herramientas de la PNL para estudiar a personas que logran resultados sólidos. Imitás sus hábitos, lenguaje y decisiones en lugar de adivinar desde cero.</li>
+            <li><b>La fórmula definitiva del éxito:</b> Conecta cuatro pasos: saber qué querés, tomar acción, notar qué funciona y cambiar tu enfoque hasta lograr el resultado.</li>
+            <li><b>Agudeza sensorial y rapport:</b> Prestar atención a cómo responden los demás te ayuda a ajustar el mensaje. Acompañar el tono o la energía construye confianza en conversaciones difíciles.</li>
+          </ul>
+          <span class="et">Claves prácticas para el uso diario</span>
+          <ul>
+            <li><b>Cortar patrones a tiempo:</b> Detectar un bajón o un bucle defensivo enseguida evita que una pequeña fricción arruine toda la tarde.</li>
+            <li><b>Usar el feedback como dato:</b> Cuando un plan no alcanza el objetivo, tratá la diferencia como información útil y no como un golpe a tu valor personal.</li>
+            <li><b>Acompañar la mente con energía física:</b> El sueño, la hidratación y el movimiento constante sostienen la claridad mental cuando la agenda se carga.</li>
+          </ul>
+          <div class="ctas">
+            <button class="btn-ej" data-panel="t-triada" aria-controls="panelCTA" aria-expanded="false">La Tríada del Estado →</button>
+            <button class="btn-ej" data-panel="t-anclajes" aria-controls="panelCTA" aria-expanded="false">Anclajes y patrones →</button>
+          </div>
         </div>
       </article>
 
@@ -406,13 +520,15 @@
         </button>
         <div class="col-body" id="obra-2" hidden>
           <h4>Awaken the Giant Within</h4>
-          <p class="sub">Despertando al gigante interior · 1991</p>
-          <span class="et">Subtítulo</span>
-          <p><span class="mono">D</span> Cómo tomar control inmediato de tu destino mental, emocional, físico y financiero. <span class="mono">Fuente: Britannica.</span></p>
-          <span class="et">Método</span>
-          <p><span class="mono">D</span> Usa su técnica «Neuro-Associative Conditioning» para dar a sus lectores herramientas de desarrollo personal. <span class="mono">Fuente: The Famous People.</span></p>
-          <span class="et">Idea central</span>
-          <p><span class="mono">I</span> Un cambio duradero nace de decisiones repetidas, no de un momento de inspiración.</p>
+          <p class="sub">Construye una arquitectura completa de decisiones, valores, creencias, reglas personales e identidad para sostener cambios duraderos.</p>
+          <span class="et">Las ideas centrales y marcos del libro</span>
+          <ul>
+            <li><b>Las decisiones moldean tu destino:</b> Robbins sostiene que el destino se define en los momentos de decisión, no en las condiciones externas. Dudar o postergar una elección ya es una decisión que deja ganar a la inercia.</li>
+            <li><b>Dolor y placer como motores de conducta:</b> Cada persona asocia dolor y placer a distintas acciones o escenarios según sus experiencias pasadas. Cambiar un hábito exige enlazar más dolor a no cambiar y más placer a actuar hoy.</li>
+            <li><b>Creencias, valores y reglas internas:</b> Una creencia no es un hecho objetivo, sino una certeza aprendida sobre lo que algo significa. Además, la frustración diaria suele aparecer cuando violás tus valores principales o cuando tus «reglas» para sentirte bien son difíciles de cumplir.</li>
+            <li><b>Preguntas de poder e identidad:</b> Las preguntas habituales dirigen tu foco emocional; pasar de «¿por qué me pasa esto?» a «¿qué puedo hacer ahora con esto?» cambia la respuesta mental. A largo plazo, el cambio se fija cuando redefinís tu identidad y elevás tus estándares de un «debería» a un «tengo que».</li>
+          </ul>
+          <div class="ctas"><button class="btn-ej" data-panel="t-claves-awaken" aria-controls="panelCTA" aria-expanded="false">Claves prácticas →</button></div>
         </div>
       </article>
 
@@ -424,13 +540,25 @@
         </button>
         <div class="col-body" id="obra-3" hidden>
           <h4>Money: Master the Game</h4>
-          <p class="sub">7 pasos simples hacia la libertad financiera · 2014</p>
-          <span class="et">Dato editorial</span>
-          <p><span class="mono">D</span> Publicado en 2014 por Simon &amp; Schuster. <span class="mono">Fuente: Wikipedia.</span></p>
-          <span class="et">Donación</span>
-          <p><span class="mono">D</span> Donó las ganancias del libro, junto con una donación personal, a Feeding America para dar comidas a personas necesitadas. <span class="mono">Fuente: Wikipedia.</span></p>
-          <span class="et">Relacionado</span>
-          <p><span class="mono">D</span> Co-escribió con Peter Mallouk <i>Unshakeable</i> (2017). <span class="mono">Fuente: Wikipedia.</span></p>
+          <p class="sub">Sintetiza entrevistas con 50 inversores y economistas en un plan de 7 pasos para pasar de consumidor a inversor y construir ingreso pasivo de por vida.</p>
+          <span class="et">Los 7 pasos centrales del libro</span>
+          <ol class="pasos">
+            <li><b>Tomar la decisión financiera más importante:</b> Separar de forma automática un porcentaje fijo de tus ingresos (al menos un 10% o más) antes de gastar. Así el interés compuesto trabaja a tu favor.</li>
+            <li><b>Conocer las reglas antes de jugar:</b> Evitar fondos activos caros y comisiones ocultas que comen tus ganancias con los años. Priorizar fondos indexados de bajo costo y asesores fiduciarios.</li>
+            <li><b>Hacer el juego ganable:</b> Calcular cuánto cuesta en realidad tu seguridad, independencia y libertad financiera por año. Ponerle un número concreto vuelve alcanzable una meta que parecía lejana.</li>
+            <li><b>Definir la asignación de activos (Asset Allocation):</b> Repartir el capital en tres baldes: Seguridad (protección de capital), Crecimiento (riesgo medido para rendimientos mayores) y Sueños (disfrute presente con parte de las ganancias).</li>
+            <li><b>Crear un plan de ingresos de por vida (cartera All Seasons):</b> Basado en Ray Dalio, busca resistir cualquier estación económica (inflación, deflación, crecimiento o recesión) combinando bonos a largo y mediano plazo, acciones, oro y materias primas, junto con rebalanceo periódico.</li>
+            <li><b>Invertir como el 0,001%:</b> Aplicar cuatro reglas comunes a los grandes inversores entrevistados:
+              <ul>
+                <li>No perder dinero (proteger el capital base).</li>
+                <li>Buscar riesgo/recompensa asimétrico (arriesgar poco para ganar mucho).</li>
+                <li>Anticipar y diversificar.</li>
+                <li>Seguir aprendiendo siempre.</li>
+              </ul>
+            </li>
+            <li><b>Hacerlo, disfrutarlo y dar:</b> Entender que el dinero es un medio para comprar tiempo, vivir experiencias y aportar valor a otros, no un fin aislado.</li>
+          </ol>
+          <div class="ctas"><button class="btn-ej" data-panel="t-claves-money" aria-controls="panelCTA" aria-expanded="false">Claves prácticas para aplicar hoy →</button></div>
         </div>
       </article>
 
@@ -460,14 +588,14 @@
       <div><h2>Unificación</h2><em>Brian Tracy y Tony Robbins</em></div>
     </div>
     <div style="margin-left:calc(25% + 24px);padding-bottom:96px">
-<p>Unificar los sistemas de Tracy y Robbins funciona mejor cuando ves dónde se complementan. Robbins te da el motor emocional, el estado y la dirección estratégica (Tríada, 6 Necesidades, PNL y RPM). Tracy te da la ingeniería de ejecución, la claridad de metas y la disciplina diaria (Leyes Mentales, 12 Pasos de Metas, «Tráguese ese sapo» y priorización por impacto).</p><h4>1. Cómo encajan ambos sistemas</h4><div class="tabla-u"><table>
-<thead><tr><th>Dimensión</th><th>Tony Robbins (Estado y Dirección)</th><th>Brian Tracy (Estructura y Ejecución)</th><th>Sistema unificado</th></tr></thead>
-<tbody>
-<tr><td>Punto de partida</td><td><b>Tríada del Estado</b> (fisiología, enfoque, lenguaje) y <b>6 Necesidades</b>.</td><td><b>Leyes Mentales</b> (control, causa y efecto, creencia) y claridad de valores.</td><td>Primero regulas tu estado y compruebas si la meta honra tus valores; luego ordenas el plan con lógica.</td></tr>
-<tr><td>Definición de metas</td><td><b>RPM</b>: Resultado en positivo + Propósito fuerte + Plan de Acción Masiva.</td><td><b>12 Pasos de Metas</b> (deseo, creencia realista, escribir, beneficios, plazos, obstáculos, plan, visualización).</td><td>Usas el <b>Propósito</b> y las <b>6 Necesidades</b> de Robbins para que la meta te mueva, y los pasos de Tracy para volverla medible y realizable.</td></tr>
-<tr><td>Ejecución diaria</td><td><b>CANI</b> (mejora continua) y microacciones alineadas al estado.</td><td>El <b>«sapo»</b> (tarea de mayor impacto o dificultad primero), listas <b>ABCDE</b> y revisión diaria.</td><td>Empiezas el día ajustando estado y enfoque, y ejecutas primero el «sapo» que más te acerca al Resultado RPM.</td></tr>
-<tr><td>Fricción y bloqueos</td><td>Reencuadre, anclajes, revisión de reglas rígidas y palanca dolor/placer.</td><td>Diagnóstico de punto de partida, listar obstáculos por escrito y flexibilidad en el método.</td><td>Si te trabas por emoción o regla interna, editas el estado o la creencia; si te trabas por método o falta de datos, ajustas el plan.</td></tr>
-</tbody></table></div><h4>2. Rutina unificada en 4 pasos</h4><ol class="pasos"><li><b>Ajustar estado y foco (Robbins).</b> Haz un breve reset físico y de atención (postura, respiración, foco en lo que buscas y lenguaje preciso) para salir del piloto automático.</li><li><b>Alinear Resultado y Propósito (Robbins + Tracy).</b> Define el resultado concreto con fecha límite y escribe por qué importa de verdad para ti. Une el Propósito de Robbins con el deseo y los beneficios de Tracy.</li><li><b>Mapear obstáculos y plan ordenado (Tracy + Robbins).</b> Anota las trabas reales, los recursos que faltan y los pasos en orden de prioridad, revisando si alguna regla interna o necesidad en conflicto te frena.</li><li><b>Ejecutar el «sapo» del día (Tracy).</b> Elige la tarea de mayor valor dentro de tu Plan de Acción Masiva y hazla en un bloque enfocado antes de dispersarte en tareas menores.</li></ol><h4>3. Práctico y preguntas para aplicar la unificación</h4><p>Toma un proyecto que tengas abierto esta semana y escribe en una hoja:</p><ol class="pasos"><li>Tu Resultado, con fecha.</li><li>Tus 2 razones principales para hacerlo ahora.</li><li>El mayor obstáculo o freno interno actual.</li><li>El «sapo»: la acción más decisiva que vas a completar primero hoy.</li></ol><p><b>Preguntas de síntesis</b></p><ul><li>¿Qué parte de mis metas tiene buen plan técnico (Tracy) pero me falta energía emocional o sentido claro (Robbins)?</li><li>¿Dónde tengo mucha intención o entusiasmo (Robbins) pero me falta orden, plazos o priorización diaria para cerrarlo (Tracy)?</li></ul>    </div>
+<p>Unificar los sistemas de Tracy y Robbins funciona mejor cuando ves dónde se complementan. Robbins te da el motor emocional, el estado y la dirección estratégica (Tríada, 6 Necesidades, PNL y RPM). Tracy te da la ingeniería de ejecución, la claridad de metas y la disciplina diaria (Leyes Mentales, 12 Pasos de Metas, «Tráguese ese sapo» y priorización por impacto).</p><h4>1. Cómo encajan ambos sistemas</h4>
+<div class="uni">
+  <article class="uni-fila"><h5>Punto de partida</h5><div class="uni-pares"><div><span class="uni-q">Tony Robbins</span><p><b>Tríada del Estado</b> (fisiología, enfoque, lenguaje) y <b>6 Necesidades</b>.</p></div><div><span class="uni-q">Brian Tracy</span><p><b>Leyes Mentales</b> (control, causa y efecto, creencia) y claridad de valores.</p></div></div><div class="uni-sis"><span class="uni-q">Sistema unificado</span><p>Primero regulas tu estado y compruebas si la meta honra tus valores; luego ordenas el plan con lógica.</p></div></article>
+  <article class="uni-fila"><h5>Definición de metas</h5><div class="uni-pares"><div><span class="uni-q">Tony Robbins</span><p><b>RPM</b>: Resultado en positivo + Propósito fuerte + Plan de Acción Masiva.</p></div><div><span class="uni-q">Brian Tracy</span><p><b>12 Pasos de Metas</b> (deseo, creencia realista, escribir, beneficios, plazos, obstáculos, plan, visualización).</p></div></div><div class="uni-sis"><span class="uni-q">Sistema unificado</span><p>Usas el <b>Propósito</b> y las <b>6 Necesidades</b> de Robbins para que la meta te mueva, y los pasos de Tracy para volverla medible y realizable.</p></div></article>
+  <article class="uni-fila"><h5>Ejecución diaria</h5><div class="uni-pares"><div><span class="uni-q">Tony Robbins</span><p><b>CANI</b> (mejora continua) y microacciones alineadas al estado.</p></div><div><span class="uni-q">Brian Tracy</span><p>El <b>«sapo»</b> (tarea de mayor impacto o dificultad primero), listas <b>ABCDE</b> y revisión diaria.</p></div></div><div class="uni-sis"><span class="uni-q">Sistema unificado</span><p>Empiezas el día ajustando estado y enfoque, y ejecutas primero el «sapo» que más te acerca al Resultado RPM.</p></div></article>
+  <article class="uni-fila"><h5>Fricción y bloqueos</h5><div class="uni-pares"><div><span class="uni-q">Tony Robbins</span><p>Reencuadre, anclajes, revisión de reglas rígidas y palanca dolor/placer.</p></div><div><span class="uni-q">Brian Tracy</span><p>Diagnóstico de punto de partida, listar obstáculos por escrito y flexibilidad en el método.</p></div></div><div class="uni-sis"><span class="uni-q">Sistema unificado</span><p>Si te trabas por emoción o regla interna, editas el estado o la creencia; si te trabas por método o falta de datos, ajustas el plan.</p></div></article>
+</div>
+<h4>2. Rutina unificada en 4 pasos</h4><ol class="pasos"><li><b>Ajustar estado y foco (Robbins).</b> Haz un breve reset físico y de atención (postura, respiración, foco en lo que buscas y lenguaje preciso) para salir del piloto automático.</li><li><b>Alinear Resultado y Propósito (Robbins + Tracy).</b> Define el resultado concreto con fecha límite y escribe por qué importa de verdad para ti. Une el Propósito de Robbins con el deseo y los beneficios de Tracy.</li><li><b>Mapear obstáculos y plan ordenado (Tracy + Robbins).</b> Anota las trabas reales, los recursos que faltan y los pasos en orden de prioridad, revisando si alguna regla interna o necesidad en conflicto te frena.</li><li><b>Ejecutar el «sapo» del día (Tracy).</b> Elige la tarea de mayor valor dentro de tu Plan de Acción Masiva y hazla en un bloque enfocado antes de dispersarte en tareas menores.</li></ol><h4>3. Práctico y preguntas para aplicar la unificación</h4><p>Toma un proyecto que tengas abierto esta semana y escribe en una hoja:</p><ol class="pasos"><li>Tu Resultado, con fecha.</li><li>Tus 2 razones principales para hacerlo ahora.</li><li>El mayor obstáculo o freno interno actual.</li><li>El «sapo»: la acción más decisiva que vas a completar primero hoy.</li></ol><p><b>Preguntas de síntesis</b></p><ul><li>¿Qué parte de mis metas tiene buen plan técnico (Tracy) pero me falta energía emocional o sentido claro (Robbins)?</li><li>¿Dónde tengo mucha intención o entusiasmo (Robbins) pero me falta orden, plazos o priorización diaria para cerrarlo (Tracy)?</li></ul>    </div>
   </section>
 
   <!-- 05 Legado -->
@@ -484,11 +612,6 @@
       Lectura moderna <span class="etiqueta">Método RPM</span>
       <svg class="lect-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
     </button>
-    <div class="legado-notas">
-      <p><span class="mono">D</span> Según Leaders, sus libros han vendido unos 15 millones de copias. <span class="mono">Fuente: Leaders.</span></p>
-      <p><span class="mono">D</span> Según su biografía oficial, cuatro de sus libros fueron #1 en The New York Times: Money, Unshakeable, Life Force y The Holy Grail of Investing. <span class="mono">Fuente: biografía oficial.</span></p>
-      <p><span class="mono">I</span> Su legado práctico: estado, enfoque y acción repetida como base del cambio.</p>
-    </div>
   </section>
 
   <footer class="pie-firma">
@@ -513,6 +636,49 @@
 <p class="mono" style="margin:36px 0 4px;color:var(--accent)">Etapa 3 · Salud, energía y longevidad (2022)</p>
 <details class="libro sin-num"><summary><span class="tit">La fuerza de la vida<em>Life Force · 2022 · Coescrito con Peter H. Diamandis y Robert Hariri</em></span><span class="mas" aria-hidden="true">+</span></summary><div class="libro-c"><p>El único libro dedicado íntegramente a la salud, la energía física y la longevidad de Robbins. Lo escribió junto a Peter H. Diamandis y Robert Hariri, tras entrevistar a más de 100 médicos e investigadores en medicina regenerativa.</p><span class="et">Arquitectura y pilares conceptuales</span><ul><li><b>Extender el healthspan (años de vida saludable):</b> el objetivo no es solo sumar años al calendario (lifespan), sino mantener fuerza física, inmunidad y claridad mental hasta el final.</li><li><b>Ser el «CEO» de tu propia salud:</b> Robbins propone pasar de una medicina reactiva, que espera el síntoma, a un rol activo basado en prevención, medición periódica y decisiones informadas.</li><li><b>Medicina regenerativa y de precisión:</b> repasa avances en terapias con células madre, péptidos, edición genética, diagnóstico temprano mediante análisis de sangre e inteligencia artificial.</li><li><b>Grandes grupos de riesgo:</b> dedica una sección a la prevención y detección temprana de enfermedades cardiovasculares, cáncer, enfermedades neurodegenerativas (como el Alzheimer), diabetes y trastornos autoinmunes.</li><li><b>Infraestructura diaria de energía:</b> sostiene que la tecnología médica no reemplaza los hábitos básicos: sueño profundo, movimiento diario, manejo del estrés, hidratación y alimentación limpia.</li></ul><span class="et">Herramientas y prácticos clave</span><p><b>Plan de acción en 7 pasos.</b> El cierre del libro propone ordenar tus prioridades de salud en siete frentes:</p><ol class="pasos"><li>Diagnóstico</li><li>Sueño</li><li>Movimiento</li><li>Nutrición</li><li>Manejo del estrés</li><li>Suplementación con criterio</li><li>Mentalidad</li></ol><ul><li><b>Chequeo preventivo por datos:</b> arma un panel anual de análisis clínicos básicos y marcadores metabólicos junto a tu médico, para detectar tendencias antes de que aparezcan síntomas.</li><li><b>Higiene del sueño y recuperación:</b> prioriza horarios regulares, oscuridad total y descanso nocturno como base para la reparación celular y el foco mental.</li><li><b>Entrenamiento de fuerza y movilidad:</b> combina trabajo cardiovascular con fuerza muscular para proteger la masa ósea, el metabolismo y la autonomía con el paso de los años.</li></ul><span class="et">Preguntas de estudio</span><ul><li>¿Qué hábito diario de descanso, alimentación o movimiento estás postergando hoy mientras buscas soluciones más complejas?</li><li>¿Con qué frecuencia mides tus indicadores básicos de salud, en lugar de guiarte solo por cómo te sientes en el momento?</li><li>¿Qué nivel de energía física necesitas sostener cada día para acompañar tus proyectos, tu familia y tus metas a largo plazo?</li><li>¿Cómo puedes integrar la prevención física con las herramientas de manejo del estrés y enfoque mental que ya trabajaste en sus otros libros?</li></ul><span class="et">Vigencia</span><p><b>Lo más vigente:</b> el enfoque preventivo, la importancia de la masa muscular, el sueño, el control metabólico y el rol activo del paciente frente a su propia salud son pilares sólidos y aplicables en cualquier lugar.</p><p><b>Con filtro:</b> gran parte del libro funciona como un catálogo de terapias experimentales, clínicas privadas y tecnologías costosas, disponibles sobre todo en Estados Unidos. También menciona suplementos como el NMN y tratamientos con evidencia desigual o regulación distinta según el país. Conviene usarlo como mapa general de divulgación y contrastar cualquier estudio, suplemento o tratamiento con un médico local.</p></div></details>
 </aside>
+
+<aside class="panel" id="panelCTA" role="dialog" aria-modal="true" aria-label="Contenido" aria-hidden="true">
+  <button class="cerrar" id="cerrarCTA" aria-label="Cerrar panel"><span></span><span></span></button>
+  <div id="ctaContenido"></div>
+</aside>
+
+<template id="t-triada">
+  <p class="pn-kick">Unlimited Power · Estado</p>
+  <h3>La Tríada del Estado (Fisiología, Foco y Lenguaje)</h3>
+  <p class="pn-lead">Robbins plantea que todo estado emocional se sostiene sobre tres patas. Si cambiás una de ellas, el estado cambia en segundos; si cambiás las tres a la vez, el hábito se vuelve automático.</p>
+  <div class="pn-card acento"><h4>Fisiología (el interruptor más rápido)</h4><p>Antes de empezar una tarea clave (tu tarea A-1 del día o una sesión de creación), modificá deliberadamente tu cuerpo durante 60 segundos: erguí la columna, abrí el pecho, respirá profundo y rápido (respiración energizante) y movete. Es fisiológicamente difícil sostener apatía o postergación con postura expansiva y oxigenación alta.</p></div>
+  <div class="pn-card"><h4>Foco (qué mirás determina qué sentís)</h4><p>Donde va tu atención, va tu energía. En lugar de enfocarte en lo largo o difícil de un hábito («tengo que revisar 40 pendientes»), dirigí el foco a una pregunta de poder que active curiosidad o propósito («¿Qué paso mínimo de 15 minutos desbloquea todo hoy?»).</p></div>
+  <div class="pn-card"><h4>Lenguaje (reencuadre léxico)</h4><p>Eliminá palabras que bajan el tono emocional («estoy agotado», «tengo que hacer esto», «es un problema») y reemplazalas por etiquetas de menor fricción o mayor agencia («estoy recargando energía», «elijo avanzar en esto», «es un ajuste de diseño»).</p></div>
+</template>
+
+<template id="t-anclajes">
+  <p class="pn-kick">Programación Neurolingüística</p>
+  <h3>Anclajes (Anchoring) para hábitos recurrentes</h3>
+  <p class="pn-lead">Tomado de la PNL, un anclaje consiste en asociar un estímulo sensorial específico (un sonido, una postura, una bebida, un gesto físico) con un estado pico (concentración profunda, calma creativa o determinación).</p>
+  <div class="pn-card acento"><h4>Ancla de arranque (Foco Profundo)</h4><p>Elegí una pista musical instrumental específica, un espacio físico ordenado o una infusión que solo uses cuando vas a ejecutar tu bloque principal del día. Al repetirlo durante 10 a 14 días en estado de concentración plena, el cerebro dispara el modo enfoque apenas aparece el estímulo.</p></div>
+  <div class="pn-card"><h4>Ancla de cierre (Desconexión y Presencia)</h4><p>Creá un ritual físico breve al terminar el trabajo (cerrar la computadora con una exhalación larga, lavar las manos o salir a caminar 5 minutos sin pantalla) para cortar el estado de alerta y entrar limpio en el tiempo personal o familiar.</p></div>
+  <p class="pn-kick">Pattern Interrupts</p>
+  <h3>Interrupción de Patrones (Pattern Interrupts)</h3>
+  <p class="pn-lead">Cuando detectás un hábito negativo en marcha (procrastinar, entrar en bucle de rumiación o reaccionar a la defensiva), no intentes razonar con él desde el mismo estado; rompé el circuito de golpe.</p>
+  <div class="pn-card"><h4>Cambio físico brusco</h4><p>Levantate de la silla, salí al aire libre dos minutos, echate agua fría en la cara o cambiá de habitación.</p></div>
+  <div class="pn-card acento"><h4>La regla de los 90 segundos</h4><p>Si un pensamiento estresante te frena, aplicá primero una interrupción física para bajar la química reactiva (cortisol/adrenalina) y recién después pasalo por las 4 preguntas de Byron Katie o reordená tu prioridad con Brian Tracy.</p></div>
+</template>
+
+<template id="t-claves-awaken">
+  <p class="pn-kick">Despertando al gigante interior</p>
+  <h3>Claves prácticas para el uso diario</h3>
+  <div class="pn-card acento"><h4>Revisá tus 5 valores principales</h4><p>Anotá qué valorás más en tu vida y comprobá si tu agenda diaria respeta ese orden. Cuando tu rutina choca con esos valores, aparece el desgaste interno.</p></div>
+  <div class="pn-card"><h4>Poné a prueba una creencia limitante</h4><p>Escribí una creencia que te frene y probá una acción pequeña en su contra hoy mismo. Ver un resultado distinto debilita la rigidez de la creencia.</p></div>
+  <div class="pn-card"><h4>Hacé un cierre diario breve</h4><p>Repasá qué funcionó, qué podés ajustar y en qué estado emocional operaste durante el día. Ese chequeo corto evita repetir errores en piloto automático.</p></div>
+</template>
+
+<template id="t-claves-money">
+  <p class="pn-kick">Money: Master the Game</p>
+  <h3>Claves prácticas para aplicar hoy</h3>
+  <div class="pn-card acento"><h4>Automatizá el ahorro apenas cobrás</h4><p>Si esperás a ver qué sobra a fin de mes, el gasto absorbe todo.</p></div>
+  <div class="pn-card"><h4>Cuidá los costos invisibles</h4><p>Reducir comisiones e impuestos innecesarios acelera la libertad financiera sin sumar riesgo.</p></div>
+  <div class="pn-card"><h4>Separá seguridad de crecimiento</h4><p>Tener un colchón sólido evita vender inversiones en pánico durante una caída.</p></div>
+</template>
 
 <!-- Modal cuadrado: lectura moderna -->
 <div class="velo-m" id="veloM" hidden></div>
@@ -561,7 +727,7 @@
   function cerrarP(){ panel.classList.remove('abierto'); velo.classList.remove('abierto'); abrirPanel.setAttribute('aria-expanded','false'); abrirPanel.focus(); }
   abrirPanel.addEventListener('click', abrirP);
   document.getElementById('cerrarPanel').addEventListener('click', cerrarP);
-  velo.addEventListener('click', cerrarP);
+  velo.addEventListener('click', () => { if (panelCTA.classList.contains('abierto')) cerrarCTAp(); else cerrarP(); });
 
   // Acordeón de obras: una abierta a la vez
   const cols = document.querySelectorAll('[data-col]');
@@ -592,6 +758,27 @@
   abrirModal.addEventListener('click', abrirM);
   document.getElementById('cerrarM').addEventListener('click', cerrarM);
   veloM.addEventListener('click', cerrarM);
+
+  // Paneles de contenido visual (CTA)
+  const panelCTA = document.getElementById('panelCTA');
+  const ctaCont = document.getElementById('ctaContenido');
+  let ctaBtn = null;
+  function abrirCTA(btn){
+    ctaCont.innerHTML = '';
+    ctaCont.appendChild(document.getElementById(btn.dataset.panel).content.cloneNode(true));
+    ctaBtn = btn;
+    panelCTA.classList.add('abierto'); velo.classList.add('abierto');
+    panelCTA.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true');
+    document.getElementById('cerrarCTA').focus();
+  }
+  function cerrarCTAp(){
+    panelCTA.classList.remove('abierto');
+    if (!panel.classList.contains('abierto')) velo.classList.remove('abierto');
+    panelCTA.setAttribute('aria-hidden', 'true');
+    if (ctaBtn) { ctaBtn.setAttribute('aria-expanded', 'false'); ctaBtn.focus(); }
+  }
+  document.querySelectorAll('[data-panel]').forEach(b => b.addEventListener('click', () => abrirCTA(b)));
+  document.getElementById('cerrarCTA').addEventListener('click', cerrarCTAp);
 
   // Menú hamburguesa
   (function(){
@@ -638,6 +825,7 @@
     if (!ej2.hidden) { cerrarE2(); return; }
     if (!modal.hidden) cerrarM();
     if (panel.classList.contains('abierto')) cerrarP();
+    if (panelCTA.classList.contains('abierto')) cerrarCTAp();
   });
 </script>
 <script>
@@ -668,6 +856,16 @@
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden]), .ej:not([hidden]), #ej2:not([hidden]), #gs1:not([hidden]), #gs2:not([hidden])') || document.getElementById('panel').classList.contains('abierto') || document.getElementById('panelCTA').classList.contains('abierto');
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>

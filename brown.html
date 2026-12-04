@@ -231,6 +231,57 @@
   .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
   .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
   .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Obras: contenido, listas y CTAs */
+  .libro-link { display: inline-block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+  .libro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .col:nth-child(3) .libro-link { color: var(--bg); }
+  .col-body .et { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 14px 0 8px; }
+  .col:nth-child(3) .col-body .et { color: var(--bg); opacity: .75; }
+  .col-body ul { list-style: none; padding: 0; margin: 0 0 14px; }
+  .col-body li { position: relative; padding-left: 18px; margin: 0 0 12px; font-size: 15.5px; line-height: 1.6; color: #d4d1ca; }
+  .col-body li ul { margin: 8px 0 0; }
+  .col-body li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--accent); }
+  .col-body li b { color: var(--ink); }
+  .col:nth-child(3) .col-body li, .col:nth-child(3) .col-body li b { color: var(--bg); }
+  .col:nth-child(3) .col-body li::before { background: var(--bg); }
+  .col-body .ctas { margin-top: 8px; }
+  .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin-top: 12px; border: 1px solid var(--accent); color: var(--accent); padding: 13px 18px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .btn-ej:hover, .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  .col:nth-child(3) .btn-ej { color: var(--bg); border-color: var(--bg); }
+  .col:nth-child(3) .btn-ej:hover, .col:nth-child(3) .btn-ej:focus-visible { background: var(--bg); color: var(--accent); }
+
+  /* Liderazgo: bloque editorial bajo Obras */
+  .liderazgo-bloque { padding-bottom: 40px; }
+  .lid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-left: calc(25% + 24px); padding-bottom: 120px; }
+  .lid-grid h3 { font: 700 clamp(26px, 2.8vw, 36px)/1.1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .lid-item { border-top: 1px solid var(--line); padding: 22px 0 24px; }
+  .lid-item h4 { font: italic 400 clamp(24px, 2.4vw, 30px)/1.15 var(--serif); margin: 0 0 10px; }
+  .lid-item p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #d4d1ca; }
+  @media (max-width: 900px) { .lid-grid { grid-template-columns: 1fr; margin-left: 0; } }
+
+  /* Paneles: contenido visual */
+  .panel .pn-card { background: #161616; border-top: 2px solid var(--accent); padding: 20px 22px 22px; margin: 0 0 12px; }
+  .panel .pn-card.acento { background: var(--accent); color: var(--bg); border-top-color: var(--bg); }
+  .panel .pn-card h4 { font: 700 19px/1.25 var(--grotesk); margin: 0 0 10px; color: var(--ink); }
+  .panel .pn-card.acento h4 { color: var(--bg); }
+  .panel .pn-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #cfccc4; }
+  .panel .pn-card.acento p { color: var(--bg); }
+  .panel .pn-kick { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 36px 0 14px; }
+  #panelCTA { width: min(620px, 100%); padding: 36px 40px 56px; }
+  #panelCTA h3 { margin: 14px 0 26px; }
+  #panelCTA .pn-kick { margin: 36px 0 14px; }
+  #panelCTA .pn-kick:first-child { margin-top: 56px; }
+  #panelCTA .pn-card { padding: 22px 24px 24px; margin: 0 0 14px; }
+  #panelCTA .pn-card h4 { font-size: clamp(20px, 2vw, 24px); }
+  #panelCTA .pn-lead { font: italic 400 clamp(19px, 1.8vw, 22px)/1.45 var(--serif); color: var(--ink); margin: 0 0 24px; }
+  #panelCTA .pn-paso { display: grid; grid-template-columns: 64px 1fr; gap: 6px 18px; padding: 22px 0; border-top: 1px solid var(--line); align-items: start; }
+  #panelCTA .pn-paso .n { font: 700 40px/1 var(--grotesk); color: var(--accent); letter-spacing: -0.04em; }
+  #panelCTA .pn-paso h4 { font: 700 19px/1.25 var(--grotesk); margin: 4px 0 8px; color: var(--ink); }
+  #panelCTA .pn-paso p { margin: 0; font-size: 15px; line-height: 1.55; color: #cfccc4; }
+  @media (max-width: 560px) { #panelCTA { padding: 28px 22px 44px; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
+  #panel h3 { margin-top: 64px; }
 </style>
 </head>
 <body>
@@ -258,6 +309,7 @@
     <h1><span class="persona" tabindex="0">Brené<figure class="retrato"><img src="img/brene-brown.png" alt="Brené Brown"></figure></span><br>Brown</h1>
     <div class="cover-bottom">
       <p class="sub">La vulnerabilidad como método de coraje.</p>
+      <p class="mono">Nacimiento: 18 de noviembre de 1965 · San Antonio, Texas, Estados Unidos</p>
     </div>
   </header>
 
@@ -267,7 +319,7 @@
     <div>
       <h2>Origen</h2>
       <em>Una investigadora que escuchó historias antes que teorías.</em>
-      <p><span class="mono">D</span> Nace en Houston, Texas, en 1965. Es investigadora y profesora de trabajo social; empezó a estudiar la vergüenza y la conexión humana con entrevistas en profundidad. <span class="mono">Verificar fechas en fuente primaria.</span></p>
+      <p>Es investigadora y profesora universitaria en el área de trabajo social (con estudios en la Universidad de Texas en Austin y doctorado en la Universidad de Houston), donde ha centrado su investigación empírica en la vulnerabilidad, la vergüenza, el coraje, la empatía y el liderazgo.</p>
     </div>
   </section>
 
@@ -286,9 +338,9 @@
           <h3>Vergüenza</h3>
         </div>
         <ul>
-          <li>Qué es: distinguir la culpa («hice algo malo») de la vergüenza («soy malo»). <span class="mono">D</span></li>
-          <li>Prueba: se alimenta del silencio y se reduce al nombrarla. <span class="mono">D</span></li>
-          <li>Error común: creer que se vence sola, con fuerza de voluntad. <span class="mono">I</span></li>
+          <li>Qué es: distinguir la culpa («hice algo malo») de la vergüenza («soy malo»).</li>
+          <li>Prueba: se alimenta del silencio y se reduce al nombrarla.</li>
+          <li>Error común: creer que se vence sola, con fuerza de voluntad.</li>
         </ul>
       </div>
     </div>
@@ -299,9 +351,9 @@
           <h3>Vulnerabilidad</h3>
         </div>
         <ul>
-          <li>Qué es: incertidumbre, riesgo y exposición emocional. <span class="mono">D</span></li>
-          <li>Prueba: sin ella no hay conexión ni confianza. <span class="mono">D</span></li>
-          <li>Error común: confundirla con exponerse sin límites. <span class="mono">I</span></li>
+          <li>Qué es: incertidumbre, riesgo y exposición emocional.</li>
+          <li>Prueba: sin ella no hay conexión ni confianza.</li>
+          <li>Error común: confundirla con exponerse sin límites.</li>
         </ul>
       </div>
     </div>
@@ -320,53 +372,110 @@
 
       <article class="col open" data-col>
         <button class="col-btn" aria-expanded="true" aria-controls="obra-1">
-          <span class="col-t">Los dones de la imperfección</span>
-          <span class="mono">2010</span>
+          <span class="col-t">Atreverse a lo grande</span>
+          <span class="mono">2012</span>
           <span class="col-plus">+</span>
         </button>
         <div class="col-body" id="obra-1">
-          <h4>Los dones de la imperfección</h4>
-          <p class="sub">Dejar de ser quien crees que deberías ser</p>
-          <p><span class="mono">D</span> Su libro de difusión amplia. Organiza diez «dones» que describen prácticas como la autenticidad, la compasión y el descanso, y los conecta con la vergüenza.</p>
-          <p><span class="mono">I</span> Es la puerta de entrada al resto de su obra: antes de hablar de coraje, hay que soltar la imagen perfecta.</p>
+          
+          <h4>La acción visible en el mundo</h4>
+          <p class="sub">La vulnerabilidad es la medida más precisa del coraje para liderar, crear y vincularse.</p>
+          <span class="et">Ideas centrales y marcos del libro</span>
+          <ul>
+            <li><b>Bajar a la arena y la cultura de la escasez:</b> Brown señala que vivimos bajo una mentalidad de «nunca es suficiente» (nunca soy suficientemente bueno, productivo o seguro). Atreverse a lo grande significa entrar en la arena —lanzar un proyecto, tener una conversación difícil o defender una idea— sin garantías de éxito y sin escuchar al crítico que mira desde la tribuna.</li>
+            <li><b>Culpa vs. vergüenza y resiliencia:</b> La culpa dice «hice algo malo» y permite reparar. La vergüenza dice «soy malo o defectuoso» y empuja a esconderse. Para desactivarla, Brown propone reconocer sus señales en el cuerpo, cuestionar los mandatos de perfección y compartir lo que pasa con alguien de confianza.</li>
+            <li><b>Las tres corazas de la vulnerabilidad:</b> Para evitar sentirnos expuestos, usamos armaduras que bloquean la vida real:
+              <ul>
+                <li><b>Alegría premonitoria (foreboding joy):</b> Ensayar la tragedia cuando algo sale bien para no sufrir si se pierde.</li>
+                <li><b>Perfeccionismo:</b> Creer que si hacemos todo impecable evitaremos el juicio o el rechazo.</li>
+                <li><b>Adormecimiento (numbing):</b> Tapar la incomodidad con exceso de trabajo, pantallas o ruido constante.</li>
+              </ul>
+            </li>
+            <li><b>Liderazgo y confianza cotidiana:</b> En equipos y familias, la confianza no nace de grandes gestos aislados, sino de pequeños actos diarios de presencia, escucha y honestidad, además de pedir y dar feedback real.</li>
+          </ul>
+          <div class="ctas"><button class="btn-ej" data-panel="t-claves-atreverse">Claves prácticas →</button></div>
         </div>
       </article>
 
       <article class="col" data-col>
         <button class="col-btn" aria-expanded="false" aria-controls="obra-2">
-          <span class="col-t">Daring Greatly</span>
-          <span class="mono">2012</span>
+          <span class="col-t">Más Fuerte Que Nunca</span>
+          <span class="mono">2015</span>
           <span class="col-plus">+</span>
         </button>
         <div class="col-body" id="obra-2" hidden>
-          <h4>Daring Greatly</h4>
-          <p class="sub">La mentalidad de la vulnerabilidad</p>
-          <p><span class="mono">D</span> Trabaja la vulnerabilidad como base del coraje y plantea que quien se expone al juicio es quien se atreve de verdad.</p>
-          <p><span class="mono">I</span> La idea central: el coraje no se ve solo en el éxito, también en el riesgo de ser visto.</p>
+          <a class="libro-link" href="https://google.com/search?q=Mas+Fuerte+Que+Nunca+-+Brown+Brene." target="_blank" rel="noopener">Más Fuerte Que Nunca ↗</a>
+          <h4>Cómo levantarte tras un fracaso o decepción</h4>
+          <p class="sub">3 pasos: reconocer la emoción, revisar las historias que te contás y escribir un nuevo cierre.</p>
+          <p>Completa la trilogía de Brené Brown sobre la vulnerabilidad: si <i>Los dones de la imperfección</i> dice «sé vos mismo» y <i>Atreverse a lo grande</i> dice «entrá en la arena», este libro responde qué hacer cuando caés, fracasás o te lastiman en el intento.</p>
+          <div class="ctas"><button class="btn-ej" data-panel="t-metodo-3">El método de 3 pasos para levantarte →</button></div>
         </div>
       </article>
 
       <article class="col" data-col>
         <button class="col-btn" aria-expanded="false" aria-controls="obra-3">
+          <span class="col-t">Atrévete a liderar</span>
+          <span class="mono">2018</span>
+          <span class="col-plus">+</span>
+        </button>
+        <div class="col-body" id="obra-3" hidden>
+          
+          <h4>Liderazgo valiente y confianza en equipos</h4>
+          <p class="sub">Cómo tener conversaciones difíciles, definir tus dos valores centrales y construir confianza con el marco BRAVING.</p>
+          <p>Lleva la investigación de Brené Brown sobre vulnerabilidad y coraje al terreno del liderazgo y el trabajo en equipo. El libro sostiene que el liderazgo valiente es un conjunto de habilidades entrenables, no un rasgo de personalidad ni un título jerárquico.</p>
+          <div class="ctas"><button class="btn-ej" data-panel="t-pilares">Los cuatro pilares del liderazgo valiente →</button></div>
+        </div>
+      </article>
+
+      <article class="col" data-col>
+        <button class="col-btn" aria-expanded="false" aria-controls="obra-4">
           <span class="col-t">Atlas del corazón</span>
           <span class="mono">2021</span>
           <span class="col-plus">+</span>
         </button>
-        <div class="col-body" id="obra-3" hidden>
-          <h4>Atlas del corazón</h4>
-          <p class="sub">Un vocabulario para nombrar lo que sentimos</p>
-          <p><span class="mono">D</span> Propone un lenguaje más preciso para las emociones, con el objetivo de nombrarlas antes de reaccionar.</p>
-          <p><span class="mono">I</span> Es la herramienta práctica del súper cerebro: si nombras lo que sientes, eliges mejor qué hacer con eso.</p>
+        <div class="col-body" id="obra-4" hidden>
+          
+          <h4>Mapa emocional</h4>
+          <p class="sub">87 emociones y experiencias humanas para darles un nombre preciso, facilitando la comprensión propia y la empatía con otros.</p>
+          <p>Atlas del Corazón (<i>Atlas of the Heart</i>, 2021) de Brené Brown funciona como un mapa emocional para poner nombre preciso a lo que sentís y vivís. El libro recorre 87 emociones y experiencias humanas para ampliar tu vocabulario interno y mejorar cómo te comunicás.</p>
+          <div class="ctas"><button class="btn-ej" data-panel="t-mapa">Lo que importa →</button></div>
         </div>
       </article>
 
     </div>
   </section>
 
-  <!-- 03 Legado -->
+  <!-- 03 Liderazgo -->
+  <section class="liderazgo-bloque">
+    <div class="cap" style="padding-bottom:48px">
+      <div class="n">03</div>
+      <div>
+        <h2>Seis años de trabajo con miles de líderes</h2>
+        <em>Explicar cómo sostener el rumbo en medio de la incertidumbre y el cambio acelerado.</em>
+        <p>Su propuesta central es construir una postura firme y ágil desde el centro en vez de usar armaduras rígidas o prepotencia.</p>
+      </div>
+    </div>
+    <div class="lid-grid">
+      <div>
+        <h3>El «terreno firme» y la tenacidad de la paradoja</h3>
+        <article class="lid-item"><h4>Postura atlética, no rigidez</h4><p>Inspirada en el trabajo de núcleo físico tras una lesión, Brown compara el liderazgo con una buena postura corporal: te da estabilidad para resistir empujes y agilidad para moverte rápido cuando cambia el escenario.</p></article>
+        <article class="lid-item"><h4>Sostener la paradoja sin forzar respuestas simples</h4><p>En la práctica real conviven tensiones que no se resuelven de un plumazo, como propósito y rentabilidad, disciplina y creatividad, o estructura y autonomía. Brown plantea sostener esa tensión («ambos/y») en lugar de elegir un bando por incomodidad.</p></article>
+        <article class="lid-item"><h4>Presencia en el bolsillo (pocket presence)</h4><p>Tomando la imagen del quarterback bajo presión, importa más tu lucidez y lectura del entorno en el caos que aparentar una «presencia ejecutiva» teatral.</p></article>
+      </div>
+      <div>
+        <h3>Confianza anclada y habilidades para el cambio</h3>
+        <article class="lid-item"><h4>Confianza anclada vs. arrogancia</h4><p>Nace de la autoconciencia, la regulación del sistema nervioso y la humildad de buscar razones por las que podrías estar equivocado.</p></article>
+        <article class="lid-item"><h4>Desaprender y reaprender</h4><p>Brown señala que el músculo más difícil en entornos cambiantes es soltar hábitos que antes funcionaron para adoptar otros nuevos sin perder el eje.</p></article>
+        <article class="lid-item"><h4>Habilidades humanas frente a la tecnología y la IA</h4><p>Advierte que lo humano no nos salva por sí solo si no entrenamos criterio, escucha, conflicto sano y juicio propio en medio del ruido.</p></article>
+        <article class="lid-item"><h4>Hablar claro del poder y la urgencia productiva</h4><p>Pone sobre la mesa cómo se ejerce el poder y promueve la urgencia productiva (priorizar rápido sin caer en la reactividad).</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Legado -->
   <section class="legado">
     <div class="cap" style="padding:0 0 48px;grid-template-columns:1fr 3fr">
-      <div class="n">03</div>
+      <div class="n">04</div>
       <div><h2>Legado</h2></div>
     </div>
     <div class="nombres">
@@ -386,24 +495,70 @@
 
 <!-- Panel lateral: índice numerado de la obra principal -->
 <div class="velo" id="velo"></div>
-<aside class="panel" id="panel" aria-label="Índice de Los dones de la imperfección">
+<aside class="panel" id="panel" aria-label="Impacto cultural de Brené Brown">
   <button class="cerrar" id="cerrarPanel" aria-label="Cerrar panel"><span></span><span></span></button>
-  <h3>Los dones</h3>
-  <p class="serif">Índice de la obra principal</p>
-  <ol>
-    <li><b><span class="n">01</span>Autenticidad</b>Dejar de vivir para la aprobación de los demás. <span class="mono">I</span></li>
-    <li><b><span class="n">02</span>Sentido de valor</b>Soltar el perfeccionismo como condición para sentirte digno. <span class="mono">I</span></li>
-    <li><b><span class="n">03</span>Compasión</b>Cultivar la amabilidad hacia ti antes que la exigencia. <span class="mono">I</span></li>
-    <li><b><span class="n">04</span>Resiliencia</b>Aprender a sostener el dolor sin quedarte atrapado en él. <span class="mono">I</span></li>
-    <li><b><span class="n">05</span>Gratitud y alegría</b>Reconocer lo que ya tienes como práctica diaria. <span class="mono">I</span></li>
-    <li><b><span class="n">06</span>Intuición y fe</b>Confiar en lo que sabes, aun sin certezas completas. <span class="mono">I</span></li>
-    <li><b><span class="n">07</span>Creatividad</b>Permitirte crear sin esperar un resultado perfecto. <span class="mono">I</span></li>
-    <li><b><span class="n">08</span>Juego y descanso</b>Reconocer el descanso como parte del trabajo, no como premio. <span class="mono">I</span></li>
-    <li><b><span class="n">09</span>Calma y quietud</b>Hacer espacio para escucharte sin el ruido de la exigencia. <span class="mono">I</span></li>
-    <li><b><span class="n">10</span>Trabajo significativo</b>Elegir tareas que den sentido, aun cuando sean imperfectas. <span class="mono">I</span></li>
-  </ol>
-  <p class="nota mono">Títulos de los dones: verificar con la edición en uso. Las frases son lectura propia (I).</p>
+  <h3>Impacto cultural y en la conversación sobre emociones</h3>
+  <div class="pn-card"><h4>Desestigmatización de la vulnerabilidad</h4><p>Antes de esta obra, mostrar duda o pedir ayuda solía verse como falta de carácter. Brown instaló la idea de que la vulnerabilidad es el origen del coraje, la empatía y la innovación.</p></div>
+  <div class="pn-card"><h4>Vocabulario compartido para la vergüenza</h4><p>Permitió diferenciar la culpa («hice algo malo») de la vergüenza («soy malo o defectuoso»), ayudando a identificar cómo el miedo al juicio frena decisiones reales.</p></div>
+  <div class="pn-card"><h4>Cuestionamiento al culto de estar siempre ocupado</h4><p>Expuso el agotamiento como una coraza social, devolviendo valor práctico al descanso y al juego sin culpa.</p></div>
+  <p class="pn-kick">Impacto en el liderazgo, los equipos y la creación</p>
+  <div class="pn-card acento"><h4>Seguridad psicológica en el trabajo</h4><p>En organizaciones y equipos creativos, abrió paso a liderazgos más humanos donde admitir errores acelera el aprendizaje en lugar de castigarlo.</p></div>
+  <div class="pn-card acento"><h4>Desbloqueo frente al perfeccionismo</h4><p>Al mostrar que el perfeccionismo suele esconder miedo al rechazo y provoca postergación, impulsó a creadores y emprendedores a lanzar proyectos reales antes de buscar una aprobación imposible.</p></div>
+  <p class="pn-kick">Críticas y límites a tener en cuenta</p>
+  <div class="pn-card"><h4>Riesgo de confundir aceptación con conformismo</h4><p>Algunos críticos en entornos de alta exigencia señalan que enfatizar tanto el «soy suficiente tal como soy» puede usarse como excusa para evitar la incomodidad necesaria del crecimiento.</p></div>
+  <div class="pn-card"><h4>Necesidad de equilibrio con la rendición de cuentas</h4><p>La autocompasión alivia la vergüenza, pero en equipos o proyectos exigentes debe acompañarse de responsabilidad clara sobre resultados y estándares.</p></div>
 </aside>
+
+<aside class="panel" id="panelCTA" role="dialog" aria-modal="true" aria-label="Contenido" aria-hidden="true">
+  <button class="cerrar" id="cerrarCTA" aria-label="Cerrar panel"><span></span><span></span></button>
+  <div id="ctaContenido"></div>
+</aside>
+
+<template id="t-claves-atreverse">
+  <p class="pn-kick">Atreverse a lo grande</p>
+  <h3>Claves prácticas para el uso diario</h3>
+  <div class="pn-card acento"><h4>Identificá tu arena de hoy</h4><p>Preguntate qué conversación, entrega o decisión estás postergando por miedo al juicio. Ese punto marca dónde toca actuar.</p></div>
+  <div class="pn-card"><h4>Filtrá las opiniones externas</h4><p>No tomes críticas de quien no está en la arena corriendo riesgos; escuchá solo a quienes sostienen vínculos reales y construyen con vos.</p></div>
+  <div class="pn-card"><h4>Practicá gratitud en los buenos momentos</h4><p>Cuando sientas miedo de perder algo bueno, frená el ensayo catastrófico y agradecé el momento presente.</p></div>
+</template>
+
+<template id="t-metodo-3">
+  <p class="pn-kick">Más Fuerte Que Nunca</p>
+  <h3>El método de 3 pasos para levantarte</h3>
+  <p class="pn-lead">Brown observó que quienes se recuperan mejor de una caída siguen tres fases concretas en lugar de negar el dolor o descargar su enojo en otros:</p>
+  <div class="pn-paso"><span class="n">1</span><div><h4>Reconocimiento (The Reckoning)</h4><p>Frenar, notar que algo te desestabilizó y sentir curiosidad por la emoción que aparece (enojo, miedo, vergüenza o tristeza) en lugar de reprimirla o racionalizarla rápido.</p></div></div>
+  <div class="pn-paso"><span class="n">2</span><div><h4>Enfrentamiento (The Rumble)</h4><p>Revisar con honestidad la historia que tu mente inventó sobre lo ocurrido. Como nuestro cerebro busca cerrar huecos de información, suele armar un «primer borrador de mierda» (Shitty First Draft — SFD) lleno de suposiciones; en este paso separás los hechos reales de tus interpretaciones.</p></div></div>
+  <div class="pn-paso"><span class="n">3</span><div><h4>La Revolución (The Revolution)</h4><p>Escribir un nuevo final basado en lo que aprendiste sobre vos, tus límites y tus valores, convirtiendo esa práctica diaria en un hábito de resiliencia.</p></div></div>
+  <p class="pn-kick">Claves prácticas para el uso diario</p>
+  <div class="pn-card acento"><h4>Escribí tu «primer borrador» sin filtro</h4><p>Cuando un conflicto o fracaso te golpee, anotá tal cual lo que tu cabeza te está contando («nadie valora mi trabajo», «arruiné todo»). Sacarlo al papel te permite mirarlo desde afuera.</p></div>
+  <div class="pn-card"><h4>Hacete las preguntas de confrontación</h4><p>Revisá ese borrador preguntándote: ¿Qué sé con certeza? ¿Qué estoy suponiendo? ¿Qué parte mía se activó acá y qué necesito pedir o cambiar?</p></div>
+  <div class="pn-card"><h4>Evitá «descargar el dolor» (offloading hurt)</h4><p>Brown advierte que cuando no procesamos una herida o frustración, tendemos a descargarla culpando, criticando o endureciéndonos con los demás.</p></div>
+</template>
+
+<template id="t-pilares">
+  <p class="pn-kick">Atrévete a liderar</p>
+  <h3>Los cuatro pilares del liderazgo valiente</h3>
+  <p class="pn-lead">Brown organiza el libro en cuatro conjuntos de habilidades prácticas que se pueden observar y entrenar:</p>
+  <div class="pn-card acento"><h4>Tener conversaciones difíciles (Rumbling with Vulnerability)</h4><p>Salir del modo «evitar el conflicto» o «complacer» para abordar temas incómodos con claridad, curiosidad y respeto. Incluye revisar tus propios supuestos antes de hablar.</p></div>
+  <div class="pn-card"><h4>Vivir según tus valores (Living into Our Values)</h4><p>Elegir apenas dos valores centrales operativos (en lugar de una lista larga que no se recuerda) y definir conductas concretas que prueben que los estás viviendo bajo presión.</p></div>
+  <div class="pn-card"><h4>Construir confianza (BRAVING)</h4><p>Desglosa la confianza en siete elementos medibles: Boundaries (límites claros), Reliability (confiabilidad en lo que prometés), Accountability (asumir errores y reparar), Vault (confidencialidad), Integrity (elegir coraje sobre comodidad), Non-judgment (pedir y recibir ayuda sin juicio) y Generosity (interpretar las intenciones de otros de la forma más generosa posible dentro de límites sanos).</p></div>
+  <div class="pn-card"><h4>Aprender a levantarse (Learning to Rise)</h4><p>Aplicar la secuencia de reconocimiento, enfrentamiento y revolución de Más fuerte que nunca cuando un proyecto, decisión o vínculo se tambalea.</p></div>
+  <p class="pn-kick">Claves prácticas para el uso diario</p>
+  <div class="pn-card acento"><h4>Definí tus 2 valores clave y su «línea en la arena»</h4><p>Escribí en qué momento cruzás o protegés esos dos valores cuando estás cansado o bajo presión.</p></div>
+  <div class="pn-card"><h4>Usá la regla de la «generosidad con límites»</h4><p>Antes de asumir mala intención en un colaborador, socio o cliente, preguntate si hay otra explicación razonable, sin ignorar patrones repetidos ni límites claros.</p></div>
+  <div class="pn-card"><h4>Hacé preguntas directas en lugar de suponer</h4><p>En reuniones o conversaciones tensas, reemplazá rodeos o reproches por preguntas claras sobre expectativas, bloqueos y acuerdos.</p></div>
+</template>
+
+<template id="t-mapa">
+  <p class="pn-kick">Atlas del corazón</p>
+  <h3>Por qué importa nombrar lo que sentís</h3>
+  <div class="pn-card acento"><h4>Precisión en vez de etiquetas vagas</h4><p>Decir «estoy estresado» o «estoy mal» tapa matices distintos como la frustración, el agotamiento, el resentimiento o la impotencia. Tener el término exacto te ayuda a entender qué pasa y qué hacer.</p></div>
+  <div class="pn-card"><h4>Claridad y elección</h4><p>Nombrar una emoción no la agranda; te da perspectiva para elegir una respuesta más consciente en lugar de actuar por impulso.</p></div>
+  <div class="pn-card"><h4>Puente con los demás</h4><p>Compartir un lenguaje emocional claro facilita acuerdos en el trabajo, la pareja y la familia sin dar vueltas ni asumir cosas que no son.</p></div>
+  <p class="pn-kick">Cómo se organiza el mapa</p>
+  <div class="pn-card"><h4>Agrupación por estados y experiencias</h4><p>Brown organiza las emociones según su función y parentesco (por ejemplo, emociones que aparecen al caer o enfrentar incertidumbre, estados de conexión o pertenencia, y vivencias frente a la pérdida o el cambio).</p></div>
+  <div class="pn-card"><h4>Definiciones prácticas y límites</h4><p>Cada entrada aclara qué es una emoción y qué no es, evitando confusiones habituales (como mezclar envidia con celos o empatía con lástima).</p></div>
+</template>
 
 <!-- Modal cuadrado: lectura moderna -->
 <div class="velo-m" id="veloM" hidden></div>
@@ -426,7 +581,7 @@
   function cerrarP(){ panel.classList.remove('abierto'); velo.classList.remove('abierto'); abrirPanel.setAttribute('aria-expanded','false'); abrirPanel.focus(); }
   abrirPanel.addEventListener('click', abrirP);
   document.getElementById('cerrarPanel').addEventListener('click', cerrarP);
-  velo.addEventListener('click', cerrarP);
+  velo.addEventListener('click', () => { if (panelCTA.classList.contains('abierto')) cerrarCTAp(); else cerrarP(); });
 
   // Acordeón de obras: una abierta a la vez
   const cols = document.querySelectorAll('[data-col]');
@@ -448,6 +603,27 @@
     });
   });
 
+  // Paneles de contenido visual (CTA)
+  const panelCTA = document.getElementById('panelCTA');
+  const ctaCont = document.getElementById('ctaContenido');
+  let ctaBtn = null;
+  function abrirCTA(btn){
+    ctaCont.innerHTML = '';
+    ctaCont.appendChild(document.getElementById(btn.dataset.panel).content.cloneNode(true));
+    ctaBtn = btn;
+    panelCTA.classList.add('abierto'); velo.classList.add('abierto');
+    panelCTA.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true');
+    document.getElementById('cerrarCTA').focus();
+  }
+  function cerrarCTAp(){
+    panelCTA.classList.remove('abierto');
+    if (!panel.classList.contains('abierto')) velo.classList.remove('abierto');
+    panelCTA.setAttribute('aria-hidden', 'true');
+    if (ctaBtn) { ctaBtn.setAttribute('aria-expanded', 'false'); ctaBtn.focus(); }
+  }
+  document.querySelectorAll('[data-panel]').forEach(b => b.addEventListener('click', () => abrirCTA(b)));
+  document.getElementById('cerrarCTA').addEventListener('click', cerrarCTAp);
+
   // Modal cuadrado
   const modal = document.getElementById('modal');
   const veloM = document.getElementById('veloM');
@@ -462,6 +638,7 @@
     if (e.key !== 'Escape') return;
     if (!modal.hidden) cerrarM();
     if (panel.classList.contains('abierto')) cerrarP();
+    if (panelCTA.classList.contains('abierto')) cerrarCTAp();
   });
   (function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();
 </script>
@@ -493,6 +670,16 @@
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden])') || ['panel','panelCTA'].some(id => document.getElementById(id).classList.contains('abierto'));
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>

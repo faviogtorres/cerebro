@@ -214,6 +214,84 @@
   .pie-firma .corazon { color: var(--accent); }
   .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .pie-firma .ig:hover { color: var(--accent); }
+
+  /* Integrar Dispenza: tarjetas semanales */
+  .integrar { padding-top: 96px; padding-bottom: 120px; }
+  .integrar h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 22px; }
+  .integrar-intro { max-width: 62ch; color: #d4d1ca; font-size: 17px; line-height: 1.6; margin: 0 0 48px; }
+  .integrar h4 { font: 700 clamp(22px, 2.4vw, 30px)/1.1 var(--grotesk); margin: 0 0 22px; }
+  .sem { border: 1px solid var(--line); background: #161616; padding: 24px 28px 26px; margin: 0 0 14px; display: grid; gap: 14px; }
+  .sem header { display: grid; gap: 4px; }
+  .sem-cuando { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .sem h5 { font: 700 clamp(20px, 2vw, 24px)/1.2 var(--grotesk); margin: 0; }
+  .sem-prac { margin: 0; font: 700 17px/1.4 var(--grotesk); color: var(--ink); border-left: 2px solid var(--accent); padding-left: 14px; }
+  .sem-prac .mono, .sem-grid .mono { display: block; font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .sem-prac .mono { font-weight: 500; }
+  .sem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .sem-grid p { margin: 0; font-size: 15px; line-height: 1.6; color: #d4d1ca; }
+  .sem-grid p b { color: var(--ink); }
+  @media (max-width: 700px) { .sem-grid { grid-template-columns: 1fr; } .sem { padding: 22px 20px; } }
+
+  /* Obra Sobrenatural: listas y CTA */
+  .col-body .sub { font: italic 400 19px/1.4 var(--serif); color: var(--muted); margin: 0 0 22px; }
+  .col-body .et { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 18px 0 8px; }
+  .col-body ul { list-style: none; padding: 0; margin: 0 0 14px; }
+  .col-body li { position: relative; padding-left: 18px; margin: 0 0 12px; font-size: 15.5px; line-height: 1.6; color: #d4d1ca; }
+  .col-body li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--accent); }
+  .col-body li b { color: var(--ink); }
+  .col-body .ctas { margin-top: 8px; }
+  .col-body .ctas .btn-ej { margin-top: 12px; }
+  .col:nth-child(3) .col-body .sub, .col:nth-child(3) .col-body li, .col:nth-child(3) .col-body li b { color: var(--bg); }
+  .col:nth-child(3) .col-body .et { color: var(--bg); opacity: .75; }
+  .col:nth-child(3) .col-body li::before { background: var(--bg); }
+  .col:nth-child(3) .col-body .btn-ej { color: var(--bg); border-color: var(--bg); }
+  .col:nth-child(3) .col-body .btn-ej:hover { background: var(--bg); color: var(--accent); }
+
+  /* Panel de contenido visual (CTA) */
+  #panelCTA { padding: 36px 40px 56px; }
+  #panelCTA .pn-kick { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 56px 0 10px; }
+  #panelCTA h3 { font: 700 clamp(30px, 3.6vw, 44px)/1.05 var(--grotesk); letter-spacing: -0.02em; margin: 14px 0 28px; }
+  #panelCTA .pn-card { background: #161616; border-top: 2px solid var(--accent); padding: 22px 24px 24px; margin: 0 0 14px; }
+  #panelCTA .pn-card.acento { background: var(--accent); color: var(--bg); border-top-color: var(--bg); }
+  #panelCTA .pn-card h4 { font: 700 clamp(20px, 2vw, 24px)/1.2 var(--grotesk); margin: 0 0 12px; color: var(--ink); }
+  #panelCTA .pn-card.acento h4 { color: var(--bg); }
+  #panelCTA .pn-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #cfccc4; }
+  #panelCTA .pn-card.acento p { color: var(--bg); }
+  @media (max-width: 560px) { #panelCTA { padding: 28px 22px 44px; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
+
+  /* Modal de legado: mismo sistema que Robbins (verde, tarjetas, X) */
+  .modal.rm { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; overflow-y: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; }
+  .modal.rm h3 { color: #0e0e0e; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 28px; }
+  .modal.rm .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal.rm .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal.rm .tile.ancho { grid-column: 1 / -1; }
+  .modal.rm .tile p { margin: 0; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal.rm .tile p + p { margin-top: -4px; }
+  .modal.rm .tile b { font-weight: 700; }
+  .modal.rm .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal.rm .cerrar-m { top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+  .modal.rm .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal.rm .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal.rm .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .modal.rm .cerrar-m:hover, .modal.rm .cerrar-m:focus-visible { border-color: #0e0e0e; outline: none; }
+  @media (max-width: 720px) { .modal.rm { padding: 64px 22px 28px; height: 92vh; } .modal.rm .grid { grid-template-columns: 1fr; } }
+
+  /* Meditaciones: bloque propio bajo Obras */
+  .med-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 120px; }
+  .med { display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); background: #161616; padding: 14px 14px 22px; }
+  .med-foto { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, #2a2926, #0e0e0e); }
+  .med-foto img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85); transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .4s ease; }
+  .med:hover .med-foto img, .med-foto:focus-visible img { transform: scale(1.04); filter: saturate(1.1); }
+  .med-foto:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .med-dur { position: absolute; left: 10px; bottom: 10px; background: #0e0e0e; color: var(--accent); font: 500 11px/1 var(--mono); letter-spacing: .06em; padding: 7px 9px; }
+  .med-play { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 999px; background: var(--accent); color: var(--bg); display: grid; place-items: center; font-size: 13px; padding-left: 2px; }
+  .med-canal { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .med h3 { font: 700 clamp(20px, 1.9vw, 24px)/1.2 var(--grotesk); letter-spacing: -0.01em; margin: 0; }
+  .med p { margin: 0; color: #d4d1ca; font-size: 15px; line-height: 1.6; }
+  .med-link { margin-top: auto; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .med-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 900px) { .med-grid { grid-template-columns: 1fr; padding-bottom: 96px; } }
 </style>
 </head>
 <body>
@@ -243,7 +321,7 @@
   </span></h1>
   <div class="cover-bottom">
     <p class="sub">Un divulgador que propone cambiar la mente para cambiar el cuerpo.</p>
-    <p class="mono">Nacimiento: pendiente de verificar · Vive</p>
+    <p class="mono">Nacimiento: 22 de marzo de 1962, Estados Unidos · Vive</p>
   </div>
 </header>
 
@@ -305,6 +383,48 @@
 </section>
 
 <section>
+  <div class="wrap integrar">
+    <h3>Integrar Dispenza</h3>
+    <p class="integrar-intro">Para integrar las herramientas de Joe Dispenza (<i>Deja de ser tú</i> y <i>Sobrenatural</i>) dentro de tu Plan Operativo Semanal, el objetivo no es agregar horas de aislamiento, sino usar la regulación neuro-emocional y el ensayo mental como calibrador previo a la acción.</p>
+    <h4>Arquitectura semanal integrada</h4>
+    <div class="semana">
+      <article class="sem">
+        <header><p class="sem-cuando">Lunes a viernes</p><h5>Mañana · 15 a 20 min</h5></header>
+        <p class="sem-prac"><span class="mono">Práctica de Joe Dispenza</span>Coherencia corazón-cerebro + Ensayo mental</p>
+        <div class="sem-grid">
+          <div><span class="mono">Función en tu sistema operativo</span><p>Bajar el modo supervivencia (cortisol/alerta) antes de abrir pantallas y ensayar cómo vas a responder hoy ante los desafíos previstos.</p></div>
+          <div><span class="mono">Sinergia con los otros mentores</span><p>Prepara la claridad mental para elegir y ejecutar tu tarea <i>A-1</i> (<b>Brian Tracy</b>) con fisiología óptima (<b>Tony Robbins</b>).</p></div>
+        </div>
+      </article>
+      <article class="sem">
+        <header><p class="sem-cuando">Lunes a viernes</p><h5>Transiciones · 3 min</h5></header>
+        <p class="sem-prac"><span class="mono">Práctica de Joe Dispenza</span>Anclaje en el presente y respiración lenta</p>
+        <div class="sem-grid">
+          <div><span class="mono">Función en tu sistema operativo</span><p>Cortar la inercia emocional entre bloques (trabajo, reuniones, familia) para no arrastrar tensión de una actividad a otra.</p></div>
+          <div><span class="mono">Sinergia con los otros mentores</span><p>Evita reaccionar en piloto automático; si aparece un juicio fuerte, lo pasás por las 4 preguntas de <b>Byron Katie</b>.</p></div>
+        </div>
+      </article>
+      <article class="sem">
+        <header><p class="sem-cuando">Jueves o viernes</p><h5>Cierre táctico · 15 min</h5></header>
+        <p class="sem-prac"><span class="mono">Práctica de Joe Dispenza</span>Auditoría de hábitos emocionales</p>
+        <div class="sem-grid">
+          <div><span class="mono">Función en tu sistema operativo</span><p>Revisar en qué situaciones de la semana volviste a tu «viejo yo» (prisa, necesidad de validación, fricción) y qué disparó ese estado.</p></div>
+          <div><span class="mono">Sinergia con los otros mentores</span><p>Complementa la revisión de métricas y experimentos (<b>Eric Ries</b>) y el estándar de carácter (<b>Jim Rohn</b>).</p></div>
+        </div>
+      </article>
+      <article class="sem">
+        <header><p class="sem-cuando">Domingo</p><h5>Diseño semanal · 30 min</h5></header>
+        <p class="sem-prac"><span class="mono">Práctica de Joe Dispenza</span>Intención clara + Emoción elevada</p>
+        <div class="sem-grid">
+          <div><span class="mono">Función en tu sistema operativo</span><p>Sintonizar con el propósito de largo plazo desde la gratitud anticipada antes de bajar los objetivos a calendario.</p></div>
+          <div><span class="mono">Sinergia con los otros mentores</span><p>Une la Causa Justa (<b>Simon Sinek</b>) y la visión a 5 años (<b>Brian Tracy</b> / <b>Jim Rohn</b>) con tus prioridades semanales.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="trama" aria-hidden="true"></div>
 </section>
 
@@ -320,7 +440,6 @@
     <div class="acordeon" id="acordeon">
       <article class="col">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-deja">
-          <span class="mono">D</span>
           <span class="col-t">Deja de Ser Tú</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
@@ -332,7 +451,6 @@
       </article>
       <article class="col">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-pla">
-          <span class="mono">D</span>
           <span class="col-t">El Placebo Eres Tú</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
@@ -344,15 +462,65 @@
       </article>
       <article class="col">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-sob">
-          <span class="mono">D</span>
           <span class="col-t">Sobrenatural</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
         <div class="col-body" id="ob-sob" hidden>
           <h4><a href="https://google.com/search?q=Sobrenatural+-+Dispenza+Joe&prds=catalogid%3A5464864866999928018%2CheadlineOfferDocid%3A1419312734780865907%2Cproductid%3A11349355999581929933%2Cpvo%3A38%2Cpvt%3Ahg%2Crds%3ACID_5464864866999928018%7CPROD_CID_5464864866999928018&ibp=oshop&gemcid=c_f2fd2bf1cc9af3ae&gemrid=r_0a58bf1ac171efcd&pvo=38&opi=103135050&gl=AR&hl=es&noiga=1&gemsp=AUrgUwr97ONjkOuA6xPCv7xwEpOO1_6BkS9tMueir3p3ROz-C0b_2_1Edw" target="_blank" rel="noopener" style="color:inherit">Sobrenatural</a></h4>
-          <p>Reúne prácticas más extensas de sus talleres y retiros, incorporando meditaciones activas (como caminar en un estado elegido), trabajo con centros energéticos y conceptos de física cuántica y campos de posibilidad.</p>
-          <button class="btn-ej" id="abrirSob" aria-controls="panelSob" aria-expanded="false">Profundizar →</button>
+          <p class="sub">Une neurociencia, meditación y física cuántica para mostrar cómo salir de los hábitos automáticos del pasado y crear un nuevo estado del ser. El libro usa escáneres cerebrales, análisis y casos de talleres para explicar cómo la mente y las emociones influyen en el cuerpo y en tus decisiones diarias.</p>
+          <span class="et">Ideas centrales del libro</span>
+          <ul>
+            <li><b>Pensar más allá del entorno y del pasado:</b> Muchas personas buscan cambios externos, pero repiten las mismas emociones y reacciones de todos los días. Cambiar requiere notar esos patrones inconscientes y ensayar una nueva forma de responder.</li>
+            <li><b>Coherencia corazón-cerebro y emociones elevadas:</b> Dispenza combina una intención clara con emociones como la gratitud o el aprecio para bajar el modo supervivencia. Unir mente y emoción ayuda a sostener estados internos más estables.</li>
+            <li><b>Centros de energía y respiración:</b> El libro aborda siete centros energéticos del cuerpo y el uso de la respiración para mover energía estancada y calmar el sistema nervioso. El objetivo es pasar de la tensión crónica a una mayor calma y claridad.</li>
+            <li><b>Del «espacio-tiempo» al presente:</b> Vivir atrapado en recuerdos o preocupaciones mantiene el cuerpo en alerta. La meditación busca soltar el análisis constante y anclarte en el momento presente.</li>
+          </ul>
+          <div class="ctas"><button class="btn-ej" data-panel="t-claves-sob" aria-controls="panelCTA" aria-expanded="false">Claves prácticas →</button><button class="btn-ej" id="abrirSob" aria-controls="panelSob" aria-expanded="false">Profundizar →</button></div>
         </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cap" style="padding-bottom:48px">
+      <div class="n">03</div>
+      <div><h2>Meditaciones</h2></div>
+    </div>
+    <div class="med-grid">
+      <article class="med">
+        <a class="med-foto" href="https://www.youtube.com/watch?v=9ZS27m3F97w" target="_blank" rel="noopener" aria-label="Ver en YouTube: Meditación 15 Minutos Joe Dispenza | Basada en el Libro SOBRENATURAL">
+          <img src="https://i.ytimg.com/vi/9ZS27m3F97w/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="med-dur">17m 06s</span>
+          <span class="med-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="med-canal">El Código Jung</span>
+        <h3>Meditación 15 Minutos Joe Dispenza | Basada en el Libro SOBRENATURAL</h3>
+        <p>Una guía breve enfocada en bajar el ritmo, trabajar con emociones como la gratitud y ensayar un estado interno distinto.</p>
+        <a class="med-link" href="https://www.youtube.com/watch?v=9ZS27m3F97w" target="_blank" rel="noopener">Ver en YouTube →</a>
+      </article>
+      <article class="med">
+        <a class="med-foto" href="https://www.youtube.com/watch?v=VVvzqJhyaf8" target="_blank" rel="noopener" aria-label="Ver en YouTube: 💛10 minutos para meditar | basada en el libro SOBRENATURAL | Técnica Joe Dispenza">
+          <img src="https://i.ytimg.com/vi/VVvzqJhyaf8/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="med-dur">13m 24s</span>
+          <span class="med-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="med-canal">Maestros de la Creación</span>
+        <h3>💛10 minutos para meditar | basada en el libro SOBRENATURAL | Técnica Joe Dispenza</h3>
+        <p>Opción corta con música de fondo para hacer un reset rápido del estado mental y energético en el día.</p>
+        <a class="med-link" href="https://www.youtube.com/watch?v=VVvzqJhyaf8" target="_blank" rel="noopener">Ver en YouTube →</a>
+      </article>
+      <article class="med">
+        <a class="med-foto" href="https://www.youtube.com/watch?v=_UFo5ABrduU" target="_blank" rel="noopener" aria-label="Ver en YouTube: Eleva tu Energía con Joe Dispenza🧘‍♀️ Basada en el Libro SOBRENATURAL | 10 minutos">
+          <img src="https://i.ytimg.com/vi/_UFo5ABrduU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="med-dur">13m 19s</span>
+          <span class="med-play" aria-hidden="true">▶</span>
+        </a>
+        <span class="med-canal">El Enfoque Diario</span>
+        <h3>Eleva tu Energía con Joe Dispenza🧘‍♀️ Basada en el Libro SOBRENATURAL | 10 minutos</h3>
+        <p>Guía breve pensada para soltar tensión del día y buscar coherencia entre calma interna y foco, ideal para la mañana o al cerrar la jornada.</p>
+        <a class="med-link" href="https://www.youtube.com/watch?v=_UFo5ABrduU" target="_blank" rel="noopener">Ver en YouTube →</a>
       </article>
     </div>
   </div>
@@ -361,7 +529,7 @@
 <section>
   <div class="wrap legado">
     <div class="cap" style="padding:0 0 56px">
-      <div class="n">03</div>
+      <div class="n">04</div>
       <div><h2>Legado</h2></div>
     </div>
     <div class="nombres">
@@ -374,6 +542,19 @@
 <footer class="pie-firma">
   <span class="mono firma">By Favio Torres con amor <span class="corazon" aria-hidden="true">♥</span> · <a class="ig" href="https://www.instagram.com/faviotorres.yuyay/" target="_blank" rel="noopener">Sígueme en Instagram</a></span>
 </footer>
+
+<aside class="panel" id="panelCTA" role="dialog" aria-modal="true" aria-label="Contenido" aria-hidden="true">
+  <button class="cerrar" id="cerrarCTA" aria-label="Cerrar panel"><span></span><span></span></button>
+  <div id="ctaContenido"></div>
+</aside>
+
+<template id="t-claves-sob">
+  <p class="pn-kick">Sobrenatural</p>
+  <h3>Claves prácticas</h3>
+  <div class="pn-card acento"><h4>Ensayá tu nuevo yo antes de actuar</h4><p>Dedicá unos minutos a imaginar cómo pensás, sentís y decidís en situaciones que antes te hacían reaccionar.</p></div>
+  <div class="pn-card"><h4>Llevá la calma de la meditación a la rutina</h4><p>De nada sirve sentir calma en silencio si volvés a reaccionar igual al abrir el correo o hablar con alguien. Probá sostener esa postura y respiración en momentos cotidianos de tensión.</p></div>
+  <div class="pn-card"><h4>Usá la gratitud como punto de partida</h4><p>Sentir gratitud antes de ver el resultado final ayuda a salir de la carencia y tomar mejores decisiones.</p></div>
+</template>
 
 <div class="velo-m" id="veloM" hidden></div>
 <div class="velo" id="velo"></div>
@@ -430,7 +611,6 @@
 
   <h4>3. Preguntas profundas para estudiar el libro</h4>
   <ul><li>¿Qué tensiones físicas o estados de alerta arrastro de un tema a otro sin darme cuenta?</li><li>¿Qué cambia en mi forma de resolver cuando bajo la reactividad antes de actuar, en lugar de empujar a la fuerza?</li><li>¿Cómo puedo sostener un estado calmo y claro cuando salgo de la pausa y vuelvo a las decisiones o tareas del día?</li></ul>
-  <p><button class="btn-ej" id="abrirMedSob" aria-controls="medSob" aria-expanded="false">Meditaciones →</button></p>
 </aside>
 <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelT" aria-hidden="true">
   <button class="cerrar" id="cerrarPanel" aria-label="Cerrar panel"><span></span><span></span></button>
@@ -447,28 +627,16 @@
 
 
 
-<div class="modal amplio" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
-  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar">Cerrar ×</button>
+<div class="modal rm" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
+  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="legT">Su legado</h3>
-  <p>El legado de Joe Dispenza dentro de este recorrido de desarrollo personal, disciplina y finanzas se ubica en un punto muy claro: poner la autorregulación emocional, la atención consciente y el ensayo mental en el centro de la transformación cotidiana.</p>
-  <p>Dispenza deja un aporte centrado en cómo el cuerpo memoriza emociones y cómo reentrenar ese piloto automático desde adentro.</p>
-  <h4>1. Sus principales aportes (lo que queda como herramienta)</h4>
-  <ul>
-    <li><b>Popularizar la idea de que «la personalidad crea la realidad personal»:</b> Tradujo a un lenguaje accesible cómo nuestros pensamientos, emociones y reacciones repetidas construyen una identidad habitual que tiende a reproducir los mismos resultados si no la observamos.</li>
-    <li><b>Llevar la neuroplasticidad a la práctica diaria:</b> Más allá de hablar del cerebro como concepto, instaló la noción de que el cambio exige desaprender reacciones automáticas y ensayar deliberadamente nuevas respuestas antes de enfrentar los estímulos del día.</li>
-    <li><b>Integrar mente, cuerpo y emoción en la meditación:</b> A diferencia de enfoques puramente intelectuales o de afirmaciones repetidas mecánicamente, insistió en que una intención solo gana tracción cuando se acompaña de un estado emocional regulado (calma, gratitud, apertura) y se sostiene luego en movimiento.</li>
-    <li><b>Hacer puente entre divulgación científica, meditación y comunidad:</b> Logró que miles de personas sin formación previa en meditación incorporaran pausas diarias, trabajo respiratorio y autoobservación emocional como hábitos concretos.</li>
-  </ul>
-</div>
-
-<div class="modal amplio" id="medSob" role="dialog" aria-modal="true" aria-labelledby="medSobT" hidden>
-  <button class="cerrar-m" id="cerrarMedSob" aria-label="Cerrar">Cerrar ×</button>
-  <h3 id="medSobT">Meditaciones</h3>
-  <ul>
-    <li><a href="http://www.youtube.com/watch?v=9ZS27m3F97w" target="_blank" rel="noopener" style="color:var(--accent)">Meditación 15 Minutos Joe Dispenza | Basada en el Libro SOBRENATURAL</a> (Canal: El Código Jung · 17m 06s): Una guía breve enfocada en bajar el ritmo, trabajar con emociones como la gratitud y ensayar un estado interno distinto.</li>
-    <li><a href="http://www.youtube.com/watch?v=VVvzqJhyaf8" target="_blank" rel="noopener" style="color:var(--accent)">💛10 minutos para meditar | basada en el libro SOBRENATURAL | Técnica Joe Dispenza</a> (Canal: Maestros de la Creación · 13m 24s): Opción corta con música de fondo para hacer un reset rápido del estado mental y energético en el día.</li>
-    <li><a href="http://www.youtube.com/watch?v=_UFo5ABrduU" target="_blank" rel="noopener" style="color:var(--accent)">Eleva tu Energía con Joe Dispenza🧘‍♀️ Basada en el Libro SOBRENATURAL | 10 minutos</a> (Canal: El Enfoque Diario · 13m 19s): Guía breve pensada para soltar tensión del día y buscar coherencia entre calma interna y foco, ideal para la mañana o al cerrar la jornada.</li>
-  </ul>
+  <div class="grid">
+    <div class="tile ancho"><span class="chip">Qué deja</span><p>El legado de Joe Dispenza dentro de este recorrido de desarrollo personal, disciplina y finanzas se ubica en un punto muy claro: poner la autorregulación emocional, la atención consciente y el ensayo mental en el centro de la transformación cotidiana.</p><p>Dispenza deja un aporte centrado en cómo el cuerpo memoriza emociones y cómo reentrenar ese piloto automático desde adentro.</p></div>
+    <div class="tile"><span class="chip">Identidad</span><p><b>Popularizar la idea de que «la personalidad crea la realidad personal»:</b> Tradujo a un lenguaje accesible cómo nuestros pensamientos, emociones y reacciones repetidas construyen una identidad habitual que tiende a reproducir los mismos resultados si no la observamos.</p></div>
+    <div class="tile"><span class="chip">Neuroplasticidad</span><p><b>Llevar la neuroplasticidad a la práctica diaria:</b> Más allá de hablar del cerebro como concepto, instaló la noción de que el cambio exige desaprender reacciones automáticas y ensayar deliberadamente nuevas respuestas antes de enfrentar los estímulos del día.</p></div>
+    <div class="tile"><span class="chip">Mente, cuerpo y emoción</span><p><b>Integrar mente, cuerpo y emoción en la meditación:</b> A diferencia de enfoques puramente intelectuales o de afirmaciones repetidas mecánicamente, insistió en que una intención solo gana tracción cuando se acompaña de un estado emocional regulado (calma, gratitud, apertura) y se sostiene luego en movimiento.</p></div>
+    <div class="tile"><span class="chip">Divulgación</span><p><b>Hacer puente entre divulgación científica, meditación y comunidad:</b> Logró que miles de personas sin formación previa en meditación incorporaran pausas diarias, trabajo respiratorio y autoobservación emocional como hábitos concretos.</p></div>
+  </div>
 </div>
 
 <script>
@@ -483,7 +651,7 @@ $('abrirPilares').addEventListener('click', abrirPanel);
 $('cerrarPanel').addEventListener('click', cerrarPanel);
 $('abrirLegado').addEventListener('click', () => abrir('legado','abrirLegado','cerrarLeg'));
 $('cerrarLeg').addEventListener('click', () => cerrar('legado','abrirLegado'));
-veloM.addEventListener('click', () => { if (!$('legado').hidden) cerrar('legado','abrirLegado'); if (!medSob.hidden) cerrarMedSob(); });
+veloM.addEventListener('click', () => { if (!$('legado').hidden) cerrar('legado','abrirLegado'); });
 
 document.querySelectorAll('.col-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -493,6 +661,24 @@ document.querySelectorAll('.col-btn').forEach(btn => {
   });
 });
 
+const panelCTA = $('panelCTA'), ctaCont = $('ctaContenido');
+let ctaBtn = null;
+function abrirCTA(btn){
+  ctaCont.innerHTML = '';
+  ctaCont.appendChild($(btn.dataset.panel).content.cloneNode(true));
+  ctaBtn = btn;
+  panelCTA.classList.add('abierto'); velo.classList.add('abierto');
+  panelCTA.setAttribute('aria-hidden','false'); btn.setAttribute('aria-expanded','true');
+  $('cerrarCTA').focus();
+}
+function cerrarCTAp(){
+  panelCTA.classList.remove('abierto');
+  if (!panel.classList.contains('abierto')) velo.classList.remove('abierto');
+  panelCTA.setAttribute('aria-hidden','true');
+  if (ctaBtn) { ctaBtn.setAttribute('aria-expanded','false'); ctaBtn.focus(); }
+}
+document.querySelectorAll('[data-panel]').forEach(b => b.addEventListener('click', () => abrirCTA(b)));
+$('cerrarCTA').addEventListener('click', cerrarCTAp);
 const menuBtn = $('menuBtn'), menu = $('menu');
 menuBtn.addEventListener('click', () => {
   const abre = !menu.classList.contains('on');
@@ -502,8 +688,8 @@ menuBtn.addEventListener('click', () => {
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (menu.classList.contains('on')) { menu.classList.remove('on'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.focus(); }
-  else if (!medSob.hidden) cerrarMedSob();
+  if (panelCTA.classList.contains('abierto')) cerrarCTAp();
+  else if (menu.classList.contains('on')) { menu.classList.remove('on'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.focus(); }
   else if (!$('legado').hidden) cerrar('legado','abrirLegado');
   else if (pDeja.classList.contains('abierto')) cerrarDeja();
   else if (pPla.classList.contains('abierto')) cerrarPla();
@@ -516,7 +702,7 @@ function abrirDeja(){ pDeja.classList.add('abierto'); velo.classList.add('abiert
 function cerrarDeja(){ pDeja.classList.remove('abierto'); velo.classList.remove('abierto'); pDeja.setAttribute('aria-hidden','true'); $('abrirDeja').setAttribute('aria-expanded','false'); $('abrirDeja').focus(); }
 $('abrirDeja').addEventListener('click', abrirDeja);
 $('cerrarDeja').addEventListener('click', cerrarDeja);
-velo.addEventListener('click', () => { if (pDeja.classList.contains('abierto')) cerrarDeja(); else if (pPla.classList.contains('abierto')) cerrarPla(); else if (pSob.classList.contains('abierto')) cerrarSob(); else if (panel.classList.contains('abierto')) cerrarPanel(); });
+velo.addEventListener('click', () => { if (panelCTA.classList.contains('abierto')) cerrarCTAp(); else if (pDeja.classList.contains('abierto')) cerrarDeja(); else if (pPla.classList.contains('abierto')) cerrarPla(); else if (pSob.classList.contains('abierto')) cerrarSob(); else if (panel.classList.contains('abierto')) cerrarPanel(); });
 
 const pPla = $('panelPla');
 function abrirPla(){ pPla.classList.add('abierto'); velo.classList.add('abierto'); pPla.setAttribute('aria-hidden','false'); $('abrirPla').setAttribute('aria-expanded','true'); $('cerrarPla').focus(); }
@@ -530,10 +716,6 @@ function cerrarSob(){ pSob.classList.remove('abierto'); velo.classList.remove('a
 $('abrirSob').addEventListener('click', abrirSob);
 $('cerrarSob').addEventListener('click', cerrarSob);
 
-const medSob = $('medSob');
-$('abrirMedSob').addEventListener('click', () => { medSob.hidden = false; veloM.hidden = false; $('abrirMedSob').setAttribute('aria-expanded','true'); $('cerrarMedSob').focus(); });
-function cerrarMedSob(){ medSob.hidden = true; veloM.hidden = true; $('abrirMedSob').setAttribute('aria-expanded','false'); $('abrirMedSob').focus(); }
-$('cerrarMedSob').addEventListener('click', cerrarMedSob);
 </script>
 <script>
 (function(){
@@ -563,6 +745,16 @@ $('cerrarMedSob').addEventListener('click', cerrarMedSob);
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden]), #legado:not([hidden])') || ['panel','panelCTA','panelDeja','panelPla','panelSob'].some(id => document.getElementById(id).classList.contains('abierto'));
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>
