@@ -248,6 +248,56 @@
   .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
   .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
   .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Obras: contenido de cada columna */
+  .col-body .lead-col { font: italic 400 clamp(19px, 1.8vw, 22px)/1.4 var(--serif); color: var(--ink); margin: 0 0 22px; }
+  .col-body .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin: 14px 12px 0 0; padding: 14px 18px; border: 1px solid var(--accent); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .col-body .btn-ej:hover, .col-body .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  .col:nth-child(3) .col-body .lead-col { color: var(--bg); }
+  .col:nth-child(3) .col-body .btn-ej { color: var(--bg); border-color: var(--bg); }
+  .col:nth-child(3) .col-body .btn-ej:hover, .col:nth-child(3) .col-body .btn-ej:focus-visible { background: var(--bg); color: var(--accent); }
+  .hcards { display: grid; gap: 12px; margin: 0 0 8px; }
+  .hcard { border: 1px solid var(--line); background: #161616; padding: 18px 20px; display: grid; grid-template-columns: 52px 1fr; gap: 4px 14px; }
+  .hcard.acento { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .hcard .hn { font: 700 34px/1 var(--grotesk); color: var(--accent); letter-spacing: -0.03em; grid-row: span 2; }
+  .hcard.acento .hn { color: var(--bg); }
+  .hcard h5 { margin: 0; font: 700 18px/1.2 var(--grotesk); }
+  .hcard p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .col:nth-child(3) .hcard { background: #161616; border-color: var(--line); color: var(--ink); }
+  .col:nth-child(3) .hcard .hn { color: var(--accent); }
+  .col:nth-child(3) .hcard.acento { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .hcard.acento .hn { color: var(--bg); }
+
+  /* Preguntas profundas: banda verde antes del legado */
+  .pp-tracy { background: var(--accent); color: var(--bg); padding: 140px 6vw; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .pp-tracy .pp-kick { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 36px; }
+  .pp-tracy .pp-q { font: italic 400 clamp(40px, 5.6vw, 84px)/1.08 var(--serif); margin: 0; max-width: 20ch; }
+
+  /* Panel de contenido visual (CTA) */
+  #panelCTA { width: min(620px, 100%); padding: 36px 40px 56px; }
+  #panelCTA .pn-kick { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  #panelCTA .pn-kick:first-child { margin-top: 56px; }
+  #panelCTA h3 { margin: 18px 0 30px; }
+  #panelCTA .pn-lead { font: italic 400 clamp(19px, 1.8vw, 22px)/1.45 var(--serif); color: var(--ink); margin: 0 0 28px; }
+  #panelCTA .pn-kq, #panelCTA .pn-paso { display: grid; grid-template-columns: 64px 1fr; gap: 6px 18px; padding: 22px 0; border-top: 1px solid var(--line); align-items: start; }
+  #panelCTA .pn-paso .n { font: 700 40px/1 var(--grotesk); color: var(--accent); letter-spacing: -0.04em; }
+  #panelCTA .pn-paso h4 { font: 700 19px/1.25 var(--grotesk); margin: 4px 0 8px; }
+  #panelCTA .pn-paso p { margin: 0; font-size: 15px; line-height: 1.55; color: #cfccc4; }
+  #panelCTA .pn-card { background: #161616; border-top: 2px solid var(--accent); padding: 22px 24px 24px; margin: 0 0 14px; }
+  #panelCTA .pn-card.acento { background: var(--accent); color: var(--bg); border-top-color: var(--bg); }
+  #panelCTA .pn-card h4 { font: 700 clamp(20px, 2vw, 24px)/1.2 var(--grotesk); letter-spacing: -0.01em; margin: 0 0 12px; }
+  #panelCTA .pn-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #cfccc4; }
+  #panelCTA .pn-card.acento p { color: var(--bg); }
+  #panelCTA .abcde { display: grid; gap: 10px; margin-top: 16px; }
+  #panelCTA .abcde div { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; border-top: 1px solid var(--line); padding-top: 10px; }
+  #panelCTA .abcde b { font: 700 28px/1 var(--grotesk); color: var(--accent); }
+  #panelCTA .abcde span { font-size: 14.5px; line-height: 1.5; color: #cfccc4; }
+  #panelCTA .pn-ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+  #panelCTA .pn-ul li { font-size: 15px; line-height: 1.55; color: #cfccc4; padding-left: 16px; position: relative; }
+  #panelCTA .pn-ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--accent); }
+  #panelCTA .pn-ul b { color: var(--ink); }
+  @media (max-width: 560px) { #panelCTA { padding: 28px 22px 44px; } #panelCTA .pn-paso, #panelCTA .pn-kq { grid-template-columns: 44px 1fr; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -286,10 +336,10 @@
     <div>
       <h2>Origen</h2>
       <em>De Charlottetown a más de ochenta libros sobre productividad y éxito.</em>
-      <p><span class="mono">D</span> Nace el 5 de enero de 1944 en Charlottetown, Isla del Príncipe Eduardo, Canadá, y estudia en la Universidad de Alberta. <span class="mono">Fuente: Wikipedia.</span></p>
-      <p><span class="mono">D</span> Según la prensa, dejó la escuela antes de terminar sus estudios y trabajó en varios oficios hasta encontrar su lugar en ventas y gestión. <span class="mono">Fuente: medios que reportan su muerte.</span></p>
-      <p><span class="mono">D</span> Se le atribuyen más de ochenta libros, traducidos a varios idiomas. Sus títulos más conocidos son <i>¡Tráguese ese sapo!</i>, <i>Metas</i> y <i>¡Sin excusas!</i>. <span class="mono">Fuente: Wikipedia.</span></p>
-      <p><span class="mono">I</span> Sus libros convierten ideas amplias, como la motivación o el éxito, en hábitos y acciones concretas que se practican cada día.</p>
+      <p>Nace el 5 de enero de 1944 en Charlottetown, Isla del Príncipe Eduardo, Canadá, y estudia en la Universidad de Alberta.</p>
+      <p>Según la prensa, dejó la escuela antes de terminar sus estudios y trabajó en varios oficios hasta encontrar su lugar en ventas y gestión.</p>
+      <p>Se le atribuyen más de ochenta libros, traducidos a varios idiomas. Sus títulos más conocidos son <i>¡Tráguese ese sapo!</i>, <i>Metas</i> y <i>¡Sin excusas!</i>.</p>
+      <p>Sus libros convierten ideas amplias, como la motivación o el éxito, en hábitos y acciones concretas que se practican cada día.</p>
     </div>
   </section>
 
@@ -355,6 +405,8 @@
           <p>Método ABCDE para ordenar la lista diaria. Técnica del "salame" y del "queso suizo". Planificación nocturna de la lista del día siguiente.</p>
           <span class="et">Preguntas profundas</span>
           <p>¿Cuál es la única tarea que, si la hago de manera excelente hoy, tendrá el mayor impacto en mi carrera o vida?</p>
+          <button class="btn-ej" data-panel="t-ideas-1" aria-controls="panelCTA" aria-expanded="false">Ideas nucleares →</button>
+          <button class="btn-ej" data-panel="t-herr-1" aria-controls="panelCTA" aria-expanded="false">Herramientas prácticas →</button>
         </div>
       </article>
 
@@ -370,9 +422,15 @@
           <span class="et">Conceptos clave</span>
           <p>Mecanismo cibernético mental: una meta escrita activa tu sistema reticular para detectar oportunidades. Ley del control: te sientes bien contigo en la medida en que controlas tu vida. Teoría de las restricciones: el cuello de botella principal está en ti (80 %: habilidad, miedo o hábito) y el 20 % es externo.</p>
           <span class="et">Herramientas</span>
-          <p>El ejercicio de las 10 metas, cada mañana, en tiempo presente, en primera persona y con fecha límite. Sistema de 12 pasos:</p><ol class="pasos"><li>deseo ardiente</li><li>convicción</li><li>escribirlo</li><li>punto de partida</li><li>el porqué</li><li>fecha límite</li><li>obstáculos</li><li>conocimientos</li><li>personas clave</li><li>plan por prioridad</li><li>visualizar y perseverar</li></ol><p></p>
+          <div class="hcards">
+            <article class="hcard"><span class="hn">01</span><h5>El ejercicio de las 10 metas diarias</h5><p>Escribir cada mañana, en tiempo presente y primera persona, tus 10 metas principales a 12 meses sin mirar lo que escribiste el día anterior. Reprograma el enfoque inconsciente y depura las metas que importan de las que eran ruido.</p></article>
+            <article class="hcard acento"><span class="hn">02</span><h5>La varita mágica / los 5 años</h5><p>Imaginá tu vida ideal dentro de 5 años en cuatro áreas: ingresos y carrera, familia y vínculos, salud y energía, patrimonio neto. Después retrocedé hasta hoy para definir qué empezar o dejar de hacer ya mismo.</p></article>
+            <article class="hcard"><span class="hn">03</span><h5>La regla del 3%</h5><p>Revisar tus metas por escrito todos los días te ubica en el reducido porcentaje de personas que dirige activamente su rumbo en lugar de reaccionar a las circunstancias.</p></article>
+          </div>
           <span class="et">Preguntas profundas</span>
           <p>Si tuvieras una varita mágica y tu vida fuera perfecta en cinco años en finanzas, salud, familia y carrera, ¿cómo se vería exactamente?</p>
+          <button class="btn-ej" data-panel="t-ideas-2" aria-controls="panelCTA" aria-expanded="false">Ideas nucleares →</button>
+          <button class="btn-ej" data-panel="t-12-2" aria-controls="panelCTA" aria-expanded="false">Sistema práctico 12 pasos →</button>
         </div>
       </article>
 
@@ -387,10 +445,10 @@
           <p class="sub">No Excuses! · El poder de la autodisciplina</p>
           <span class="et">Conceptos clave</span>
           <p>Autodisciplina: la capacidad de hacer lo que debes hacer, cuando debes hacerlo, tengas ganas o no. El camino fácil hoy hace difícil el mañana; el difícil hoy hace fácil el mañana. Se aplica en tres pilares: carácter personal, negocios y finanzas, felicidad y relaciones.</p>
-          <span class="et">Herramientas</span>
-          <p>Regla de los 21 días: elige un hábito clave y mantenlo sin excepciones hasta automatizarlo. "Págate a ti mismo primero": separa un porcentaje fijo de cada ingreso. La Hora de Oro: los primeros 30 a 60 minutos de la mañana para estudiar tu campo.</p>
-          <span class="et">Preguntas profundas</span>
-          <p>¿Cuál es la excusa favorita que uso para justificar por qué aún no he alcanzado mi meta más importante?</p>
+          <p class="lead-col">Lo más valioso del libro se concentra en cómo eliminar la victimización, asumir responsabilidad total y volver predecible el crecimiento personal y profesional.</p>
+          <button class="btn-ej" data-panel="t-ideas-3" aria-controls="panelCTA" aria-expanded="false">Ideas nucleares →</button>
+          <button class="btn-ej" data-panel="t-dom-3" aria-controls="panelCTA" aria-expanded="false">Los 3 dominios →</button>
+          <button class="btn-ej" data-panel="t-reg-3" aria-controls="panelCTA" aria-expanded="false">Herramientas y reglas prácticas →</button>
         </div>
       </article>
 
@@ -432,24 +490,22 @@
       </section>
 
   <!-- 05 Legado -->
+  <section class="pp-tracy">
+    <div class="wrap">
+      <p class="pp-kick">Preguntas profundas · Metas</p>
+      <p class="pp-q">Si tuvieras una varita mágica y tu vida fuera perfecta en cinco años en finanzas, salud, familia y carrera, ¿cómo se vería exactamente?</p>
+    </div>
+  </section>
+
   <section class="legado">
     <div class="cap" style="padding:0 0 48px;grid-template-columns:1fr 3fr">
       <div class="n">05</div>
       <div><h2>Legado</h2></div>
     </div>
-    <div class="nombres">
-      <span>Brian</span>
-      <span class="serif">Tracy</span>
-    </div>
     <button class="lect-btn" id="abrirModal" aria-expanded="false" aria-controls="modal" style="margin-top:36px">
-      Lectura moderna <span class="etiqueta">Método ABCDE</span>
+      Productividad en hábitos <span class="etiqueta">Método ABCDE</span>
       <svg class="lect-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
     </button>
-    <div class="legado-notas">
-      <p><span class="mono">D</span> Murió el 12 de noviembre de 2026, a los 82 años. <span class="mono">Fuente: Wikipedia y medios que reportan la noticia.</span></p>
-      <p><span class="mono">D</span> Se le atribuyen más de ochenta libros. <span class="mono">Fuente: Wikipedia.</span></p>
-      <p><span class="mono">I</span> Su legado es práctico: convertir la productividad en hábitos que se practican cada día, no en una frase motivacional.</p>
-    </div>
   </section>
 
   <footer class="pie-firma">
@@ -510,6 +566,90 @@
     </div></details>
   </ol>
   </aside>
+
+<aside class="panel" id="panelCTA" role="dialog" aria-modal="true" aria-label="Contenido" aria-hidden="true">
+  <button class="cerrar" id="cerrarCTA" aria-label="Cerrar panel"><span></span><span></span></button>
+  <div id="ctaContenido"></div>
+</aside>
+
+<template id="t-ideas-1">
+  <p class="pn-kick">¡Tráguese ese sapo!</p>
+  <h3>Las ideas nucleares más valiosas del libro</h3>
+  <article class="pn-card"><h4>Claridad antes que velocidad</h4><p>Tracy sostiene que la postergación suele nacer de la ambigüedad. Cuando no sabés con exactitud qué resultado querés, por dónde empezar ni cuál es el siguiente paso concreto, tu mente busca distracciones o tareas cómodas de bajo impacto.</p></article>
+  <article class="pn-card acento"><h4>La regla del 80/20 aplicada a las tareas (Pareto)</h4><p>Aproximadamente el 20% de tus actividades genera el 80% de tu valor, impacto o resultados reales. El error común es hacer primero el 80% de tareas pequeñas o sencillas que apenas mueven el avance.</p></article>
+  <article class="pn-card"><h4>Consecuencia como criterio supremo de prioridad</h4><p>Para elegir qué «sapo» comerte primero, el libro propone mirar las consecuencias (potenciales o reales) de hacer o no hacer una tarea. Las actividades de mayor impacto futuro son las que merecen prioridad absoluta hoy.</p></article>
+  <article class="pn-card"><h4>El método ABCDE para ordenar el día</h4><p>Tracy propone clasificar cada ítem de tu lista antes de empezar.</p>
+    <div class="abcde">
+      <div><b>A</b><span>Lo que tenés que hacer sí o sí; tiene consecuencias serias si no se cumple (tu «sapo» principal, como A-1).</span></div>
+      <div><b>B</b><span>Lo que deberías hacer; tiene consecuencias leves o molestias menores.</span></div>
+      <div><b>C</b><span>Lo que sería lindo hacer, sin consecuencias reales si no se hace (tomar un café, revisar mensajes casuales).</span></div>
+      <div><b>D</b><span>Lo que podés delegar para liberar tu tiempo hacia las tareas A.</span></div>
+      <div><b>E</b><span>Lo que podés eliminar porque ya no aporta valor real.</span></div>
+    </div>
+  </article>
+</template>
+
+<template id="t-herr-1">
+  <p class="pn-kick">¡Tráguese ese sapo!</p>
+  <h3>Herramientas prácticas que deja el libro</h3>
+  <article class="pn-card acento"><h4>Tecnología de la rebanada y el queso suizo</h4><p>Ante un «sapo» enorme o intimidante (un proyecto complejo, una entrega pesada, una conversación pendiente), no esperes tener «ganas» ni un bloque libre gigantesco. Definí un paso mínimo concreto y ejecutalo durante un lapso acotado —o abrí «agujeros» en la tarea haciendo una micro-acción inmediata— para romper la inercia.</p></article>
+  <article class="pn-card"><h4>Desarrollar el «tirón» hacia las tareas clave</h4><p>Tracy habla de generar un sentido de urgencia interna por voluntad propia en lugar de esperar la presión de último minuto o una crisis externa.</p></article>
+  <article class="pn-card"><h4>Entrenar la autodisciplina como un músculo</h4><p>La procrastinación es un hábito automático de evasión del esfuerzo o la incomodidad; la disciplina diaria es el hábito opuesto que se fortalece cada vez que elegís la tarea A-1 antes de distraerte.</p></article>
+  <article class="pn-card"><h4>Preparar el terreno de antemano</h4><p>Definir la lista y el A-1 del día siguiente antes de cerrar la jornada reduce la fricción de arranque a la mañana siguiente.</p></article>
+</template>
+
+<template id="t-ideas-2">
+  <p class="pn-kick">Metas (Goals!)</p>
+  <h3>Las ideas nucleares más valiosas del libro</h3>
+  <article class="pn-card acento"><h4>La regla de los «Acres de Diamantes» y el potencial oculto</h4><p>Tracy sostiene que la mayoría de las personas vive operando a una fracción de su capacidad real porque nunca se sienta a definir con precisión qué quiere. Cuando fijás una meta clara y ambiciosa, activás tu sistema de activación reticular (el filtro mental que empieza a detectar oportunidades, ideas y recursos que antes pasaban desapercibidos).</p></article>
+  <article class="pn-card"><h4>Claridad, valores y congruencia</h4><p>Las metas solo generan impulso sostenible cuando están alineadas con tus valores centrales. Si perseguís un objetivo que contradice lo que realmente valorás, vas a experimentar autosabotaje, fricción o vacío al alcanzarlo.</p></article>
+  <article class="pn-card"><h4>La ley de causa y efecto aplicada al logro</h4><p>El éxito no es azar; es predecible. Si estudiás qué hacen las personas que ya lograron los resultados que buscás y aplicás las mismas causas de forma sistemática, tarde o temprano obtenés efectos equivalentes.</p></article>
+  <article class="pn-card"><h4>Identificar tu «factor limitante» (el cuello de botella)</h4><p>En todo objetivo existe una restricción crítica (una habilidad que falta, un hábito, un recurso, una creencia o una decisión pendiente) que determina la velocidad a la que avanzás. Encontrar y resolver ese único cuello de botella multiplica todo el resto del esfuerzo.</p></article>
+</template>
+
+<template id="t-12-2">
+  <p class="pn-kick">Metas (Goals!)</p>
+  <h3>El sistema práctico de 12 pasos para alcanzar cualquier meta</h3>
+  <p class="pn-lead">Tracy condensa todo el libro en una metodología secuencial que transforma un deseo en un proyecto tangible:</p>
+  <div class="pn-paso"><span class="n">01</span><div><h4>Desearlo con intensidad</h4><p>Tener una razón personal profunda (no una expectativa ajena).</p></div></div>
+  <div class="pn-paso"><span class="n">02</span><div><h4>Creer que es posible</h4><p>Fijar metas creíbles pero desafiantes, construyendo convicción con pequeños avances.</p></div></div>
+  <div class="pn-paso"><span class="n">03</span><div><h4>Escribirla con detalle</h4><p>Una meta no escrita es solo un deseo o fantasía; escribirla la vuelve concreta y medible.</p></div></div>
+  <div class="pn-paso"><span class="n">04</span><div><h4>Analizar tu punto de partida</h4><p>Medir con honestidad dónde estás hoy (números, habilidades, recursos) para trazar una ruta realista.</p></div></div>
+  <div class="pn-paso"><span class="n">05</span><div><h4>Definir por qué la querés</h4><p>Cuantos más motivos claros tengas, mayor será tu persistencia frente a obstáculos.</p></div></div>
+  <div class="pn-paso"><span class="n">06</span><div><h4>Fijar una fecha límite (y sub-plazos)</h4><p>La fecha activa el sentido de urgencia; si no se cumple, se ajusta la fecha, nunca la meta.</p></div></div>
+  <div class="pn-paso"><span class="n">07</span><div><h4>Identificar los obstáculos a superar</h4><p>Usar la regla del 80/20 para detectar el principal obstáculo interno o externo.</p></div></div>
+  <div class="pn-paso"><span class="n">08</span><div><h4>Definir qué conocimiento o habilidad adicional necesitás</h4><p>Convertir el aprendizaje específico en parte del plan.</p></div></div>
+  <div class="pn-paso"><span class="n">09</span><div><h4>Identificar a las personas cuya ayuda o cooperación necesitás</h4><p>Aplicar la ley de reciprocidad: pensar primero qué valor podés aportarles.</p></div></div>
+  <div class="pn-paso"><span class="n">10</span><div><h4>Hacer una lista completa de todo lo que hay que hacer</h4><p>Volcar cada acción necesaria sin filtrar todavía.</p></div></div>
+  <div class="pn-paso"><span class="n">11</span><div><h4>Organizar la lista en un plan (secuencia y prioridad)</h4><p>Ordenar qué va primero y qué es más importante (conectando directo con el método ABCDE de ¡Tráguese ese sapo!).</p></div></div>
+  <div class="pn-paso"><span class="n">12</span><div><h4>Tomar acción inmediata y hacer algo todos los días</h4><p>Mantener el impulso diario sin romper la cadena.</p></div></div>
+</template>
+
+<template id="t-ideas-3">
+  <p class="pn-kick">Sin excusas</p>
+  <h3>Las ideas nucleares más valiosas del libro</h3>
+  <article class="pn-card"><h4>La autodisciplina es el puente entre metas y logros</h4><p>Tracy define la autodisciplina como el autocontrol, el dominio propio y la capacidad de postergar la gratificación inmediata en favor de resultados mayores a largo plazo. Sin este músculo, las mejores estrategias o ideas quedan en buenas intenciones.</p></article>
+  <article class="pn-card acento"><h4>Eliminar «la isla de Algún Día» (Someday Isle)</h4><p>La mayoría de las personas vive postergando sus cambios importantes esperando el momento perfecto («algún día cuando tenga más tiempo, más dinero o menos estrés»). El libro plantea cortar de raíz las excusas —que son siempre autojustificaciones cómodas— y empezar hoy con los recursos disponibles.</p></article>
+  <article class="pn-card"><h4>La ley de la atracción de la disciplina y la autoestima</h4><p>Cada vez que ejercés autodisciplina (cumplís tu palabra con vos mismo, vencés la pereza o enfrentás una tarea difícil), sube tu respeto propio y tu autoestima. Por el contrario, cada vez que cedés a una excusa, debilitás tu confianza interna.</p></article>
+  <article class="pn-card"><h4>Responsabilidad radical (dejar de culpar al entorno)</h4><p>Tracy insiste en que mientras culpes a la economía, tu jefe, tu familia, tu pasado o la suerte por tu situación actual, cedés tu poder de cambio. Asumir el 100% de responsabilidad sobre tus elecciones y respuestas es el punto de partida de la libertad.</p></article>
+</template>
+
+<template id="t-dom-3">
+  <p class="pn-kick">Sin excusas</p>
+  <h3>Los 3 dominios donde el libro aplica la autodisciplina</h3>
+  <p class="pn-lead">Tracy divide el libro en tres áreas clave de entrenamiento cotidiano:</p>
+  <article class="pn-card"><h4>1. Autodisciplina y éxito personal</h4><ul class="pn-ul"><li><b>Carácter e integridad:</b> Hacer lo correcto incluso cuando nadie mira y sostener tus valores bajo presión.</li><li><b>Aprendizaje continuo y dominio del oficio:</b> Dedicar tiempo diario a estudiar tu campo (la regla de invertir en vos mismo) para ubicarte en el segmento superior de tu actividad.</li><li><b>Coraje frente al miedo:</b> No esperar a que desaparezca el miedo para actuar; actuar a pesar del miedo hasta que el hábito lo disuelva.</li></ul></article>
+  <article class="pn-card"><h4>2. Autodisciplina en los negocios, las ventas y las finanzas</h4><ul class="pn-ul"><li><b>Foco en el valor aportado y la solución de problemas:</b> En el trabajo y los emprendimientos, la disciplina consiste en enfocarse en lo que genera resultados reales para clientes y proyectos, evitando perder horas en actividad improductiva.</li><li><b>Disciplina financiera (pagarte a vos mismo primero):</b> Controlar los gastos impulsivos, vivir por debajo de tus posibilidades y sostener el ahorro y la inversión sistemática antes de gastar en lo superfluo (en sintonía con la regla 70/30 de Jim Rohn).</li></ul></article>
+  <article class="pn-card"><h4>3. Autodisciplina y calidad de vida</h4><ul class="pn-ul"><li><b>Salud, energía y descanso:</b> Cuidar el cuerpo, el sueño, la alimentación y el movimiento como activos estratégicos, no como algo secundario.</li><li><b>Paz mental y perdón:</b> Disciplina emocional para soltar rencores, dejar de quejarse y elegir conscientemente en qué pensamientos enfocás tu mente.</li><li><b>Presencia en las relaciones:</b> Reservar tiempo protegido y atención plena para la familia y los vínculos importantes, sin que el trabajo invada todo.</li></ul></article>
+</template>
+
+<template id="t-reg-3">
+  <p class="pn-kick">Sin excusas</p>
+  <h3>Herramientas y reglas prácticas</h3>
+  <article class="pn-card acento"><h4>La regla del 100% de responsabilidad</h4><p>Ante cualquier contratiempo, sustituir la queja por la pregunta: «¿Qué parte de esto depende de mí y qué acción concreta voy a tomar ahora mismo?».</p></article>
+  <article class="pn-card"><h4>Cortar la gratificación instantánea</h4><p>Entrenar pequeñas renuncias diarias (postergar una distracción, un gasto innecesario o una comodidad inmediata) para fortalecer la capacidad de sostener proyectos de largo aliento.</p></article>
+  <article class="pn-card"><h4>La fórmula del aprendizaje diario</h4><p>Leer o estudiar al menos una hora por día sobre tu disciplina principal; en pocos años ese hábito compuesto te convierte en un referente en tu área.</p></article>
+</template>
 
 <!-- Modal cuadrado: lectura moderna -->
 <div class="velo-m" id="veloM" hidden></div>
@@ -572,10 +712,33 @@
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('on')) { s(false); b.focus(); } });
   })();
 
+  // Paneles de contenido visual (CTA)
+  const panelCTA = document.getElementById('panelCTA');
+  const ctaCont = document.getElementById('ctaContenido');
+  let ctaBtn = null;
+  function abrirCTA(btn){
+    ctaCont.innerHTML = '';
+    ctaCont.appendChild(document.getElementById(btn.dataset.panel).content.cloneNode(true));
+    ctaBtn = btn;
+    panelCTA.classList.add('abierto'); velo.classList.add('abierto');
+    panelCTA.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true');
+    document.getElementById('cerrarCTA').focus();
+  }
+  function cerrarCTAp(){
+    panelCTA.classList.remove('abierto');
+    if (!panel.classList.contains('abierto')) velo.classList.remove('abierto');
+    panelCTA.setAttribute('aria-hidden', 'true');
+    if (ctaBtn) { ctaBtn.setAttribute('aria-expanded', 'false'); ctaBtn.focus(); }
+  }
+  document.querySelectorAll('[data-panel]').forEach(b => b.addEventListener('click', () => abrirCTA(b)));
+  document.getElementById('cerrarCTA').addEventListener('click', cerrarCTAp);
+  velo.addEventListener('click', () => { if (panelCTA.classList.contains('abierto')) cerrarCTAp(); });
+
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!modal.hidden) cerrarM();
     if (panel.classList.contains('abierto')) cerrarP();
+    if (panelCTA.classList.contains('abierto')) cerrarCTAp();
   });
 </script>
 <script>
@@ -606,6 +769,16 @@
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden])') || document.getElementById('panel').classList.contains('abierto') || document.getElementById('panelCTA').classList.contains('abierto');
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>
