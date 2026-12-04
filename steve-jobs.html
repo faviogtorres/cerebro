@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steve Jobs · Súper cerebro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e; --ink: #efede8; --muted: #8d887e; --line: #2a2926; --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
+  .cover-top { padding-right: 72px; }
+  .cover h1 { font: 700 clamp(90px, 21vw, 340px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; }
+  .retrato img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% center; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 10; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(480px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; float: right; }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel h4 { font: 700 19px/1.25 var(--grotesk); color: var(--accent); margin: 26px 0 10px; }
+  .panel ul { list-style: none; padding: 0; margin: 0 0 10px; }
+  .panel ul li { font-size: 15px; line-height: 1.6; color: #d4d1ca; padding: 14px 0; border-top: 1px solid var(--line); }
+  .panel ul li strong { color: var(--ink); }
+
+  /* Dicotomía */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; margin: 0; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; font-size: 16px; max-width: 42ch; }
+
+  .modal.amplio { aspect-ratio: auto; width: min(680px, 92vw); max-height: 86vh; }
+  .modal.amplio p { font-size: 14.5px; line-height: 1.6; color: #d4d1ca; margin: 0 0 10px; }
+  /* Clave */
+  .clave { padding: 96px 6vw; }
+  .clave h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 40px; }
+  .clave p { color: var(--muted); max-width: 60ch; }
+  /* Preguntas profundas: editorial */
+  .preg { padding: 96px 6vw; border-top: 1px solid var(--line); }
+  .preg h2 { font: italic 400 clamp(48px, 7vw, 104px)/0.98 var(--serif); margin: 0 0 56px; max-width: 14ch; }
+  .preg p { color: var(--muted); max-width: 60ch; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(480px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 11; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel p { font-size: 15px; line-height: 1.6; color: #d4d1ca; margin: 0 0 10px; }
+  .lista-obra { list-style: none; padding: 0; margin: 0 0 26px; }
+  .lista-obra li { font-size: 16px; line-height: 1.6; color: #d4d1ca; padding: 16px 0; border-top: 1px solid var(--line); }
+  .lista-obra li strong { color: var(--ink); }
+  .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--accent); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .btn-ej:hover, .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  /* Preguntas profundas: acordeón */
+  .preguntas { padding: 120px 6vw; border-top: 1px solid var(--line); }
+  .preguntas h2 { font: italic 400 clamp(48px, 7vw, 104px)/0.98 var(--serif); margin: 0 0 40px; max-width: 14ch; }
+  .preguntas .intro { font: italic 400 clamp(22px, 2.4vw, 30px)/1.35 var(--serif); max-width: 40ch; margin: 0 0 80px; color: var(--ink); }
+  .acc-preg { border-top: 1px solid var(--line); }
+  .acc-preg details { border-bottom: 1px solid var(--line); }
+  .acc-preg summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 80px 1fr 48px; align-items: center; padding: 34px 0; }
+  .acc-preg summary::-webkit-details-marker { display: none; }
+  .acc-preg summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .acc-preg .num { font: 500 12px/1 var(--mono); letter-spacing: .12em; color: var(--accent); }
+  .acc-preg .tit { font: 700 clamp(30px, 4.4vw, 60px)/1 var(--grotesk); letter-spacing: -0.03em; transition: color .25s ease; }
+  .acc-preg summary:hover .tit { color: var(--accent); }
+  .acc-preg .flecha { justify-self: end; font: 300 40px/1 var(--grotesk); transition: transform .4s cubic-bezier(.2, .7, .2, 1), color .25s ease; }
+  .acc-preg details[open] .flecha { transform: rotate(180deg); color: var(--accent); }
+  .acc-preg .cuerpo { padding: 0 0 56px 80px; }
+  .acc-preg .cuerpo h4 { font: italic 400 clamp(26px, 3vw, 40px)/1.15 var(--serif); color: var(--muted); margin: 0 0 36px; }
+  .acc-preg ul.pregs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .acc-preg ul.pregs li { border-top: 1px solid var(--line); padding: 28px 0 34px; }
+  .acc-preg .q { font: 500 clamp(18px, 1.8vw, 22px)/1.4 var(--grotesk); margin: 0 0 14px; color: var(--ink); }
+  .acc-preg .nota { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  @media (max-width: 860px) {
+    .acc-preg summary { grid-template-columns: 44px 1fr 32px; }
+    .acc-preg .cuerpo { padding-left: 0; }
+    .acc-preg ul.pregs { grid-template-columns: 1fr; }
+  }
+  /* Pilares conceptuales */
+  .pilares { padding: 120px 6vw; }
+  .pilares h2 { font: 700 clamp(48px, 8vw, 120px)/0.9 var(--grotesk); letter-spacing: -0.045em; margin: 0 0 80px; }
+  .pilares h2 span { color: var(--accent); }
+  .pilares-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .pilar { display: flex; flex-direction: column; gap: 18px; padding: 44px 36px 52px 0; border-bottom: 1px solid var(--line); min-height: 300px; }
+  .pilar:nth-child(3n+2), .pilar:nth-child(3n+3) { padding-left: 36px; border-left: 1px solid var(--line); }
+  .pilar .num { font: 500 12px/1 var(--mono); letter-spacing: .12em; color: var(--accent); }
+  .pilar h3 { font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .pilar p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .pilar.ancho { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2fr; gap: 48px; padding: 52px 0; border-left: 0; min-height: 0; }
+  .pilar.ancho .texto { display: flex; flex-direction: column; gap: 18px; }
+  ol.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; }
+  ol.pasos li { counter-increment: paso; position: relative; padding: 16px 0 16px 64px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.5; color: #d4d1ca; }
+  ol.pasos li:last-child { border-bottom: 1px solid var(--line); }
+  ol.pasos li::before { content: counter(paso, decimal-leading-zero); position: absolute; left: 0; top: 17px; font: 500 13px/1.6 var(--mono); color: var(--accent); }
+  ol.pasos li strong { color: var(--ink); font-weight: 700; }
+  @media (max-width: 860px) {
+    .pilares-grid { grid-template-columns: 1fr; }
+    .pilar, .pilar:nth-child(3n+2), .pilar:nth-child(3n+3) { padding-left: 0; border-left: 0; min-height: 0; }
+    .pilar.ancho { grid-template-columns: 1fr; gap: 24px; }
+  }
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col.caja-verde:not(.open) { background: var(--accent); }
+  .col.caja-verde:not(.open) .mono, .col.caja-verde:not(.open) .col-t, .col.caja-verde:not(.open) .col-plus { color: var(--bg); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+
+  /* Modales */
+  .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 20; }
+  .velo-m[hidden] { display: none; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Menú hamburguesa */
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  .menu-idx { display: inline-block; margin-top: 32px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 6px; }
+  .menu-idx:hover, .menu-idx:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 860px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .ml { grid-template-columns: 48px 1fr; row-gap: 8px; }
+    .ml .mest { grid-column: 2; justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .volver-inicio { position: fixed; top: 22px; left: 6vw; z-index: 45; height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #161616; color: var(--ink); text-decoration: none; font: 700 15px/1 var(--grotesk); letter-spacing: -0.01em; transition: border-color .25s ease; }
+  .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
+  @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
+  .isotipo { width: 22px; height: 22px; flex: none; color: var(--accent); display: inline-block; vertical-align: middle; }
+
+  /* Pie de firma (igual en todas las fichas y el home) */
+  footer.pie-firma { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; background: none; }
+  .pie-firma .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .pie-firma .corazon { color: var(--accent); }
+  .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .pie-firma .ig:hover { color: var(--accent); }
+
+  .modal[hidden] { display: none; }
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; z-index: 21; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .cuerpo ul { margin: 0; padding-left: 18px; }
+  .modal .cuerpo li { font-size: 15px; line-height: 1.5; color: #0e0e0e; margin-bottom: 8px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid { grid-template-columns: 1fr; } }
+  .panel ol { margin: 0 0 10px; padding-left: 22px; }
+  .panel ol li { font-size: 15px; line-height: 1.6; color: #d4d1ca; padding: 10px 0; border-top: 1px solid var(--line); }
+  .panel ol li strong { color: var(--ink); }
+  .panel h3 { margin-top: 64px; }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
+
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
+
+  .edit-mod { padding: 120px 0 96px; }
+  .edit-kick { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+  .edit-mod h2 { font: 700 clamp(44px, 6vw, 92px)/.98 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 28px; max-width: 14ch; }
+  .edit-lead { font: italic 400 clamp(22px, 2.4vw, 32px)/1.35 var(--serif); color: var(--ink); max-width: 36ch; margin: 0 0 72px; }
+  .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; border-top: 1px solid var(--line); padding-top: 36px; }
+  .edit-grid h3 { font: 700 clamp(22px, 2.2vw, 28px)/1.2 var(--grotesk); margin: 0 0 14px; }
+  .edit-grid p { margin: 0; font-size: 15.5px; line-height: 1.65; color: #d4d1ca; }
+  .edit-mod .ctas { margin-top: 48px; }
+  .panel.editorial { width: min(640px, 100%); padding: 56px 48px 72px; }
+  .panel.editorial { padding-top: 120px; }
+  .panel.editorial .cerrar { position: absolute; top: 92px; right: 40px; float: none; }
+  .panel.editorial h3 { font: 700 clamp(40px, 4.4vw, 58px)/1 var(--grotesk); letter-spacing: -0.03em; margin: 12px 0 28px; }
+  .panel.editorial .lead { font: italic 400 clamp(20px, 2vw, 24px)/1.4 var(--serif); color: var(--ink); margin: 0 0 28px; }
+  .panel.editorial h4 { font: 700 clamp(24px, 2.4vw, 30px)/1.15 var(--grotesk); color: var(--ink); margin: 48px 0 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .panel.editorial p { font-size: 15.5px; line-height: 1.65; color: #d4d1ca; }
+  .ed-list { list-style: none; padding: 0; margin: 0 0 8px; }
+  .ed-list li { position: relative; padding: 18px 0 18px 26px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.6; color: #d4d1ca; }
+  .ed-list li::before { content: ""; position: absolute; left: 0; top: 26px; width: 8px; height: 8px; background: var(--accent); }
+  .panel.editorial .ed-list li { padding: 18px 0 18px 26px; color: #d4d1ca; }
+  .ed-list li strong { display: block; color: var(--ink); font: 700 18px/1.3 var(--grotesk); margin-bottom: 8px; }
+  @media (max-width: 720px) { .edit-grid { grid-template-columns: 1fr; gap: 32px; } .panel.editorial { padding: 120px 24px 56px; } }
+  .panel.manifiesto { background: #0e0e0e; }
+  .manifiesto-texto { margin: 8px 0 0; padding: 0; border: 0; }
+  .manifiesto-texto p { font: italic 400 clamp(22px, 2.6vw, 30px)/1.35 var(--serif); color: var(--ink); margin: 0 0 22px; }
+  .manifiesto-texto footer { display: block; margin: 0; padding: 0; text-indent: 0; text-align: left; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .manifiesto-link { margin: 28px 0 0; font: 400 13px/1.4 var(--mono); }
+  .manifiesto-link a { color: var(--accent); word-break: break-all; }
+
+  /* Manifiesto: diseño visual */
+  .panel.manifiesto { background: #0e0e0e radial-gradient(circle at 1px 1px, rgba(152,224,191,.22) 1px, transparent 0) 0 0/22px 22px; }
+  .panel.manifiesto .manifiesto-texto { position: relative; margin-top: 12px; padding: 96px 0 0; }
+  .panel.manifiesto .manifiesto-texto::before { content: "\201C"; position: absolute; top: 0; left: -6px; font: italic 400 220px/1 var(--serif); color: var(--accent); opacity: .9; pointer-events: none; }
+  .panel.manifiesto .manifiesto-texto p { font: italic 400 clamp(24px, 2.9vw, 34px)/1.3 var(--serif); color: var(--ink); margin: 0 0 28px; }
+  .panel.manifiesto .manifiesto-texto footer { display: inline-block; margin-top: 8px; padding: 10px 16px; background: var(--accent); color: #0e0e0e; font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .panel.manifiesto .manifiesto-link { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+
+  /* Ideas centrales: lista numerada */
+  .ideas-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .idea { border-bottom: 1px solid var(--line); }
+  .idea-btn { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 64px 1fr 40px; align-items: center; padding: 30px 0; }
+  .idea-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  .idea-n { font: 500 15px/1 var(--mono); color: var(--accent); }
+  .idea-t { font: 700 clamp(26px, 3.6vw, 48px)/1.08 var(--grotesk); letter-spacing: -0.015em; color: var(--ink); transition: color .2s; }
+  .idea-plus { font: 300 34px/1 var(--grotesk); color: var(--ink); text-align: right; transition: transform .4s ease; }
+  .idea-btn:hover .idea-t, .idea-btn[aria-expanded="true"] .idea-t { color: var(--accent); }
+  .idea-btn[aria-expanded="true"] .idea-plus { transform: rotate(45deg); }
+  .idea-body { padding: 0 0 34px 64px; }
+  .idea-body[hidden] { display: none; }
+  .idea-body p { margin: 0; max-width: 52ch; font: italic 400 clamp(18px, 1.6vw, 22px)/1.5 var(--serif); color: var(--muted); }
+
+  /* Su historia: arco animado */
+  .historia { padding: 40px 0 96px; }
+  .arc { position: relative; width: 100%; aspect-ratio: 2 / 1; margin-top: 8px; }
+  .arc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .arc-base { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .arc-draw { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1); }
+  .arc.visto .arc-draw { stroke-dashoffset: 0; }
+  .tk { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .tk.maj { stroke: var(--ink); opacity: .8; stroke-width: 2; }
+  .arc-node { all: unset; cursor: pointer; position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .arc-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--bg); transition: all .4s ease; }
+  .arc-lab { font: 500 13px/1 var(--mono); letter-spacing: .06em; color: var(--muted); transition: color .3s; }
+  .arc-node:hover .arc-dot, .arc-node:focus-visible .arc-dot { border-color: var(--accent); }
+  .arc-node.on .arc-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 8px rgba(166,255,214,.15); transform: scale(1.2); }
+  .arc-node.on .arc-lab { color: var(--accent); }
+  .arc-c { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; pointer-events: none; }
+  .arc-y { display: block; font: italic 400 clamp(64px, 11vw, 150px)/1 var(--serif); color: var(--ink); }
+  .arc-n { display: block; margin-top: 14px; font: 700 clamp(20px, 2.4vw, 32px)/1.1 var(--grotesk); color: var(--accent); }
+  .arc-y.in, .arc-n.in { animation: arcIn .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes arcIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* Pixar: tres círculos */
+  .px-t { margin: 96px 0 40px; font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; color: var(--ink); }
+  .pxc-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .pxc { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pxc-num { font: 500 13px/1 var(--mono); color: var(--muted); margin-bottom: 14px; }
+  .pxc-circle { border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .pxc-circle h4 { margin: 10px 0 0; font: 700 clamp(18px, 1.9vw, 26px)/1.1 var(--grotesk); color: var(--ink); }
+  .pxc-y { font: italic 400 clamp(26px, 2.6vw, 36px)/1 var(--serif); color: var(--accent); }
+  .pxc1 .pxc-circle { width: 200px; height: 200px; border: 1px solid var(--muted); }
+  .pxc2 .pxc-circle { width: 250px; height: 250px; background: radial-gradient(circle at 50% 30%, #1f3a31 0%, #0e0e0e 75%); border: 1px solid rgba(166,255,214,.35); }
+  .pxc3 .pxc-circle { width: 300px; height: 300px; background: radial-gradient(circle at 50% 20%, rgba(166,255,214,.35) 0%, #0e0e0e 70%); border: 1px solid rgba(166,255,214,.5); }
+  .pxc-txt { margin: 26px 0 0; max-width: 30ch; font: italic 400 clamp(16px, 1.4vw, 19px)/1.5 var(--serif); color: var(--muted); }
+  @media (max-width: 760px) {
+    .pxc-row { flex-direction: column; align-items: center; gap: 48px; }
+    .pxc-circle { width: 220px !important; height: 220px !important; }
+    .pxc-txt { max-width: 36ch; }
+  }
+
+  /* Ajustes Su historia / Pixar */
+  .arc { max-width: 620px; margin: 0 auto 80px; aspect-ratio: 2 / 1; }
+  .pxc-row { margin-top: 24px; }
+  .arc-y { font-size: clamp(56px, 8vw, 104px); }
+  .arc-c { bottom: 2%; }
+  .arc-n { margin-top: 10px; }
+  .arc-lab { font-size: 12px; }
+  .pxc-circle { background: #121210; }
+  .pxc1 .pxc-circle { border-color: #8d887e; }
+  .pxc2 .pxc-circle, .pxc3 .pxc-circle { background: #121210; box-shadow: inset 0 0 0 1px rgba(166,255,214,.25), 0 0 40px rgba(166,255,214,.08); }
+  .pxc3 .pxc-circle { border: 0; }
+  .pxc2 .pxc-circle { border: 0; }
+  .pxc-circle h4 { font-size: clamp(19px, 2vw, 26px); }
+  .pxc-txt { font: 400 clamp(16px, 1.4vw, 18px)/1.6 var(--grotesk); font-style: normal; color: #d4d1ca; max-width: 32ch; }
+  .pxc-num { color: #d4d1ca; }
+
+  /* Respiro lateral y responsive (todas las fichas) */
+  .wrap { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); }
+  section > :not(.wrap):not(.cover) { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); box-sizing: border-box; }
+  @media (max-width: 760px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    summary > span:not(.mas) { min-width: 0; overflow-wrap: anywhere; }
+    summary .mas { flex: none; }
+  }
+</style>
+</head>
+<body>
+<a class="volver-inicio" href="index.html" aria-label="Astreon, volver al inicio"><svg class="isotipo" viewBox="0 0 300 260" aria-hidden="true" focusable="false"><path fill-rule="evenodd" fill="currentColor" d="M150 40 C110 20 60 40 58 90 C30 100 28 150 60 165 C58 200 100 228 140 220 L150 232 L160 220 C200 228 242 200 240 165 C272 150 270 100 242 90 C240 40 190 20 150 40 Z M150.0 64.0 L165.3 105.0 L209.0 106.8 L174.7 134.0 L186.4 176.2 L150.0 152.0 L113.6 176.2 L125.3 134.0 L91.0 106.8 L134.7 105.0 Z"/></svg>Astreon</a>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 13 mentores</p><ul class='menu-lista'><li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li><li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li><li><a class='ml hecho' href='munger.html'><span class='mn'>03</span><span class='mnom'>Charlie Munger</span></a></li><li><a class='ml hecho' href='buffett.html'><span class='mn'>04</span><span class='mnom'>Warren Buffett</span></a></li><li><a class='ml hecho' href='rohn.html'><span class='mn'>05</span><span class='mnom'>Jim Rohn</span></a></li><li><a class='ml hecho' href='katie.html'><span class='mn'>06</span><span class='mnom'>Byron Katie</span></a></li><li><a class='ml hecho' href='tracy.html'><span class='mn'>07</span><span class='mnom'>Brian Tracy</span></a></li><li><a class='ml inactiva actual' href='steve-jobs.html' aria-current='page'><span class='mn'>08</span><span class='mnom'>Steve Jobs</span></a></li><li><a class='ml hecho' href='robbins.html'><span class='mn'>09</span><span class='mnom'>Tony Robbins</span></a></li><li><a class='ml hecho' href='dispenza.html'><span class='mn'>10</span><span class='mnom'>Joe Dispenza</span></a></li><li><a class='ml hecho' href='brown.html'><span class='mn'>11</span><span class='mnom'>Brené Brown</span></a></li><li><a class='ml hecho' href='sinek.html'><span class='mn'>12</span><span class='mnom'>Simon Sinek</span></a></li><li><a class='ml hecho' href='ries.html'><span class='mn'>13</span><span class='mnom'>Eric Ries</span></a></li></ul></div></nav>
+
+<header class="cover">
+  <canvas class="retrato-puntos" data-src="img/steve-jobs-recorte.png" aria-hidden="true"></canvas>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Steve<br>Jobs
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/steve-jobs.png" alt="Steve Jobs sonriendo, con gafas redondas y barba corta, frente a un fondo oscuro con el logo de Apple.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="sub">«Mantente hambriento, mantente loco.»</p>
+    <p class="mono">Nacimiento: 24 de febrero de 1955, San Francisco, California, Estados Unidos · Muerte: 5 de octubre de 2011</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <em>Productos simples porque se pensaron hasta el último detalle.</em>
+        <p>Nacido en San Francisco y adoptado por Clara y Paul Jobs, creció en el Silicon Valley temprano. Abandonó el Reed College tras un semestre, pero siguió asistiendo a clases que le interesaban, entre ellas una de caligrafía que marcaría su obsesión por la tipografía y el diseño.</p>
+        <p>En 1976 fundó Apple junto a Steve Wozniak. Tras ser apartado de la empresa en 1985, creó NeXT y adquirió la división que daría origen a Pixar. En 1997 regresó a Apple y, en pocos años, lanzó el iMac, el iPod, la iTunes Store, el iPhone y el iPad.</p>
+        <p>Su método fue reducir el catálogo a lo esencial, controlar la experiencia de punta a punta (hardware, software y tienda) y exigir que cada detalle, incluso el que el usuario no ve, estuviera a la altura del resto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>La innovación es decir que no a <span>mil cosas.</span></p>
+  <button class="enlace" data-abre="panelInnovacion" aria-controls="panelInnovacion" aria-expanded="false" style="margin-top:14px">La innovación para Jobs <span aria-hidden="true">↗</span></button>
+</section>
+
+<section class="edit-mod">
+  <div class="wrap">
+    <p class="edit-kick">Tecnología y humanidades</p>
+    <h2>La intersección entre tecnología y humanidades</h2>
+    <p class="edit-lead">Una de las tesis más profundas de Jobs era que la innovación más transformadora ocurre en el cruce entre la ingeniería / la tecnología y las artes liberales / las humanidades.</p>
+    <div class="edit-grid">
+      <div>
+        <h3>La herramienta como extensión humana</h3>
+        <p>No veía la tecnología como un fin en sí mismo ni como un alarde técnico, sino como un medio para ampliar la capacidad humana de crear, pensar, comunicarse o resolver.</p>
+      </div>
+      <div>
+        <h3>Diseño como cómo funciona, no solo cómo se ve</h3>
+        <p>Solía marcar la diferencia entre design (el diseño como arquitectura integral, coherencia y experiencia) y styling (maquillar algo por fuera). Si el interior y la lógica de una obra están mal resueltos, el envoltorio no la salva.</p>
+      </div>
+    </div>
+    <div class="ctas"><button class="btn-ej" data-abre="panelCurva" aria-expanded="false" aria-controls="panelCurva">Curva de aprendizaje →</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cap" style="padding-bottom:0">
+    <div class="n">02</div>
+    <div>
+      <h2>Obras</h2>
+      <p>Biografía, discurso y presentación de producto.</p>
+    </div>
+  </div>
+  <div class="wrap obras">
+    <div class="acordeon" id="acordeon">
+      <article class="col open">
+        <button class="col-btn" aria-expanded="true" aria-controls="ob-1">
+          <span class="col-t">Lecciones de liderazgo</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-1">
+          <h4>Lecciones de liderazgo</h4>
+          <p>14 capítulos que resume las claves de su forma de dirigir y crear productos.</p>
+          <p>Una síntesis elaborada por Walter Isaacson a partir de su biografía de Steve Jobs y de un artículo publicado en Harvard Business Review. En él, Isaacson condensa los principios operativos, decisiones y tensiones de carácter que definieron el estilo de liderazgo de Jobs.</p>
+          <div class="ctas"><button class="btn-ej" data-abre="panelIdeas" aria-expanded="false" aria-controls="panelIdeas">Ideas clave del libro →</button> <button class="btn-ej" data-abre="panelCapitulos" aria-expanded="false" aria-controls="panelCapitulos">Capítulos claves →</button></div>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-2">
+          <span class="col-t">Discurso de Stanford</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-2" hidden>
+          <h4>Primera historia: "Conectar los puntos" (la intuición y el camino no lineal)</h4>
+          <p>Jobs relata que abandonó sus estudios formales tras seis meses porque sentía que no veía el valor de gastar los ahorros de sus padres en algo que no sabía qué quería hacer con su vida. Decidió quedarse como oyente en clases que le interesaban —como la de caligrafía en Reed College— sin ningún retorno práctico inmediato.</p>
+          <div class="ctas"><button class="btn-ej" data-abre="panelHistoria1" aria-expanded="false" aria-controls="panelHistoria1">Primera historia →</button> <button class="btn-ej" data-abre="panelHistoria2" aria-expanded="false" aria-controls="panelHistoria2">Segunda historia →</button> <button class="btn-ej" data-abre="panelHistoria3" aria-expanded="false" aria-controls="panelHistoria3">Tercera historia →</button></div>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-3">
+          <span class="col-t">El manifiesto y campaña Think Different</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-3" hidden>
+          <h4>celebró a quienes ven las cosas de otra manera y empujan a la humanidad hacia adelante.</h4>
+          <p>Presentado al regresar a Apple cuando la compañía atravesaba una crisis profunda, el texto celebraba a "los locos, los inadaptados, los rebeldes y los problemáticos" —figuras como Einstein, Picasso o Gandhi— que cambian el mundo por no aceptar los límites heredados.</p>
+          <p>Aunque la campaña quedó asociada de forma inseparable a Steve Jobs, fue el resultado de un trabajo colectivo con la agencia TBWA\Chiat\Day (liderada creativamente por nombres como Lee Clow, Rob Siltanen, Ken Segall y Craig Tanimoto)</p>
+          <div class="ctas"><button class="btn-ej" data-abre="panelManifiesto" aria-expanded="false" aria-controls="panelManifiesto">Manifiesto →</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="liderazgo-bloque">
+  <div class="cap" style="padding-bottom:48px">
+    <div class="n">03</div>
+    <div>
+      <h2>Ideas centrales</h2>
+      <em>Lo que Jobs repetía en productos, equipos y decisiones.</em>
+    </div>
+  </div>
+  <div class="wrap"><ol class="ideas-list">
+      <li class="idea">
+        <button class="idea-btn" aria-expanded="false" aria-controls="idea-1">
+          <span class="idea-n">01</span>
+          <span class="idea-t">Foco: decir que no</span>
+          <span class="idea-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="idea-body" id="idea-1" hidden><p>Elegir pocas cosas y hacerlas muy bien, aunque eso signifique cancelar proyectos valiosos.</p></div>
+      </li>
+      <li class="idea">
+        <button class="idea-btn" aria-expanded="false" aria-controls="idea-2">
+          <span class="idea-n">02</span>
+          <span class="idea-t">La experiencia antes que la especificación</span>
+          <span class="idea-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="idea-body" id="idea-2" hidden><p>Pensar primero cómo se siente usar el producto y después qué componentes lo hacen posible.</p></div>
+      </li>
+      <li class="idea">
+        <button class="idea-btn" aria-expanded="false" aria-controls="idea-3">
+          <span class="idea-n">03</span>
+          <span class="idea-t">Integrar hardware, software y servicio</span>
+          <span class="idea-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="idea-body" id="idea-3" hidden><p>Controlar las piezas que definen la experiencia del usuario en vez de depender de terceros.</p></div>
+      </li>
+      <li class="idea">
+        <button class="idea-btn" aria-expanded="false" aria-controls="idea-4">
+          <span class="idea-n">04</span>
+          <span class="idea-t">Reinventarse</span>
+          <span class="idea-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="idea-body" id="idea-4" hidden><p>Dejar atrás un éxito o una estructura cuando ya no sirve, como hizo al volver a Apple.</p></div>
+      </li>
+  </ol></div>
+</section>
+
+
+<section class="historia">
+  <div class="cap" style="padding-bottom:48px">
+    <div class="n">04</div>
+    <div>
+      <h2>Su historia, su pasión</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="arc" id="arc">
+      <svg class="arc-svg" viewBox="0 0 1000 500" aria-hidden="true">
+        <path class="arc-base" d="M0 500 A500 500 0 0 1 1000 500"/>
+        <path class="arc-draw" d="M0 500 A500 500 0 0 1 1000 500" pathLength="1"/>
+        <line class="tk maj" x1="45.0" y1="500.0" x2="0.0" y2="500.0"/><line class="tk" x1="19.8" y1="458.0" x2="1.9" y2="456.4"/><line class="tk" x1="25.3" y1="416.3" x2="7.6" y2="413.2"/><line class="tk" x1="34.4" y1="375.2" x2="17.0" y2="370.6"/><line class="tk" x1="47.1" y1="335.1" x2="30.2" y2="329.0"/><line class="tk" x1="63.2" y1="296.3" x2="46.8" y2="288.7"/><line class="tk maj" x1="106.0" y1="272.5" x2="67.0" y2="250.0"/><line class="tk" x1="105.2" y1="223.5" x2="90.4" y2="213.2"/><line class="tk" x1="130.8" y1="190.2" x2="117.0" y2="178.6"/><line class="tk" x1="159.2" y1="159.2" x2="146.4" y2="146.4"/><line class="tk" x1="190.2" y1="130.8" x2="178.6" y2="117.0"/><line class="tk" x1="223.5" y1="105.2" x2="213.2" y2="90.4"/><line class="tk maj" x1="272.5" y1="106.0" x2="250.0" y2="67.0"/><line class="tk" x1="296.3" y1="63.2" x2="288.7" y2="46.8"/><line class="tk" x1="335.1" y1="47.1" x2="329.0" y2="30.2"/><line class="tk" x1="375.2" y1="34.4" x2="370.6" y2="17.0"/><line class="tk" x1="416.3" y1="25.3" x2="413.2" y2="7.6"/><line class="tk" x1="458.0" y1="19.8" x2="456.4" y2="1.9"/><line class="tk maj" x1="500.0" y1="45.0" x2="500.0" y2="0.0"/><line class="tk" x1="542.0" y1="19.8" x2="543.6" y2="1.9"/><line class="tk" x1="583.7" y1="25.3" x2="586.8" y2="7.6"/><line class="tk" x1="624.8" y1="34.4" x2="629.4" y2="17.0"/><line class="tk" x1="664.9" y1="47.1" x2="671.0" y2="30.2"/><line class="tk" x1="703.7" y1="63.2" x2="711.3" y2="46.8"/><line class="tk maj" x1="727.5" y1="106.0" x2="750.0" y2="67.0"/><line class="tk" x1="776.5" y1="105.2" x2="786.8" y2="90.4"/><line class="tk" x1="809.8" y1="130.8" x2="821.4" y2="117.0"/><line class="tk" x1="840.8" y1="159.2" x2="853.6" y2="146.4"/><line class="tk" x1="869.2" y1="190.2" x2="883.0" y2="178.6"/><line class="tk" x1="894.8" y1="223.5" x2="909.6" y2="213.2"/><line class="tk maj" x1="894.0" y1="272.5" x2="933.0" y2="250.0"/><line class="tk" x1="936.8" y1="296.3" x2="953.2" y2="288.7"/><line class="tk" x1="952.9" y1="335.1" x2="969.8" y2="329.0"/><line class="tk" x1="965.6" y1="375.2" x2="983.0" y2="370.6"/><line class="tk" x1="974.7" y1="416.3" x2="992.4" y2="413.2"/><line class="tk" x1="980.2" y1="458.0" x2="998.1" y2="456.4"/><line class="tk maj" x1="955.0" y1="500.0" x2="1000.0" y2="500.0"/>
+      </svg>
+      <button class="arc-node on" style="left:0.00%;top:100.00%" data-i="0" aria-label="1976 Apple I"><span class="arc-dot"></span><span class="arc-lab">1976</span></button>
+        <button class="arc-node" style="left:6.70%;top:50.00%" data-i="1" aria-label="1984 Macintosh"><span class="arc-dot"></span><span class="arc-lab">1984</span></button>
+        <button class="arc-node" style="left:25.00%;top:13.40%" data-i="2" aria-label="1998 iMac"><span class="arc-dot"></span><span class="arc-lab">1998</span></button>
+        <button class="arc-node" style="left:50.00%;top:0.00%" data-i="3" aria-label="2001 iPod"><span class="arc-dot"></span><span class="arc-lab">2001</span></button>
+        <button class="arc-node" style="left:75.00%;top:13.40%" data-i="4" aria-label="2003 iTunes Store"><span class="arc-dot"></span><span class="arc-lab">2003</span></button>
+        <button class="arc-node" style="left:93.30%;top:50.00%" data-i="5" aria-label="2007 iPhone"><span class="arc-dot"></span><span class="arc-lab">2007</span></button>
+        <button class="arc-node" style="left:100.00%;top:100.00%" data-i="6" aria-label="2010 iPad"><span class="arc-dot"></span><span class="arc-lab">2010</span></button>
+        <div class="arc-c" aria-live="polite">
+        <span class="arc-y" id="arc-y">1976</span>
+        <span class="arc-n" id="arc-n">Apple I</span>
+      </div>
+    </div>
+
+    <ol class="pxc-row">
+      <li class="pxc pxc1">
+        <span class="pxc-num">01</span>
+        <div class="pxc-circle"><span class="pxc-y">1986</span><h4>Compra a Lucasfilm</h4></div>
+        <p class="pxc-txt">Jobs compró por unos 10 millones de dólares la división de gráficos por computadora de Lucasfilm. Esa división se convirtió en Pixar.</p>
+      </li>
+      <li class="pxc pxc2">
+        <span class="pxc-num">02</span>
+        <div class="pxc-circle"><span class="pxc-y">1995</span><h4>Toy Story</h4></div>
+        <p class="pxc-txt">Fue la primera película de animación completamente por computadora. Ese mismo año Pixar salió a bolsa.</p>
+      </li>
+      <li class="pxc pxc3">
+        <span class="pxc-num">03</span>
+        <div class="pxc-circle"><span class="pxc-y">2006</span><h4>Disney</h4></div>
+        <p class="pxc-txt">Disney compró Pixar por unos 7.400 millones de dólares en acciones. Jobs pasó a ser el mayor accionista individual de Disney y entró en su consejo.</p>
+      </li>
+    </ol>
+  </div>
+  <script>
+  (function(){
+    var data=[["1976","Apple I"],["1984","Macintosh"],["1998","iMac"],["2001","iPod"],["2003","iTunes Store"],["2007","iPhone"],["2010","iPad"]];
+    var arc=document.getElementById('arc'), nodes=arc.querySelectorAll('.arc-node');
+    var ty=document.getElementById('arc-y'), tn=document.getElementById('arc-n');
+    var cur=0, timer=null, manual=false;
+    function show(i){
+      cur=i;
+      nodes.forEach(function(n,k){ n.classList.toggle('on', k===i); });
+      [ty,tn].forEach(function(el){ el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); });
+      ty.textContent=data[i][0]; tn.textContent=data[i][1];
+    }
+    nodes.forEach(function(n){ n.addEventListener('click', function(){ manual=true; clearInterval(timer); show(+n.dataset.i); }); });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          arc.classList.add('visto');
+          if(!timer && !manual) timer=setInterval(function(){ show((cur+1)%data.length); }, 2600);
+        } else { clearInterval(timer); timer=null; }
+      });
+    },{threshold:.4});
+    io.observe(arc);
+  })();
+  </script>
+</section>
+
+<section>
+  <div class="wrap legado">
+    <div class="cap" style="padding:0 0 56px">
+      <div class="n">05</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Steve</span>
+      <button class="lect-btn" id="abrirLegado" aria-expanded="false" aria-controls="legado">Jobs<span class="etiqueta">Su legado</span></button>
+    </div>
+  </div>
+</section>
+
+<footer class="pie-firma">
+  <span class="mono firma">By Favio Torres con amor <span class="corazon" aria-hidden="true">♥</span> · <a class="ig" href="https://www.instagram.com/faviotorres.yuyay/" target="_blank" rel="noopener">Sígueme en Instagram</a></span>
+</footer>
+
+<div class="velo-m" id="veloM" hidden></div>
+<div class="velo" id="velo"></div>
+
+<aside class="panel editorial" id="panelInnovacion" role="dialog" aria-modal="true" aria-labelledby="panelInnovacionT" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">La innovación para Jobs</p>
+  <h3 id="panelInnovacionT">Innovación es decir "no" a mil cosas</h3>
+  <p class="lead">Jobs sostenía que la innovación no consiste en decir sí a todo lo que parece interesante o prometedor, sino en tener el criterio y el coraje de decir no a cientos de buenas ideas para proteger unas pocas que realmente importan.</p>
+  <ul class="ed-list">
+    <li><strong>El foco como renuncia real:</strong> Decir no no es un rechazo liviano; implica aceptar el costo de dejar ir caminos atractivos, ingresos inmediatos o funcionalidades que podrían gustar a un segmento, pero que diluyen la esencia del producto o proyecto.</li>
+    <li><strong>La trampa de la complejidad acumulativa:</strong> Muchos equipos innovan sumando capas sobre lo que ya existe por miedo a perder a alguien. Para Jobs, la complejidad suele ser un síntoma de falta de decisión y de coraje para depurar.</li>
+  </ul>
+  <h4>Conectar los puntos hacia atrás y crear desde la intuición</h4>
+  <p>Jobs desconfiaba de los estudios de mercado tradicionales cuando se trataba de invenciones disruptivas. Argumentaba que los clientes muchas veces no saben qué es posible hasta que lo ven resuelto de una manera distinta.</p>
+  <ul class="ed-list">
+    <li><strong>Intuición entrenada por experiencia diversa:</strong> Su célebre idea de "conectar los puntos" partía de acumular vivencias dispares —caligrafía, tipografía, electrónica, diseño industrial, estética oriental— sin que en el momento tuvieran un plan único. Con el tiempo, esas piezas se combinan para resolver un problema con una elegancia que nadie había imaginado.</li>
+    <li><strong>El gusto como criterio de selección:</strong> Para Jobs, el "buen gusto" no era un capricho estético ni un adorno superficial; era la capacidad de haber estado en contacto con las mejores creaciones humanas y distinguir lo esencial de lo accesorio.</li>
+  </ul>
+</aside>
+<aside class="panel editorial" id="panelCurva" role="dialog" aria-modal="true" aria-labelledby="panelCurvaT" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">Curva de aprendizaje</p>
+  <h3 id="panelCurvaT">End-to-end, obsesión por los detalles y la "curva de aprendizaje"</h3>
+  <p class="lead">Jobs creía que para innovar de verdad hay que controlar la experiencia completa o, al menos, la coherencia total entre la visión y su realización material.</p>
+  <ul class="ed-list">
+    <li><strong>Cuidar lo que casi nadie ve:</strong> Exigía calidad incluso en partes ocultas —como el interior de una carcasa o un detalle de interfaz— bajo la convicción de que el rigor en lo invisible define el estándar de toda la obra.</li>
+    <li><strong>El "campo de distorsión de la realidad" y la fricción creativa:</strong> Su exigencia extrema empujaba a equipos a superar límites que daban por imposibles, aunque también generaba alta tensión, choques y momentos de caída. Cuando las cosas fallaban o tocaba rehacer un rumbo, la capacidad de volver al núcleo y reconstruir desde cero resultaba decisiva.</li>
+  </ul>
+</aside>
+<aside class="panel editorial" id="panelIdeas" role="dialog" aria-modal="true" aria-labelledby="panelIdeasT" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">Lecciones de liderazgo</p>
+  <h3 id="panelIdeasT">Ideas clave del libro</h3>
+  <ul class="ed-list">
+      <li><strong>Enfoque radical:</strong> Recortar proyectos para concentrarse en lo esencial, como hizo al volver a Apple en 1997.</li>
+      <li><strong>Simplificación:</strong> Buscar la claridad y el minimalismo en lo que se construye.</li>
+      <li><strong>Control de la experiencia:</strong> Hacerse cargo de todo el proceso para que el resultado final sea coherente.</li>
+      <li><strong>Exigencia y talento:</strong> Rodearse de gente capaz y empujar los límites con un estilo intenso y perfeccionista.</li>
+  </ul>
+</aside>
+<aside class="panel editorial" id="panelCapitulos" role="dialog" aria-modal="true" aria-labelledby="panelCapitulosT" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">Lecciones de liderazgo · 14 capítulos</p>
+  <h3 id="panelCapitulosT">Capítulos claves</h3>
+  <p class="lead">La edición breve Steve Jobs. Lecciones de liderazgo (de Walter Isaacson) está organizada en 14 capítulos que destilan las prácticas y tensiones clave de Jobs a partir de su biografía. Aquí tenés el resumen de los 14 capítulos conectado con tu Sistema Operativo:</p>
+  <ul class="ed-list">
+      <li><strong>1. Enfócate:</strong> Recortar lo accesorio para concentrar energía y talento en unas pocas prioridades decisivas (definir qué no hacer es clave para sostener el rumbo).</li>
+      <li><strong>2. Sé menos corporativo:</strong> Mantener la agilidad, el lenguaje directo y la cercanía a la creación real en vez de burocratizar procesos o esconderse tras protocolos rígidos.</li>
+      <li><strong>3. Salta adelante:</strong> Cuando vas atrás o cambia el paradigma, reinventar la propuesta desde cero ("salto de rana") en lugar de limitarte a parchar lo existente.</li>
+      <li><strong>4. Crea experiencias, no solo productos:</strong> Diseñar el recorrido completo, el contexto y la emoción de uso, no apenas la lista de especificaciones o funciones técnicas.</li>
+      <li><strong>5. Aprende de los pares:</strong> Observar referentes, competidores y creadores para detectar puntos ciegos, elevar el estándar y absorber buenas ideas sin perder identidad propia.</li>
+      <li><strong>6. Haz lo que amas:</strong> Conectar la ejecución cotidiana con una convicción profunda para sostener el esfuerzo y la paciencia a lo largo de los años (en diálogo directo con el POR QUÉ y la Causa Justa de Sinek).</li>
+      <li><strong>7. Pon un "diente" en el universo:</strong> Impulsar obras con ambición transformadora y sentido de trascendencia, evitando conformarte con lo incremental o lo cómodo.</li>
+      <li><strong>8. Trabaja en tu oficio:</strong> Tratar el diseño, la creación y la ejecución como un arte que se perfecciona con práctica, criterio y exigencia en los detalles.</li>
+      <li><strong>9. Vende sueños, no productos:</strong> Comunicar el sentido, la visión y la transformación que habilita una idea antes que limitarse a enumerar características (QUÉ).</li>
+      <li><strong>10. Conecta los puntos:</strong> Cruzar experiencias vitales, disciplinas distintas (como humanidades y tecnología) y aprendizajes previos para generar síntesis originales.</li>
+      <li><strong>11. Prepárate para el cambio:</strong> Mantener la flexibilidad para pivotar, rediseñar o reempezar cuando cambia el escenario, sin aferrarse por orgullo a una forma vieja de hacer las cosas.</li>
+      <li><strong>12. Aprende a decir "no":</strong> Proteger el foco y los recursos rechazando propuestas atractivas pero secundarias que diluyen la esencia.</li>
+      <li><strong>13. Mantente hambriento, mantente alocado:</strong> Conservar la curiosidad insaciable, el inconformismo constructivo y la apertura a mirar fuera de los límites convencionales.</li>
+      <li><strong>14. Usa la conversación cara a cara:</strong> Priorizar el diálogo directo, franco y presencial para resolver ambigüedades, alinear criterios y construir confianza real.</li>
+  </ul>
+</aside>
+<aside class="panel editorial" id="panelHistoria1" role="dialog" aria-modal="true" aria-labelledby="panelHistoria1T" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">Discurso de Stanford</p>
+  <h3 id="panelHistoria1T">Primera historia: "Conectar los puntos" (la intuición y el camino no lineal)</h3>
+  <p class="lead">Jobs relata que abandonó sus estudios formales tras seis meses porque sentía que no veía el valor de gastar los ahorros de sus padres en algo que no sabía qué quería hacer con su vida. Decidió quedarse como oyente en clases que le interesaban —como la de caligrafía en Reed College— sin ningún retorno práctico inmediato.</p>
+  <ul class="ed-list">
+    <li><strong>Tesis central:</strong> No podés conectar los puntos mirando hacia adelante; solo podés conectarlos mirando hacia atrás. Tenés que confiar en que los puntos se unirán de algún modo en el futuro.</li>
+    <li><strong>Qué exige:</strong> Confiar en algo —tu instinto, destino, vida, karma o lo que sea— para no perder el rumbo cuando el camino no está trazado.</li>
+  </ul>
+</aside>
+<aside class="panel editorial" id="panelHistoria2" role="dialog" aria-modal="true" aria-labelledby="panelHistoria2T" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">Discurso de Stanford</p>
+  <h3 id="panelHistoria2T">Segunda historia: "Amor y pérdida" (caída, reinvención y fidelidad al núcleo)</h3>
+  <p class="lead">Jobs cuenta cómo cofundó Apple a los 20 años, cómo creció hasta convertirse en una empresa de 2.000 millones de dólares y 4.000 empleados, y cómo a los 30 fue despedido de la compañía que había creado. La humillación pública lo llevó a pensar que había fracasado, pero luego descubrió que seguía amando lo que hacía.</p>
+  <ul class="ed-list">
+    <li><strong>Tesis central:</strong> El peso de tener éxito fue reemplazado por la ligereza de volver a ser un principiante, menos seguro de todo. Fue uno de los periodos más creativos de su vida (nacieron NeXT y Pixar, y conoció a Laurene).</li>
+    <li><strong>Qué exige:</strong> No soltar lo que amás hacer cuando el entorno te rechaza o el plan original se quiebra. A veces ser despedido o caer es el fundamento necesario para reconstruir con mayor autenticidad.</li>
+    <li><strong>Conexión con tu Sistema Operativo:</strong> Dialoga directo con Brené Brown (Más fuerte que nunca y Atreverse a lo grande): atravesar la vergüenza de una caída, honrar lo que duele y reconstruir desde el núcleo sin perder la vulnerabilidad ni el coraje.</li>
+  </ul>
+</aside>
+<aside class="panel editorial" id="panelHistoria3" role="dialog" aria-modal="true" aria-labelledby="panelHistoria3T" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">Discurso de Stanford</p>
+  <h3 id="panelHistoria3T">Tercera historia: "La muerte" (finitud, filtro de prioridades y autenticidad)</h3>
+  <p class="lead">A los 17 años leyó una frase que adaptó como pregunta diaria: "Si hoy fuera el último día de mi vida, ¿querría hacer lo que voy a hacer hoy?". Cuando la respuesta era "no" demasiados días seguidos, sabía que tenía que cambiar algo. Años después, un diagnóstico de cáncer de páncreas (en 2004, aunque un subtipo tratable tras cirugía) volvió tangible esa finitud.</p>
+  <ul class="ed-list">
+    <li><strong>Tesis central:</strong> Recordar que vas a morir es la herramienta más importante para evitar la trampa de pensar que tenés algo que perder. Ya estás desnudo; no hay razón para no seguir tu corazón.</li>
+    <li><strong>Qué exige:</strong> No dejar que el ruido de las opiniones de otros ahogue tu propia voz interior, y tener el coraje de seguir tu intuición y tu corazón.</li>
+  </ul>
+</aside>
+<aside class="panel editorial manifiesto" id="panelManifiesto" role="dialog" aria-modal="true" aria-label="El manifiesto y campaña Think Different" aria-hidden="true">
+  <button class="cerrar">Cerrar</button>
+  <p class="edit-kick">El manifiesto y campaña Think Different</p>
+  <blockquote class="manifiesto-texto">
+    <p>Brindemos por los locos, los inadaptados, los rebeldes, los problemáticos, los que no encajan... los que ven las cosas de forma diferente; no les gustan las reglas... Puedes citarlos, discrepar con ellos, glorificarlos o vilipendiarlos, pero lo único que no puedes hacer es ignorarlos, porque cambian las cosas... impulsan a la humanidad hacia adelante, y aunque algunos los vean como locos, nosotros vemos genios, porque los que están lo suficientemente locos como para pensar que pueden cambiar el mundo, son los que lo hacen.</p>
+    <footer>— Steve Jobs, 1997</footer>
+  </blockquote>
+  <p class="manifiesto-link"><a href="https://www.youtube.com/watch?v=GEPhLqwKo6g" target="_blank" rel="noopener">https://www.youtube.com/watch?v=GEPhLqwKo6g</a></p>
+</aside>
+<div class="modal" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
+  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="legT">Su legado</h3>
+  <div class="grid">
+    <div class="tile ancho">
+      <p>El legado de Steve Jobs está en haber demostrado que la tecnología puede ser sencilla, bella y humana, y que una empresa puede sostener esa visión sin perder el rumbo.</p>
+    </div>
+    <div class="tile"><span class="chip">Diseño como decisión de negocio</span><div class="cuerpo"><ul>
+      <li><b>Producto completo:</b> Integró hardware, software y tienda en una misma experiencia.</li>
+      <li><b>Menos, pero mejor:</b> Redujo catálogos para concentrar recursos en lo esencial.</li>
+    </ul></div></div>
+    <div class="tile"><span class="chip">Liderazgo y foco</span><div class="cuerpo"><ul>
+      <li><b>Exigencia con los detalles:</b> Elevó el estándar de los equipos con revisiones constantes.</li>
+      <li><b>Reinvención:</b> Mostró que se puede volver a empezar desde una posición difícil.</li>
+    </ul></div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const velo = $('velo'), veloM = $('veloM');
+function abrirLeg(){ $('legado').hidden = false; veloM.hidden = false; $('abrirLegado').setAttribute('aria-expanded','true'); $('cerrarLeg').focus(); }
+function cerrarLeg(){ $('legado').hidden = true; veloM.hidden = true; $('abrirLegado').setAttribute('aria-expanded','false'); $('abrirLegado').focus(); }
+$('abrirLegado').addEventListener('click', abrirLeg);
+$('cerrarLeg').addEventListener('click', cerrarLeg);
+veloM.addEventListener('click', () => { if (!$('legado').hidden) cerrarLeg(); });
+
+function abrirP(p, btn){ cerrarTodosP(); p.classList.add('abierto'); velo.classList.add('abierto'); p.setAttribute('aria-hidden','false'); if (btn) { btn.setAttribute('aria-expanded','true'); p._btn = btn; } p.querySelector('.cerrar').focus(); }
+function cerrarP(p){ p.classList.remove('abierto'); p.setAttribute('aria-hidden','true'); velo.classList.remove('abierto'); if (p._btn) { p._btn.setAttribute('aria-expanded','false'); p._btn.focus(); p._btn = null; } }
+function cerrarTodosP(){ document.querySelectorAll('.panel.abierto').forEach(cerrarP); }
+document.querySelectorAll('[data-abre]').forEach(b => b.addEventListener('click', () => abrirP($(b.dataset.abre), b)));
+document.querySelectorAll('.panel .cerrar').forEach(c => c.addEventListener('click', () => cerrarP(c.closest('.panel'))));
+velo.addEventListener('click', cerrarTodosP);
+
+document.querySelectorAll('.col-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const col = btn.parentElement, body = col.querySelector('.col-body'), abre = !col.classList.contains('open');
+    document.querySelectorAll('.col').forEach(c => { c.classList.remove('open'); c.querySelector('.col-btn').setAttribute('aria-expanded','false'); const b = c.querySelector('.col-body'); if (b) b.hidden = true; });
+    if (abre) { col.classList.add('open'); btn.setAttribute('aria-expanded','true'); body.hidden = false; }
+  });
+});
+
+const menuBtn = $('menuBtn'), menu = $('menu');
+menuBtn.addEventListener('click', () => {
+  const abre = !menu.classList.contains('on');
+  menu.classList.toggle('on', abre);
+  menu.setAttribute('aria-hidden', String(!abre));
+  menuBtn.setAttribute('aria-expanded', String(abre));
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (menu.classList.contains('on')) { menu.classList.remove('on'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.focus(); }
+  else if (!$('legado').hidden) cerrarLeg();
+  else cerrarTodosP();
+});
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden])') || !!document.querySelector('.panel.abierto');
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.idea-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var abierta = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.idea-btn').forEach(function(b){
+        b.setAttribute('aria-expanded','false');
+        document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+      });
+      if(!abierta){
+        btn.setAttribute('aria-expanded','true');
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
