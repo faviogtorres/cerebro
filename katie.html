@@ -84,7 +84,7 @@
   .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
   .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
   .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
-  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
   .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
   .col.open .col-plus { transform: rotate(45deg); }
   .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
@@ -251,6 +251,39 @@
   .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
   .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
   .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Obras: contenido de cada columna */
+  .col-body .lead-col { font: italic 400 clamp(19px, 1.8vw, 22px)/1.4 var(--serif); color: var(--ink); margin: 0 0 22px; }
+  .col-body .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin: 14px 12px 0 0; padding: 14px 18px; border: 1px solid var(--accent); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .col-body .btn-ej:hover, .col-body .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  .col:nth-child(3) .col-body .lead-col { color: var(--bg); }
+  .col:nth-child(3) .col-body .btn-ej { color: var(--bg); border-color: var(--bg); }
+  .col:nth-child(3) .col-body .btn-ej:hover, .col:nth-child(3) .col-body .btn-ej:focus-visible { background: var(--bg); color: var(--accent); }
+
+  /* Panel derecho con contenido visual */
+  .panel { width: min(620px, 100%); padding: 36px 40px 56px; }
+  .panel .pn-kick { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .panel .pn-kick:first-child { margin-top: 56px; }
+  .panel h3 { margin-top: 18px; margin-bottom: 30px; }
+  .panel .pn-lead { font: italic 400 clamp(19px, 1.8vw, 22px)/1.45 var(--serif); color: var(--ink); margin: 0 0 28px; }
+  .panel .pn-kq { display: grid; grid-template-columns: 64px 1fr; gap: 6px 18px; padding: 22px 0; border-top: 1px solid var(--line); align-items: start; }
+  .panel .pn-kq .n { font: 700 56px/0.9 var(--grotesk); color: var(--accent); letter-spacing: -0.04em; grid-row: span 2; }
+  .panel .pn-kq .q { font: italic 400 clamp(22px, 2.2vw, 26px)/1.25 var(--serif); }
+  .panel .pn-kq .nota { grid-column: 2; margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .panel .pn-inv { display: grid; gap: 12px; margin-top: 18px; }
+  .panel .pn-inv article { border: 1px solid var(--line); background: #161616; padding: 22px 24px; }
+  .panel .pn-inv article.ac { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .panel .pn-inv h4 { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+  .panel .pn-inv article.ac h4 { color: var(--bg); }
+  .panel .pn-inv p { margin: 0 0 8px; font: italic 400 clamp(18px, 1.7vw, 21px)/1.35 var(--serif); }
+  .panel .pn-card { position: relative; background: #161616; border-top: 2px solid var(--accent); padding: 22px 24px 24px; margin: 0 0 14px; }
+  .panel .pn-card.acento { background: var(--accent); color: var(--bg); border-top-color: var(--bg); }
+  .panel .pn-card h4 { font: 700 clamp(20px, 2vw, 24px)/1.2 var(--grotesk); letter-spacing: -0.01em; margin: 0 0 12px; }
+  .panel .pn-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #cfccc4; }
+  .panel .pn-card.acento p { color: var(--bg); }
+  @media (max-width: 560px) { .panel { padding: 28px 22px 44px; } .panel .pn-kq { grid-template-columns: 44px 1fr; } .panel .pn-kq .n { font-size: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -299,8 +332,7 @@
 
 <section class="frase">
   <p>El sufrimiento nace de <span>creer un pensamiento,</span> no de la realidad.</p>
-  <p class="mono" style="margin-top:28px">Idea central de The Work · (verificar cita exacta)</p>
-  <button class="enlace" id="abrirPreguntas" aria-controls="panel" aria-expanded="false" style="margin-top:14px">Ficha de las cuatro preguntas <span class="flecha" aria-hidden="true">↗</span></button>
+  <button class="enlace" data-panel="t-cuatro" aria-controls="panel" aria-expanded="false" style="margin-top:14px">Las 4 preguntas y las inversiones <span class="flecha" aria-hidden="true">↗</span></button>
 </section>
 
 <section>
@@ -338,7 +370,6 @@
       </dl>
     </div>
   </div>
-  <div class="wrap"><p class="mono" style="padding-bottom:96px">Método The Work · (estructura) · (aplicación)</p></div>
 </section>
 
 <section>
@@ -363,12 +394,15 @@
         </button>
         <div class="col-body" id="ob-lwi" hidden>
           <h4>Loving What Is</h4>
-          <p>Libro de 2002 que explica el método The Work con su propia historia de despertar.</p>
+          <p class="lead-col">Es la obra fundacional de Byron Katie, donde despliega The Work (El Trabajo) no como una teoría abstracta, sino a través de indagaciones reales con personas atravesando crisis de pareja, dinero, salud, culpa y miedo.</p>
+          <p class="lead-col">Lo más valioso del libro se concentra en cómo transforma tu relación con el estrés, el juicio y la aceptación.</p>
           <dl>
             <div><dt>Qué es</dt><dd>Su obra más conocida. Relata el despertar de 1986 y presenta The Work como un proceso de cuatro preguntas y un giro.</dd></div>
             <div><dt>Qué contiene</dt><dd>Ejemplos de indagación con personas reales, que muestran cómo se aplica el método a conflictos cotidianos.</dd></div>
             <div><dt>Cómo leerlo</dt><dd>Lee un caso al día y escribe el pensamiento que más te movió. Luego aplica una de las preguntas.</dd></div>
           </dl>
+          <button class="btn-ej" data-panel="t-ideas-1" aria-controls="panel" aria-expanded="false">Ideas nucleares →</button>
+          <button class="btn-ej" data-panel="t-lec-1" aria-controls="panel" aria-expanded="false">Las lecciones prácticas →</button>
         </div>
       </article>
       <article class="col">
@@ -379,12 +413,15 @@
         </button>
         <div class="col-body" id="ob-inyl" hidden>
           <h4>I Need Your Love—Is That True?</h4>
-          <p>Libro dedicado a cuestionar las creencias sobre el amor y la dependencia afectiva.</p>
+          <p class="lead-col">Es el libro de Byron Katie donde aplica The Work específicamente al terreno más sutil y condicionante de la conducta humana: la búsqueda de aprobación, el miedo al rechazo, la necesidad de validación externa y el apego afectivo.</p>
+          <p class="lead-col">Mientras Loving What Is aborda cualquier pensamiento estresante frente a la realidad, este libro pone bajo el microscopio las historias inconscientes que nos llevan a traicionarnos, fingir o vivir tensos para conseguir el aplauso, la aceptación o el cariño de otros.</p>
           <dl>
             <div><dt>Qué es</dt><dd>Un libro que aplica The Work a las relaciones y a la necesidad de ser querido por otros.</dd></div>
             <div><dt>Por qué importa</dt><dd>Muestra cómo una creencia sobre el amor puede convertirse en fuente de sufrimiento cuando depende de lo que hace el otro.</dd></div>
             <div><dt>Cómo leerlo</dt><dd>Escribe una frase que empiece con "necesito que..." y somete esa frase a las cuatro preguntas.</dd></div>
           </dl>
+          <button class="btn-ej" data-panel="t-ideas-2" aria-controls="panel" aria-expanded="false">Ideas centrales →</button>
+          <button class="btn-ej" data-panel="t-herr-2" aria-controls="panel" aria-expanded="false">Herramientas y aprendizajes →</button>
         </div>
       </article>
       <article class="col">
@@ -395,12 +432,15 @@
         </button>
         <div class="col-body" id="ob-amh" hidden>
           <h4>A Mind at Home with Itself</h4>
-          <p>Escrito con Stephen Mitchell. Reúne preguntas y respuestas sobre el método y la vida interior.</p>
+          <p class="lead-col">(Escrito junto a su esposo y escritor Stephen Mitchell) es la obra más contemplativa y profunda de Byron Katie. A diferencia de Loving What Is (manual práctico de indagación) o I Need Your Love (foco en relaciones y aprobación), este libro toma un texto clásico de la tradición budista —el Sutra del Diamante— y lo usa como espejo para mostrar cómo funciona una mente que ya no está en guerra consigo misma ni con la realidad.</p>
+          <p class="lead-col">Lo más valioso del libro reside en cómo traduce la libertad interior de la abstracción filosófica a la experiencia directa del instante presente.</p>
           <dl>
             <div><dt>Qué es</dt><dd>Un libro de conversaciones y reflexiones sobre cómo la mente deja de discutir consigo misma.</dd></div>
             <div><dt>Forma</dt><dd>Diálogos y ejemplos cortos más que un tratado. Sirve para leer en pausas.</dd></div>
             <div><dt>Cómo leerlo</dt><dd>Lee una página por día y anota la frase que te incomode más.</dd></div>
           </dl>
+          <button class="btn-ej" data-panel="t-ideas-3" aria-controls="panel" aria-expanded="false">Ideas nucleares →</button>
+          <button class="btn-ej" data-panel="t-ens-3" aria-controls="panel" aria-expanded="false">Enseñanzas prácticas →</button>
         </div>
       </article>
     </div>
@@ -523,9 +563,7 @@
       <div><h2>Legado</h2></div>
     </div>
     <div class="nombres">
-      <span>The Work</span>
-      <span class="serif">Stephen Mitchell</span>
-      <button class="lect-btn" aria-expanded="false" aria-controls="ld-tw">Práctica del Work<span class="etiqueta">I · lectura moderna</span><svg class="lect-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+      <button class="lect-btn" aria-expanded="false" aria-controls="ld-tw">Práctica del Work<span class="etiqueta">Lectura moderna</span><svg class="lect-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
     </div>
   </div>
 </section>
@@ -537,21 +575,79 @@
 <div class="velo" id="velo"></div>
 <div class="velo-m" id="veloM" hidden></div>
 
-<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitulo" aria-hidden="true">
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Contenido" aria-hidden="true">
   <button class="cerrar" id="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
-  <h3 id="panelTitulo">Las cuatro preguntas</h3>
-  <p class="serif">Paso 1 · ¿es verdad?</p>
-  <dl>
-    <div><dt>Qué es</dt><dd>El método de indagación de The Work: cuatro preguntas y un giro, aplicados a un pensamiento que causa malestar.</dd></div>
-    <div><dt>Qué dice Katie</dt><dd>Un pensamiento se examina antes de aceptarlo como verdad. La primera pregunta busca saber si puede demostrarse.</dd></div>
-    <div><dt>Qué mirar al aplicarlo</dt><dd>Muchos pensamientos parecen verdaderos hasta que se les pide una prueba concreta.</dd></div>
-    <div><dt>Tipo de afirmación</dt><dd> el método. La aplicación a tu vida es, tuya para revisar.</dd></div>
-  </dl>
-
-  <p class="mono" style="margin:36px 0 14px">Índice del método · 6 pasos</p>
-  <div class="indice-grid" id="indiceGrid"></div>
-  <div class="detalle" id="detalle"></div>
+  <div id="panelContenido"></div>
 </aside>
+
+<template id="t-cuatro">
+  <p class="pn-kick">The Work · Juzga a tu prójimo</p>
+  <h3>Las 4 preguntas y las inversiones</h3>
+  <p class="pn-lead">El método comienza escribiendo en papel los juicios sin filtro sobre una situación o persona que te genera estrés. Luego tomás cada afirmación estresante (por ejemplo: «No me valoran» o «Este proyecto debería avanzar más rápido») y la pasás por cuatro preguntas en estado de quietud y honestidad.</p>
+  <div class="pn-kq"><span class="n">1</span><span class="q">¿Es verdad?</span><p class="nota">Respuesta estricta: sí o no. Si es «no», pasás directo a la pregunta 3.</p></div>
+  <div class="pn-kq"><span class="n">2</span><span class="q">¿Podés saber con absoluta certeza que es verdad?</span><p class="nota">Sí o no.</p></div>
+  <div class="pn-kq"><span class="n">3</span><span class="q">¿Cómo reaccionás, qué pasa, cuando creés ese pensamiento?</span><p class="nota">Observás las emociones, la tensión física, cómo tratás a los demás y cómo te tratás a vos mismo bajo el efecto de esa creencia.</p></div>
+  <div class="pn-kq"><span class="n">4</span><span class="q">¿Quién serías sin ese pensamiento?</span><p class="nota">Imaginás cómo habitarías exactamente la misma situación real si ese pensamiento no estuviera presente en tu mente.</p></div>
+  <p class="pn-kick" style="margin-top:44px">Las inversiones (Turnarounds)</p>
+  <p class="pn-lead">Después de las 4 preguntas, invertís la frase original hacia tres direcciones y buscás al menos tres ejemplos concretos y genuinos donde cada inversión sea igual o más verdadera.</p>
+  <div class="pn-inv">
+    <article><h4>Hacia uno mismo</h4><p>«Yo no me valoro»</p><p>«Yo debería avanzar más rápido conmigo mismo»</p></article>
+    <article><h4>Hacia el otro</h4><p>«Yo no los valoro a ellos»</p></article>
+    <article class="ac"><h4>Hacia lo opuesto</h4><p>«Sí me valoran»</p><p>«Este proyecto avanza exactamente al ritmo que necesita»</p></article>
+  </div>
+</template>
+
+<template id="t-ideas-1">
+  <p class="pn-kick">Loving What Is</p>
+  <h3>Las ideas nucleares más potentes del libro</h3>
+  <article class="pn-card"><h4>El sufrimiento es opcional; el dolor puede serlo o no</h4><p>Katie distingue entre lo que ocurre en la vida y la historia que construimos alrededor. Un hecho difícil puede doler, pero el sufrimiento crónico aparece cuando nos aferramos a un pensamiento que exige que la realidad sea distinta de como es en este instante.</p></article>
+  <article class="pn-card"><h4>Aceptar lo que es no es rendirse, es dejar de pelear con los hechos</h4><p>Amar lo que es significa reconocer con honestidad lo que ya está ocurriendo (un resultado, un error, un límite, una reacción ajena). Desde esa aceptación lúcida podés actuar, diseñar o cambiar cosas de forma real, en vez de malgastar energía deseando que el pasado o el presente hubieran sido otros.</p></article>
+  <article class="pn-card"><h4>El juicio es un regalo disfrazado de información</h4><p>En Loving What Is, escribir tus juicios sin censura («Fulano es injusto», «No debería pasar esto») no es un defecto moral, sino el material bruto para ver dónde está atrapada tu mente. Cada juicio señala un pensamiento que creés verdadero y que merece ser examinado.</p></article>
+  <article class="pn-card acento"><h4>La libertad está al otro lado de creer el pensamiento</h4><p>Cuando una creencia se cuestiona con honestidad, no suele desaparecer por fuerza de voluntad; simplemente pierde su poder hipnótico. En ese espacio aparece calma, claridad y una respuesta más madura.</p></article>
+</template>
+
+<template id="t-lec-1">
+  <p class="pn-kick">Loving What Is</p>
+  <h3>Las lecciones prácticas que deja el libro</h3>
+  <article class="pn-card"><h4>No busques paz cambiando el mundo externo primero</h4><p>Mucha gente intenta reordenar todo afuera para sentirse bien adentro. Loving What Is invierte el orden: primero cuestionás la historia interna que genera conflicto, y desde ahí cambia tu mirada y tu forma de intervenir en el entorno.</p></article>
+  <article class="pn-card acento"><h4>El valor de las inversiones (Turnarounds) reales</h4><p>El libro muestra que invertir un pensamiento hacia uno mismo, hacia el otro o hacia lo opuesto no es un juego retórico ni autoengaño positivo, sino una forma de descubrir puntos ciegos y corresponsabilidad que antes negabas.</p></article>
+  <article class="pn-card"><h4>Volver a tu propio asunto</h4><p>Frente a problemas con socios, clientes, familiares o contextos difíciles, el libro insiste en devolver la atención a lo único que está bajo tu dominio directo: tus propios pensamientos, palabras, decisiones y límites.</p></article>
+</template>
+
+<template id="t-ideas-2">
+  <p class="pn-kick">I Need Your Love—Is That True?</p>
+  <h3>Las ideas centrales más valiosas del libro</h3>
+  <article class="pn-card"><h4>La búsqueda de aprobación es una forma de autoabandono</h4><p>Katie muestra que cuando necesitás que alguien te quiera, te valide o te reconozca, automáticamente dejás de ser auténtico. Empezás a editar tus palabras, ocultar lo que sentís o actuar para agradar, perdiendo conexión con vos mismo en el intento.</p></article>
+  <article class="pn-card"><h4>No podés controlar si te quieren o te aprueban (son los asuntos del otro)</h4><p>Lo que otra persona piensa o siente sobre vos pertenece 100% a su historia, su estado mental y sus filtros. Intentar manipular o forzar su aprobación genera ansiedad constante porque estás intentando gobernar algo fuera de tu dominio.</p></article>
+  <article class="pn-card"><h4>El miedo al rechazo es en realidad miedo a un pensamiento propio</h4><p>No te duele la opinión ajena por sí misma, sino creer la historia que tu mente inventa cuando alguien te critica, te ignora o dice que no («no soy suficiente», «voy a quedarme solo», «fracasé»).</p></article>
+  <article class="pn-card acento"><h4>El amor y el reconocimiento que buscás afuera ya empiezan adentro</h4><p>A través de las inversiones (Turnarounds), el libro revela que cada exigencia hacia afuera («necesito que me escuchen», «necesito que valoren mi trabajo») esconde una carencia en cómo te tratás vos mismo («necesito escucharme a mí mismo», «necesito valorar mi propio trabajo»).</p></article>
+</template>
+
+<template id="t-herr-2">
+  <p class="pn-kick">I Need Your Love—Is That True?</p>
+  <h3>Herramientas y aprendizajes</h3>
+  <article class="pn-card"><h4>Detectar las «monedas de cambio» emocionales</h4><p>El libro invita a observar qué hacés en piloto automático para comprar aprobación: decir «sí» cuando querés decir «no», sobreexplicarte, evitar conversaciones incómodas, trabajar de más o buscar validación constante en redes, socios o clientes.</p></article>
+  <article class="pn-card"><h4>Cuestionar las creencias sociales sobre el amor y el éxito</h4><p>Desarma ideas heredadas como «si me amaran, harían lo que espero», «si me critican, algo está mal en mí» o «necesito que otros crean en mi visión para avanzar».</p></article>
+  <article class="pn-card acento"><h4>Recuperar la libertad de elegir sin mendigar</h4><p>Cuando soltás la necesidad de aprobación, podés escuchar críticas con curiosidad real (sin ponerte a la defensiva), decir verdades con calma y construir vínculos basados en libertad mutua en lugar de dependencia.</p></article>
+</template>
+
+<template id="t-ideas-3">
+  <p class="pn-kick">A Mind at Home with Itself</p>
+  <h3>Las ideas nucleares más valiosas del libro</h3>
+  <article class="pn-card"><h4>La realidad solo existe en este instante; el resto es proyección</h4><p>Katie señala que casi todo el sufrimiento nace de proyectar un pasado que ya no existe o un futuro que todavía no ocurre, y luego tratar esas imágenes mentales como si fueran sólidas y reales. Una mente en paz consigo misma habita lo que está ocurriendo ahora, sin superponer historias.</p></article>
+  <article class="pn-card"><h4>Desidentificarse del «yo» rígido</h4><p>En diálogo con el Sutra del Diamante, el libro muestra que lo que llamamos «mi identidad», «mi reputación» o «mi problema» es en realidad una colección cambiante de pensamientos. Cuando dejás de defender una imagen fija de quién sos, desaparece la necesidad de tener razón o de proteger el ego.</p></article>
+  <article class="pn-card"><h4>La ausencia de opuestos en conflicto</h4><p>El sufrimiento aparece cuando dividimos la experiencia en «bueno vs. malo», «éxito vs. fracaso» o «lo que es vs. lo que debería ser». Al cuestionar los pensamientos con The Work, esa dualidad rígida se disuelve y queda una respuesta clara, simple y adecuada al momento.</p></article>
+  <article class="pn-card acento"><h4>La verdadera generosidad nace de no necesitar nada</h4><p>Retomando la enseñanza del sutra sobre dar sin apego al resultado ni al reconocimiento, Katie plantea que cuando tu mente no está buscando validación ni seguridad futura, podés actuar, crear y servir con total libertad.</p></article>
+</template>
+
+<template id="t-ens-3">
+  <p class="pn-kick">A Mind at Home with Itself</p>
+  <h3>Enseñanzas prácticas que deja el libro</h3>
+  <article class="pn-card"><h4>Observar los pensamientos como fenómenos pasajeros</h4><p>En lugar de luchar contra pensamientos negativos o intentar reemplazarlos a la fuerza por afirmaciones positivas, el libro invita a mirarlos como nubes o sueños: si no los creés ni los alimentás, se disuelven solos.</p></article>
+  <article class="pn-card acento"><h4>Acción sin ansiedad por el fruto</h4><p>Podés planificar, diseñar y trabajar con total entrega sin quedar encadenado emocionalmente a cómo va a salir o qué van a pensar los demás.</p></article>
+  <article class="pn-card"><h4>Reconocer «el hogar» en cualquier circunstancia</h4><p>Estar «en casa con uno mismo» no depende de condiciones externas ideales (calma, aprobación, éxito financiero), sino de no estar creyendo una historia que rechaza el presente.</p></article>
+</template>
+
 
 <div class="modal" id="ld-tw" role="dialog" aria-modal="true" aria-labelledby="mTW" hidden>
   <button class="cerrar-m" id="cerrarM" aria-label="Cerrar"><span></span><span></span></button>
@@ -565,41 +661,28 @@
 </div>
 
 <script>
-const abrir = document.getElementById("abrirPreguntas");
 const panel = document.getElementById("panel");
 const velo = document.getElementById("velo");
 const cerrar = document.getElementById("cerrar");
-const PASOS = {
-  1: "¿Es verdad? Busca una prueba concreta del pensamiento. Si no puedes demostrarlo con hechos, es una interpretación.",
-  2: "¿Puedo estar absolutamente seguro de que es verdad? Esta pregunta obliga a separar la certeza de la costumbre de creer.",
-  3: "¿Cómo reacciono cuando creo ese pensamiento? Observa el cuerpo, las emociones y las decisiones que ese pensamiento provoca.",
-  4: "¿Quién sería sin ese pensamiento? Imagina la misma situación sin la frase que la vuelve dolorosa. Así se ve la diferencia.",
-  5: "El giro: invierte la frase hacia ti, hacia el otro y hacia lo contrario, y busca un ejemplo real para cada una. Katie lo propone como forma de ver otras posibilidades.",
-  6: "Aplicarlo en la vida: elige un pensamiento que se repite esta semana y pásalo por las cuatro preguntas y el giro. Anota qué cambió en tu conducta."
-};
-const indice = document.getElementById("indiceGrid");
-const detalle = document.getElementById("detalle");
-function mostrarPaso(n) {
-  indice.querySelectorAll(".ind").forEach(c => c.classList.toggle("actual", Number(c.dataset.n) === n));
-  detalle.innerHTML = "";
-  const t = document.createElement("span");
-  t.className = "mono";
-  t.textContent = "Paso " + n;
-  const p = document.createElement("p");
-  p.style.margin = "10px 0 0";
-  p.textContent = PASOS[n];
-  detalle.append(t, p);
+const panelContenido = document.getElementById("panelContenido");
+let ctaActual = null;
+function abrirCTA(btn) {
+  panelContenido.innerHTML = "";
+  panelContenido.appendChild(document.getElementById(btn.dataset.panel).content.cloneNode(true));
+  ctaActual = btn;
+  panel.classList.add("abierto");
+  velo.classList.add("abierto");
+  panel.setAttribute("aria-hidden", "false");
+  btn.setAttribute("aria-expanded", "true");
+  cerrar.focus();
 }
-for (let i = 1; i <= 6; i++) {
-  const c = document.createElement("button");
-  c.type = "button";
-  c.className = "ind";
-  c.dataset.n = i;
-  c.textContent = String(i).padStart(2, "0");
-  c.onclick = () => mostrarPaso(i);
-  indice.appendChild(c);
+function cerrarPanel() {
+  panel.classList.remove("abierto");
+  velo.classList.remove("abierto");
+  panel.setAttribute("aria-hidden", "true");
+  if (ctaActual) { ctaActual.setAttribute("aria-expanded", "false"); ctaActual.focus(); }
 }
-mostrarPaso(1);
+document.querySelectorAll("[data-panel]").forEach(b => b.addEventListener("click", () => abrirCTA(b)));
 
 /* Acordeón de obras: una columna abierta a la vez */
 document.querySelectorAll(".col-btn").forEach(b => {
@@ -639,21 +722,6 @@ document.querySelectorAll(".lect-btn").forEach(b => b.addEventListener("click", 
 document.getElementById("cerrarM").addEventListener("click", cerrarModal);
 veloM.addEventListener("click", cerrarModal);
 
-/* Panel de preguntas */
-function abrirPanel() {
-  panel.classList.add("abierto");
-  velo.classList.add("abierto");
-  panel.setAttribute("aria-hidden", "false");
-  abrir.setAttribute("aria-expanded", "true");
-  cerrar.focus();
-}
-function cerrarPanel() {
-  panel.classList.remove("abierto");
-  velo.classList.remove("abierto");
-  panel.setAttribute("aria-hidden", "true");
-  abrir.setAttribute("aria-expanded", "false");
-  abrir.focus();
-}
 /* Pasos de la práctica: se muestra el título y se despliega el contenido */
 document.querySelectorAll(".practica .cap").forEach(cap => {
   const cont = cap.querySelector(":scope > div:not(.n)");
@@ -683,7 +751,6 @@ document.querySelectorAll(".practica .cap").forEach(cap => {
   cabeza.addEventListener("click", alternar);
   cabeza.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alternar(); } });
 });
-abrir.addEventListener("click", abrirPanel);
 cerrar.addEventListener("click", cerrarPanel);
 velo.addEventListener("click", cerrarPanel);
 document.addEventListener("keydown", e => {
@@ -721,6 +788,16 @@ document.addEventListener("keydown", e => {
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden])') || document.getElementById('panel').classList.contains('abierto');
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>

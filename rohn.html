@@ -81,7 +81,7 @@
   .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
   .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
   .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
-  .col-t { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
   .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
   .col.open .col-plus { transform: rotate(45deg); }
   .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
@@ -231,6 +231,38 @@
   .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
   .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
   .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Obras: contenido de cada columna */
+  .col-body .lead-col { font: italic 400 clamp(19px, 1.8vw, 22px)/1.4 var(--serif); color: var(--ink); margin: 0 0 22px; }
+  .col-body .kick { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 26px 0 12px; }
+  .col-body .piezas { list-style: none; margin: 0 0 26px; padding: 0; counter-reset: none; }
+  .col-body .piezas li { display: grid; grid-template-columns: 40px 1fr; gap: 6px 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .col-body .piezas .num { font: 700 26px/1 var(--grotesk); color: var(--accent); }
+  .col-body .piezas b { font: 700 18px/1.2 var(--grotesk); }
+  .col-body .piezas i { font: italic 400 15px/1 var(--serif); color: var(--muted); margin-left: 4px; }
+  .col-body .piezas .txt { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; }
+  .col-body .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; margin-top: 10px; padding: 14px 18px; border: 1px solid var(--accent); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .col-body .btn-ej:hover, .col-body .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  .col:nth-child(3) .col-body .kick, .col:nth-child(3) .col-body .piezas .num, .col:nth-child(3) .col-body .btn-ej { color: var(--bg); border-color: var(--bg); }
+  .col:nth-child(3) .col-body .btn-ej:hover, .col:nth-child(3) .col-body .btn-ej:focus-visible { background: var(--bg); color: var(--accent); }
+  .col:nth-child(3) .col-body .piezas li, .col:nth-child(3) .col-body .piezas i { border-color: rgba(14,14,14,.25); }
+  .col:nth-child(3) .col-body .piezas i { color: var(--bg); opacity: .75; }
+  .col:nth-child(3) .col-body .lead-col { color: var(--bg); }
+
+  /* Modales de obras */
+  .modal .kick-m { font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 22px; }
+  .modal .seccion { font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #0e0e0e; margin: 40px 0 16px; padding-top: 16px; border-top: 1px solid #0e0e0e; }
+  .modal .tile .big { font: 700 clamp(44px, 4.6vw, 64px)/0.85 var(--grotesk); letter-spacing: -0.05em; }
+  .modal .tile.oscuro { background: #0e0e0e; color: #a6ffd6; }
+  .modal .tile.oscuro p, .modal .tile.oscuro blockquote { color: #a6ffd6; }
+  .modal .tile.oscuro .chip { background: #a6ffd6; color: #0e0e0e; }
+  .modal .tile blockquote { margin: 0; font: italic 400 clamp(22px, 2.6vw, 34px)/1.2 var(--serif); }
+  .modal .tile p.stat { font: 700 clamp(44px, 6vw, 84px)/0.9 var(--grotesk); letter-spacing: -0.04em; margin: 4px 0 8px; }
+  .modal .tile.oscuro p.lead { color: #a6ffd6; }
+  .modal .tile .en { display: none; }
+  @media (prefers-reduced-motion: reduce) { .modal, .col-body { transition: none; } }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
+  .col-t { font-size: clamp(18px, 2vw, 26px); }
 </style>
 </head>
 <body>
@@ -277,7 +309,7 @@
   <!-- Frase central con panel lateral -->
   <section class="frase">
     <p>La filosofía que aplicas cada día <span>decide hacia dónde vas.</span></p>
-    <button class="enlace" id="abrirPanel" aria-controls="panel" aria-expanded="false">Ficha de la obra principal <span class="flecha">→</span></button>
+    <button class="enlace" id="abrirPanel" aria-controls="panel" aria-expanded="false">Ideas centrales <span class="flecha">→</span></button>
   </section>
 
   <!-- Dos lados -->
@@ -324,44 +356,57 @@
       <article class="col open" data-col>
         <button class="col-btn" aria-expanded="true" aria-controls="obra-1">
           <span class="col-t">The Five Major Pieces to the Life Puzzle</span>
-          <span class="mono">verificar</span>
           <span class="col-plus">+</span>
         </button>
         <div class="col-body" id="obra-1">
           <h4>The Five Major Pieces to the Life Puzzle</h4>
           <p class="sub">Las piezas de la vida, en cinco partes</p>
-          <p><span class="mono">D</span> Obra que organiza su filosofía en cinco áreas que, según Rohn, componen una vida completa. <span class="mono">Verificar título y año en la edición original.</span></p>
+          <p class="lead-col">Rohn sostiene que el éxito y el bienestar no son accidentes ni dependen de la suerte, sino del ensamblaje consciente de cinco piezas fundamentales que operan en cadena desde el interior hacia el exterior.</p>
+          <h5 class="kick">Las 5 piezas maestras del rompecabezas</h5>
+          <ol class="piezas">
+            <li><span class="num">1</span><div><b>Filosofía</b> <i>(Philosophy)</i><span class="txt">Es la pieza raíz y la más determinante. Se refiere a lo que sabés, cómo interpretás la realidad y los principios con los que tomás decisiones. Rohn plantea que tu filosofía personal actúa como el timón de un barco: ante el mismo viento económico o laboral, dos personas llegan a destinos opuestos según cómo procesan los hechos.</span></div></li>
+            <li><span class="num">2</span><div><b>Actitud</b> <i>(Attitude)</i><span class="txt">Es cómo te sentís respecto a lo que pasa y respecto a vos mismo. Mientras la filosofía es el plano racional de principios, la actitud es la respuesta emocional y mental frente al pasado, el futuro, los demás y tus propias capacidades.</span></div></li>
+            <li><span class="num">3</span><div><b>Actividad</b> <i>(Activity)</i><span class="txt">Es el movimiento concreto y disciplinado. Rohn advierte que la filosofía y la actitud sin acción son solo buenas intenciones, pero también alerta contra confundir estar ocupado con ser productivo: exige disciplina constante sobre las tareas que realmente mueven la aguja.</span></div></li>
+            <li><span class="num">4</span><div><b>Resultados</b> <i>(Results)</i><span class="txt">Son el espejo objetivo de las tres piezas anteriores. En lugar de quejarte de los resultados (ingresos, salud, vínculos, proyectos), el libro propone usarlos como diagnóstico: si los resultados no convencen, hay que revisar la actividad, ajustar la actitud o refinar la filosofía.</span></div></li>
+            <li><span class="num">5</span><div><b>Estilo de vida</b> <i>(Lifestyle)</i><span class="txt">Es la capacidad de diseñar cómo vivís cada día con los recursos, el tiempo y la conciencia que construiste. No se trata solo de acumular dinero, sino de aprender a vivir bien, disfrutar el presente y cultivar calidad humana en cada etapa.</span></div></li>
+          </ol>
+          <p><span class="mono">D</span> Obra que organiza su filosofía en cinco áreas que, según Rohn, componen una vida completa.</p>
           <p><span class="mono">I</span> Es el mapa de su pensamiento: si revisas cada pieza, detectas qué parte de tu vida necesita atención.</p>
+          <button class="btn-ej" id="abrirPrincipios" aria-controls="modal-principios" aria-expanded="false">Principios y valores →</button>
         </div>
       </article>
 
       <article class="col" data-col>
         <button class="col-btn" aria-expanded="false" aria-controls="obra-2">
           <span class="col-t">Seven Strategies for Wealth and Happiness</span>
-          <span class="mono">verificar</span>
           <span class="col-plus">+</span>
         </button>
         <div class="col-body" id="obra-2" hidden>
           <h4>Seven Strategies for Wealth and Happiness</h4>
           <p class="sub">Estrategias para la riqueza y la felicidad</p>
-          <p><span class="mono">D</span> Recoge sus estrategias sobre finanzas personales, trabajo y bienestar. <span class="mono">Verificar contenido por capítulo.</span></p>
+          <p class="lead-col">(7 estrategias para alcanzar riqueza y felicidad, 1985) es el libro más práctico y famoso de Jim Rohn. Mientras The Five Major Pieces to the Life Puzzle expone su filosofía general, esta obra baja esa filosofía a un manual paso a paso de diseño de vida, metas y finanzas personales.</p>
+          <p class="lead-col">Rohn define la riqueza como la capacidad de experimentar la vida plenamente y la felicidad como una disciplina mental que se cultiva hoy, sin esperar a tener millones en el banco.</p>
+          <p><span class="mono">D</span> Recoge sus estrategias sobre finanzas personales, trabajo y bienestar.</p>
           <p><span class="mono">I</span> Su mensaje práctico: la riqueza y la felicidad son resultados de hábitos repetidos, no de un golpe de suerte.</p>
+          <button class="btn-ej" id="abrirEstrategias" aria-controls="modal-estrategias" aria-expanded="false">7 estrategias →</button>
         </div>
       </article>
 
       <article class="col" data-col>
         <button class="col-btn" aria-expanded="false" aria-controls="obra-3">
           <span class="col-t">Leading an Inspired Life</span>
-          <span class="mono">1996–97</span>
           <span class="col-plus">+</span>
         </button>
         <div class="col-body" id="obra-3" hidden>
           <h4>Leading an Inspired Life</h4>
           <p class="sub">Los principios fundamentales, en la voz de sus charlas</p>
-          <p><span class="mono">D</span> Compilación de las charlas de Rohn sobre éxito. Según la descripción de la editorial, reúne los principios que cualquiera puede aprender para tener éxito en los negocios y en la vida. Los temas van desde enfrentar los miedos hasta diseñar el futuro. Las fechas de publicación varían entre fuentes (1996 y 1997), así que hay que verificarlas.</p>
+          <p class="lead-col">Es una antología curada por Jim Rohn que reúne sus ensayos, reflexiones, historias y principios más potentes sobre liderazgo personal, carácter y propósito cotidiano. A diferencia de The Five Major Pieces (arquitectura filosófica) o Seven Strategies (plan táctico), este libro funciona como un manual de cabecera y sabiduría destilada para sostener el rumbo día a día sin perder humanidad ni claridad.</p>
+          <p class="lead-col">Rohn parte de una premisa central: antes de liderar a otros, tenés que liderarte a vos mismo.</p>
+          <p><span class="mono">D</span> Compilación de las charlas de Rohn sobre éxito. Según la descripción de la editorial, reúne los principios que cualquiera puede aprender para tener éxito en los negocios y en la vida. Los temas van desde enfrentar los miedos hasta diseñar el futuro. Las fechas de publicación varían entre fuentes (1996 y 1997).</p>
           <p><span class="mono">D</span> La versión en audio la narra Braden Wright, no Rohn. Esto importa si buscás su voz original: las grabaciones de sus charlas están en su archivo oficial.</p>
           <p><span class="mono">I</span> Cómo leerlo: un principio por semana, con una pregunta escrita al final. Así el libro deja de ser lectura y se vuelve práctica.</p>
           <p><span class="mono">I</span> Su tesis de fondo: la filosofía personal se construye con decisiones diarias, no con un momento de inspiración. Por eso el libro es un manual, no un discurso motivacional.</p>
+          <button class="btn-ej" id="abrirEjes" aria-controls="modal-ejes" aria-expanded="false">Ejes principales →</button>
         </div>
       </article>
 
@@ -402,7 +447,6 @@
     <li><b><span class="n">04</span>Entorno</b>Las personas con las que pasas tiempo influyen en tus metas y hábitos. <span class="mono">I</span></li>
     <li><b><span class="n">05</span>Crecimiento</b>Trabajar en ti mismo es más importante que trabajar solo en tu empleo. <span class="mono">I</span></li>
   </ol>
-  <p class="nota mono">Índice de lectura propia (I). Verificar cada idea con la obra original antes de compartir.</p>
 </aside>
 
 <!-- Modal cuadrado: lectura moderna -->
@@ -417,6 +461,62 @@
         <div class="tile"><span class="chip">Qué no es</span><p>No es una técnica clínica ni una garantía de resultados. Es una práctica de ajuste, leída desde la enseñanza de Rohn.</p></div>
       </div>
   <p style="margin-top:14px;font-size:12px;color:var(--muted)"><span class="mono">Fuente:</span> jimrohn.com (artículos de equipo "basados en las enseñanzas de Jim Rohn"). Verificar en sus libros.</p>
+</div>
+
+<!-- Modal: Principios y valores (obra 1) -->
+<div class="modal" id="modal-principios" role="dialog" aria-modal="true" aria-labelledby="mPrin" hidden>
+  <button class="cerrar-m" id="cerrarPrincipios" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="mPrin">Principios y valores</h3>
+  <p class="kick-m">Principios de mayor valor práctico del libro</p>
+  <div class="grid">
+    <div class="tile"><span class="chip">La ley de las estaciones</span><p>La vida y los negocios atraviesan inviernos (crisis, escasez), primaveras (oportunidad), veranos (cuidado y esfuerzo sostenido) y otoños (cosecha).</p><p>No podés cambiar las estaciones, pero sí podés prepararte en verano para sobrevivir al invierno y aprovechar cada primavera.</p></div>
+    <div class="tile"><span class="chip">No desees que sea más fácil, deseá ser mejor</span><p>En lugar de esperar que bajen los problemas o cambie el contexto externo, enfocá tu energía en ampliar tus habilidades, tu criterio y tu carácter.</p></div>
+    <div class="tile"><span class="chip">La regla del viento</span><p class="lead">«El mismo viento sopla para todos; la diferencia está en cómo cada uno ajusta sus velas».</p><p>Ajustar las velas equivale a mejorar tu filosofía personal.</p></div>
+    <div class="tile oscuro ancho"><span class="chip">Disciplina frente a arrepentimiento</span><blockquote>«Todos debemos sufrir uno de dos dolores: el dolor de la disciplina o el dolor del arrepentimiento; la diferencia es que la disciplina pesa gramos y el arrepentimiento pesa toneladas».</blockquote><p>Rohn resume así el costo de la ejecución.</p></div>
+  </div>
+</div>
+
+<!-- Modal: 7 estrategias (obra 2) -->
+<div class="modal" id="modal-estrategias" role="dialog" aria-modal="true" aria-labelledby="mEst" hidden>
+  <button class="cerrar-m" id="cerrarEstrategias" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="mEst">7 estrategias</h3>
+  <p class="kick-m">Seven Strategies for Wealth and Happiness</p>
+  <div class="grid">
+    <div class="tile"><span class="big">01</span><span class="chip">Liberar el poder de las metas</span><p>El futuro no mejora por casualidad, sino por diseño. Rohn propone escribir metas claras de corto y largo plazo en cuatro áreas (económica, personal, material/experiencias y desarrollo), revisarlas con frecuencia y preguntarse qué clase de persona tenés que llegar a ser para alcanzarlas.</p></div>
+    <div class="tile"><span class="big">02</span><span class="chip">Buscar conocimiento</span><p>El éxito no se persigue; se atrae convirtiéndote en una persona más capaz. Plantea tres vías: aprender de tu propia experiencia (reflexionando sobre errores y aciertos), observar a otros (mentores y modelos) y leer libros con disciplina diaria.</p></div>
+    <div class="tile"><span class="big">03</span><span class="chip">Aprender a cambiar</span><p>Para que las cosas cambien, vos tenés que cambiar. Rohn insiste en dejar de culpar al gobierno, la economía o la suerte, y trabajar en el crecimiento personal constante para que tus ingresos y resultados acompañen tu evolución interna.</p></div>
+    <div class="tile"><span class="big">04</span><span class="chip">Controlar tus finanzas</span><p>Introduce su célebre regla de distribución de ingresos 70/30 (vivir con el 70% de lo que ganás y destinar el otro 30% dividido en partes iguales: 10% a ahorro, 10% a inversión activa y 10% a dar o contribuir). La diferencia entre ricos y pobres no está en cuánto ganan sino en cómo asignan cada peso antes de gastarlo.</p></div>
+    <div class="tile"><span class="big">05</span><span class="chip">Dominar el tiempo</span><p>El tiempo vale más que el dinero porque podés recuperar dinero perdido, pero nunca una hora perdida. Propone trabajar con foco total cuando trabajás, descansar de verdad cuando descansás, aprender a decir «no» sin culpa y dirigir el día en lugar de dejar que el día te dirija.</p></div>
+    <div class="tile"><span class="big">06</span><span class="chip">Rodearte de ganadores</span><p>Las personas con las que compartís tiempo moldean tus estándares, tu lenguaje y tus expectativas. Rohn sugiere auditar tus vínculos bajo tres preguntas: ¿Con quién paso tiempo?, ¿Qué me están haciendo hacer o pensar? y ¿Eso me acerca a donde quiero ir?</p></div>
+    <div class="tile ancho"><span class="big">07</span><span class="chip">Aprender el arte de vivir bien</span><p>No postergues la gratitud ni el disfrute para un futuro lejano. Vivir bien significa cultivar sensibilidad, disfrutar las cosas simples hoy, cuidar tus relaciones cercanas y sostener un estilo de vida alineado con tus valores desde el primer día.</p></div>
+  </div>
+  <h4 class="seccion">Herramientas prácticas que deja el libro</h4>
+  <div class="grid">
+    <div class="tile oscuro ancho"><span class="chip">La regla del 70/10/10/10</span><p class="stat">70 · 10 · 10 · 10</p><p>Pagar primero tu futuro (ahorro, inversión y generosidad) y ajustar tu estilo de vida al 70% restante, sin importar el tamaño inicial de tus ingresos.</p></div>
+    <div class="tile"><span class="chip">La pregunta del carácter</span><p class="lead">«¿En quién me voy a convertir mientras trabajo para lograrla?»</p><p>No preguntes «¿Qué voy a obtener con esta meta?».</p></div>
+    <div class="tile"><span class="chip">Trabajo y presencia</span><p>Cuando estés trabajando, trabajá con concentración total; cuando estés con tu familia o descansando, estate presente sin arrastrar pendientes mentales.</p></div>
+  </div>
+</div>
+
+<!-- Modal: Ejes principales (obra 3) -->
+<div class="modal" id="modal-ejes" role="dialog" aria-modal="true" aria-labelledby="mEje" hidden>
+  <button class="cerrar-m" id="cerrarEjes" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="mEje">Ejes principales</h3>
+  <p class="kick-m">Leading an Inspired Life</p>
+  <div class="grid">
+    <div class="tile"><span class="chip">El autoliderazgo como punto de partida</span><p>Rohn insiste en que no podés exigir en tu equipo, tu familia o tus proyectos un estándar de integridad, calma o esfuerzo que no practicás primero en privado.</p></div>
+    <div class="tile"><span class="chip">El poder de las pequeñas disciplinas</span><p>El éxito y el fracaso rara vez ocurren de golpe; son la acumulación invisible de decisiones mínimas repetidas cada día.</p><p class="lead">«El éxito son unas pocas disciplinas simples practicadas todos los días; el fracaso son unos pocos errores de juicio repetidos todos los días».</p></div>
+    <div class="tile"><span class="chip">La ley de la siembra y la cosecha</span><p>Refuerza la responsabilidad personal y el respeto por los procesos naturales: no podés pedir cosecha en otoño si no sembraste con criterio en primavera ni cuidaste el cultivo en verano.</p></div>
+    <div class="tile"><span class="chip">Integridad, carácter y palabras</span><p>Dedica gran espacio a la comunicación honesta, la empatía y el peso de la palabra propia. Para Rohn, la influencia real nace de la coherencia entre lo que decís y lo que hacés, no de la manipulación.</p></div>
+    <div class="tile ancho"><span class="chip">Liderar con visión, servicio y ejemplo</span><p>Define al buen líder como alguien que ayuda a los demás a verse mejores de lo que creen ser, exige excelencia con calidez y entiende que el verdadero crecimiento ocurre cuando ayudás a otros a crecer.</p></div>
+  </div>
+  <h4 class="seccion">Ideas y preguntas de mayor valor práctico</h4>
+  <div class="grid">
+    <div class="tile oscuro"><span class="chip">Auditoría de hábitos invisibles</span><p class="lead">¿Qué pequeñas acciones estoy repitiendo hoy en piloto automático que, multiplicadas por cinco años, me llevan a un lugar donde no quiero estar?</p></div>
+    <div class="tile oscuro"><span class="chip">El estándar privado</span><p class="lead">¿Cómo actuaría hoy en mi trabajo y en mis vínculos si nadie estuviera mirando ni midiendo?</p></div>
+    <div class="tile"><span class="chip">La regla del servicio</span><p class="lead">¿Estoy buscando solo «qué puedo sacar» de esta situación o «qué valor genuino puedo aportar» para que todos crezcan?</p></div>
+    <div class="tile"><span class="chip">Proteger la mente y el lenguaje</span><p>Lo que dejás entrar en tu mente (lecturas, conversaciones, quejas) termina moldeando tus decisiones; cuidar tu entorno mental es una responsabilidad diaria.</p></div>
+  </div>
 </div>
 
 <script>
@@ -460,9 +560,26 @@
   document.getElementById('cerrarM').addEventListener('click', cerrarM);
   veloM.addEventListener('click', cerrarM);
 
+  // Modales de obras (principios, estrategias, ejes)
+  const extra = [
+    ['abrirPrincipios','modal-principios','cerrarPrincipios'],
+    ['abrirEstrategias','modal-estrategias','cerrarEstrategias'],
+    ['abrirEjes','modal-ejes','cerrarEjes'],
+  ];
+  const cerrarExtra = (m, btn) => { m.hidden = true; btn.setAttribute('aria-expanded','false'); if (!document.querySelector('.modal:not([hidden])')) veloM.hidden = true; btn.focus(); };
+  extra.forEach(([b, m, c]) => {
+    const btn = document.getElementById(b), mod = document.getElementById(m);
+    btn.addEventListener('click', () => { mod.hidden = false; veloM.hidden = false; btn.setAttribute('aria-expanded','true'); document.getElementById(c).focus(); });
+    document.getElementById(c).addEventListener('click', () => cerrarExtra(mod, btn));
+  });
+  veloM.addEventListener('click', () => {
+    extra.forEach(([b, m]) => { const mod = document.getElementById(m); if (!mod.hidden) cerrarExtra(mod, document.getElementById(b)); });
+  });
+
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!modal.hidden) cerrarM();
+    extra.forEach(([b, m]) => { const mod = document.getElementById(m); if (!mod.hidden) cerrarExtra(mod, document.getElementById(b)); });
     if (panel.classList.contains('abierto')) cerrarP();
   });
   // Menú hamburguesa
@@ -505,6 +622,16 @@
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden])') || document.getElementById('panel').classList.contains('abierto');
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>
