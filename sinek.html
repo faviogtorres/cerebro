@@ -238,6 +238,27 @@
   .pie-firma .corazon { color: var(--accent); }
   .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .pie-firma .ig:hover { color: var(--accent); }
+
+  .modal[hidden] { display: none; }
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; z-index: 21; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .cuerpo ul { margin: 0; padding-left: 18px; }
+  .modal .cuerpo li { font-size: 15px; line-height: 1.5; color: #0e0e0e; margin-bottom: 8px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid { grid-template-columns: 1fr; } }
+  .panel ol { margin: 0 0 10px; padding-left: 22px; }
+  .panel ol li { font-size: 15px; line-height: 1.6; color: #d4d1ca; padding: 10px 0; border-top: 1px solid var(--line); }
+  .panel ol li strong { color: var(--ink); }
+  .panel h3 { margin-top: 64px; }
+  html.bloqueo, html.bloqueo body { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -266,8 +287,8 @@
     </figure>
   </span></h1>
   <div class="cover-bottom">
-    <p class="sub">Contenido pendiente de tu material.</p>
-    <p class="mono">Nacimiento: pendiente de verificar · Vive</p>
+    <p class="sub">«Trabajar duro por algo que no nos importa se llama estrés; trabajar duro por algo que amamos se llama pasión.»</p>
+    <p class="mono">Nacimiento: 9 de octubre de 1973, Wimbledon, Londres, Reino Unido · Vive</p>
   </div>
 </header>
 
@@ -288,7 +309,7 @@
 
 <section class="frase">
   <p>La gente no compra lo que hacés; compra <span>el porqué lo hacés.</span></p>
-  <button class="enlace" id="abrirValores" aria-controls="panelValores" aria-expanded="false" style="margin-top:14px">Sus valores <span aria-hidden="true">↗</span></button>
+  <button class="enlace" id="abrirValores" data-abre="panelValores" aria-controls="panelValores" aria-expanded="false" style="margin-top:14px">Sus valores <span aria-hidden="true">↗</span></button>
 </section>
 
 <section>
@@ -440,7 +461,6 @@
     <div class="acordeon" id="acordeon">
       <article class="col caja-verde">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-1">
-          <span class="mono">D</span>
           <span class="col-t">Empieza con el porqué</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
@@ -451,59 +471,59 @@
             <li><strong>Tema central:</strong> Cómo los grandes líderes e instituciones inspiran acción al comunicar desde adentro hacia afuera mediante el Círculo Dorado</li>
             <li><strong>Aporte clave:</strong> Demuestra que las personas no compran ni siguen lo que hacés, sino por qué lo hacés, diferenciando la inspiración genuina de la manipulación comercial o emocional.</li>
           </ul>
-          <button class="btn-ej" id="abrirPorque" aria-controls="panelPorque" aria-expanded="false">Explorar →</button>
+          <button class="btn-ej" id="abrirPorque" data-abre="panelPorque" aria-controls="panelPorque" aria-expanded="false">Explorar →</button>
         </div>
       </article>
       <article class="col">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-2">
-          <span class="mono">D</span>
           <span class="col-t">Los líderes comen al final</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
         <div class="col-body" id="ob-2" hidden>
-          <h4>Los líderes comen al final</h4>
-          <p class="mono">Leaders Eat Last · 2014</p>
-          <p>Contenido pendiente de tu material.</p>
-          <button class="btn-ej btn-obra" data-titulo="Los líderes comen al final">Explorar →</button>
+          <h4>Cómo construir un Círculo de Seguridad</h4>
+          <p>Fomenta la confianza y la cooperación en equipos.</p>
+          <p>Simon Sinek explica por qué algunos equipos confían a fondo y colaboran bajo presión, mientras otros se fragmentan por el miedo, el ego o la política interna. El libro une biología evolutiva, liderazgo y cultura de trabajo para mostrar qué pasa cuando quien lidera cuida primero a las personas.</p>
+          <div class="ctas"><button class="btn-ej" data-abre="panelPrincipio" aria-expanded="false" aria-controls="panelPrincipio">El principio →</button> <button class="btn-ej" data-abre="panelQuimica" aria-expanded="false" aria-controls="panelQuimica">La química del libro →</button></div>
+        
         </div>
       </article>
       <article class="col">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-3">
-          <span class="mono">D</span>
           <span class="col-t">Juntos es mejor</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
         <div class="col-body" id="ob-3" hidden>
           <h4>Juntos es mejor</h4>
-          <p class="mono">Together is Better: A Little Book of Inspiration · 2016</p>
-          <p>Contenido pendiente de tu material.</p>
-          <button class="btn-ej btn-obra" data-titulo="Juntos es mejor">Explorar →</button>
+          <p>Pura inspiración</p>
+          <p>Simon Sinek escribió Juntos es mejor y su primera edición se publicó en 2016. Es una fábula breve e ilustrada por Ethan M. Aldridge que retoma sus ideas sobre propósito, confianza y liderazgo en formato visual y directo.</p>
+          <div class="ctas"><button class="btn-ej" data-abre="panelAporta" aria-expanded="false" aria-controls="panelAporta">¿Qué nos aporta? →</button></div>
+        
         </div>
       </article>
       <article class="col">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-4">
-          <span class="mono">D</span>
           <span class="col-t">Encuentra tu porqué</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
         <div class="col-body" id="ob-4" hidden>
           <h4>Encuentra tu porqué</h4>
-          <p class="mono">Find Your Why · 2017</p>
-          <p>Contenido pendiente de tu material.</p>
-          <button class="btn-ej btn-obra" data-titulo="Encuentra tu porqué">Explorar →</button>
+          <p>Ejercicio paso a paso para personas y equipos</p>
+          <p>Encuentra tu porqué (escrito junto a David Mead y Peter Docker) es el manual práctico que convierte la teoría del Círculo Dorado de Empieza con el porqué en un ejercicio paso a paso para personas y equipos. Si el primer libro explica por qué importa tener un propósito, esta guía te muestra cómo redactarlo y llevarlo a la acción cotidiana.</p>
+          <div class="ctas"><button class="btn-ej" data-abre="panelQue" aria-expanded="false" aria-controls="panelQue">Qué es realmente →</button></div>
+        
         </div>
       </article>
       <article class="col">
         <button class="col-btn" aria-expanded="false" aria-controls="ob-5">
-          <span class="mono">D</span>
           <span class="col-t">El juego infinito</span>
           <span class="col-plus" aria-hidden="true">+</span>
         </button>
         <div class="col-body" id="ob-5" hidden>
-          <h4>El juego infinito</h4>
-          <p class="mono">The Infinite Game · 2019</p>
-          <p>Contenido pendiente de tu material.</p>
-          <button class="btn-ej btn-obra" data-titulo="El juego infinito">Explorar →</button>
+          <h4>Juegos finitos vs. juegos infinitos</h4>
+          <p>Cómo sostener el rumbo sin caer en atajos ni desgaste.</p>
+          <p>Elegí <strong>El Juego Infinito</strong> si querés ordenar decisiones estratégicas de largo plazo y evitar que el estrés por resultados inmediatos desvíe tus proyectos, y combinalo con herramientas tácticas semanales para bajarlo a tareas concretas.</p>
+          <div class="ctas"><button class="btn-ej" data-abre="panelFinitos" aria-expanded="false" aria-controls="panelFinitos">Juegos finitos vs. juegos infinitos →</button> <button class="btn-ej" data-abre="panelCinco" aria-expanded="false" aria-controls="panelCinco">5 prácticas de la mentalidad infinita →</button></div>
+        
         </div>
       </article>
     </div>
@@ -518,7 +538,7 @@
     </div>
     <div class="nombres">
       <span>Simon</span>
-      <button class="lect-btn" id="abrirLegado" aria-expanded="false" aria-controls="legado">Sinek<span class="etiqueta">I · Su legado</span></button>
+      <button class="lect-btn" id="abrirLegado" aria-expanded="false" aria-controls="legado">Sinek<span class="etiqueta">Su legado</span></button>
     </div>
   </div>
 </section>
@@ -569,44 +589,116 @@
   </ul>
 </aside>
 
-<div class="modal amplio" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
-  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar">Cerrar ×</button>
+<aside class="panel" id="panelPrincipio" role="dialog" aria-modal="true" aria-labelledby="panelPrincipioT" aria-hidden="true">
+  <button class="cerrar" id="cpanelPrincipio">Cerrar</button>
+  <h3 id="panelPrincipioT">El principio de "comer al final" y el Círculo de Seguridad</h3>
+  <ul>
+    <li><strong>De dónde viene la idea:</strong> Sinek parte de una costumbre militar en la que los soldados de menor rango comen primero y los oficiales de mayor rango van al final. En la práctica, significa que quien lidera protege el bienestar y la seguridad del grupo antes que su propio estatus o comodidad.</li>
+    <li><strong>Qué es el Círculo de Seguridad:</strong> Es un entorno interno donde las personas no tienen que gastar energía defendiéndose unas de otras. Al sentirse cuidadas adentro, el equipo puede enfocar su energía en resolver problemas reales o enfrentar amenazas externas.</li>
+    <li><strong>Qué pasa cuando falla:</strong> Cuando falta seguridad psicológica, aparece la desconfianza, se ocultan errores y cada uno se cubre la espalda para sobrevivir.</li>
+  </ul>
+</aside>
+<aside class="panel" id="panelQuimica" role="dialog" aria-modal="true" aria-labelledby="panelQuimicaT" aria-hidden="true">
+  <button class="cerrar" id="cpanelQuimica">Cerrar</button>
+  <h3 id="panelQuimicaT">La química del liderazgo en el libro</h3>
+  <p>Sinek explica cómo ciertas hormonas y neurotransmisores influyen en el ánimo, el vínculo y el estrés cotidiano:</p>
+  <ul>
+    <li><strong>Química del vínculo y el cuidado (endocitocina / serotonina):</strong> La serotonina acompaña el orgullo, el estatus sano y la pertenencia; la oxitocina (que Sinek llama endocitocina) sostiene la confianza, la empatía y la cooperación real.</li>
+    <li><strong>Química del empuje y el estrés (dopamina / cortisol):</strong> La dopamina impulsa a buscar metas y logros, pero si se abusa de ella puede generar impaciencia o desconexión. El cortisol ayuda a reaccionar ante el peligro inmediato, pero si se vuelve crónico agota, nubla el juicio y reduce la confianza.</li>
+    <li><strong>El riesgo de la "abstracción" y la "empatía":</strong> Sinek advierte que dirigir desde métricas frías o pantallas —sin ver a las personas— facilita tomar decisiones dañinas sin sentir su impacto humano.</li>
+  </ul>
+  <h4>3. Distracciones modernas y liderazgo</h4>
+  <ul>
+    <li><strong>Pantallas, métricas de corto plazo y dopamina fácil:</strong> El libro señala cómo la búsqueda de recompensas rápidas o el foco obsesivo en números inmediatos pueden erosionar relaciones profundas y paciencia estratégica.</li>
+    <li><strong>Cuidar el ritmo y las relaciones reales:</strong> Liderar bien exige presencia, tiempo de calidad y coherencia entre lo que se dice y lo que se hace.</li>
+  </ul>
+</aside>
+<aside class="panel" id="panelAporta" role="dialog" aria-modal="true" aria-labelledby="panelAportaT" aria-hidden="true">
+  <button class="cerrar" id="cpanelAporta">Cerrar</button>
+  <h3 id="panelAportaT">Qué aporta este libro</h3>
+  <ul>
+    <li><strong>Fábula sobre caminar acompañado:</strong> Plantea que avanzar hacia un sueño o un cambio resulta mucho más sostenible cuando caminás junto a personas en las que confiás, en lugar de intentar cargarlo todo en soledad.</li>
+    <li><strong>Reglas prácticas y frases clave:</strong> Condensa máximas breves sobre pedir ayuda, escuchar sin ponerte a la defensiva, cuidar a los demás y liderar con el ejemplo.</li>
+    <li><strong>Puente entre propósito y acción cotidiana:</strong> Funciona como recordatorio rápido para revisar si estás viviendo por inercia o con intención.</li>
+  </ul>
+</aside>
+<aside class="panel" id="panelQue" role="dialog" aria-modal="true" aria-labelledby="panelQueT" aria-hidden="true">
+  <button class="cerrar" id="cpanelQue">Cerrar</button>
+  <h3 id="panelQueT">Qué es realmente tu POR QUÉ y tu CÓMO</h3>
+  <ul>
+    <li><strong>Tu POR QUÉ se descubre, no se inventa:</strong> Sinek sostiene que nace de tus experiencias formativas y de cómo te sentís cuando estás en tu mejor momento natural. No es un puesto, una meta financiera ni tu familia en sí misma, sino tu contribución y el impacto que buscás generar en otros.</li>
+    <li><strong>La fórmula de declaración:</strong> Suele redactarse en una frase clara con la estructura: "Para [contribución a otros], de modo que [impacto que generás]".</li>
+    <li><strong>Tus CÓMO son tus fortalezas en acción:</strong> Mientras tu POR QUÉ es tu brújula estable, tus CÓMO son las conductas concretas y hábitos con los que llevás ese propósito a la realidad. Se escriben como acciones observables (no como palabras sueltas en una pared) y actúan como filtro diario para tomar decisiones.</li>
+    <li><strong>Tus QUÉ son los vehículos:</strong> Son tus proyectos, roles, productos, servicios o talleres. Pueden cambiar con el tiempo sin que cambie tu POR QUÉ.</li>
+  </ul>
+  <h4>2. El proceso práctico paso a paso</h4>
+  <p>La guía plantea hacer el descubrimiento idealmente con un compañero (alguien curioso que escuche sin juzgar y detecte patrones que vos no ves desde adentro):</p>
+  <ol>
+    <li><strong>Reuní historias reales (de 5 a 10 momentos):</strong> Buscá anécdotas concretas con fecha, lugar y emoción real —tanto picos de orgullo o plenitud como momentos difíciles o decisivos—.</li>
+    <li><strong>Contá las historias y detectá temas recurrentes:</strong> Quien te acompaña anota acciones, emociones y palabras que se repiten en dos o más historias. Esos temas muestran tu aporte natural y el efecto que dejás en los demás.</li>
+    <li><strong>Redactá y probá tu declaración:</strong> Escribí borradores breves en afirmativo y revisá si resuenan tanto en tu vida personal como en tu trabajo.</li>
+    <li><strong>Definí tus CÓMO (hasta 5 acciones clave):</strong> Elegí las conductas prácticas que te permiten sostener ese propósito en el día a día y usalas como criterio de decisión.</li>
+    <li><strong>Vivílo y compartilo:</strong> El propósito cobra fuerza cuando lo ponés en práctica y lo comunicás con claridad para alinear proyectos y personas.</li>
+  </ol>
+</aside>
+<aside class="panel" id="panelFinitos" role="dialog" aria-modal="true" aria-labelledby="panelFinitosT" aria-hidden="true">
+  <button class="cerrar" id="cpanelFinitos">Cerrar</button>
+  <h3 id="panelFinitosT">Juegos finitos vs. juegos infinitos</h3>
+  <ul>
+    <li><strong>Juegos finitos:</strong> Tienen jugadores conocidos, reglas fijas y un final claro con ganadores y perdedores definidos, como un partido o una carrera.</li>
+    <li><strong>Juegos infinitos:</strong> Los jugadores entran y salen, las reglas pueden cambiar y no hay un final cerrado, como ocurre en los negocios, el liderazgo o la vida misma. El error habitual es aplicar reglas finitas a un juego infinito y priorizar victorias rápidas sobre la continuidad.</li>
+  </ul>
+</aside>
+<aside class="panel" id="panelCinco" role="dialog" aria-modal="true" aria-labelledby="panelCincoT" aria-hidden="true">
+  <button class="cerrar" id="cpanelCinco">Cerrar</button>
+  <h3 id="panelCincoT">Las cinco prácticas de la mentalidad infinita</h3>
+  <p>Sinek propone cinco pilares para jugar a largo plazo en contextos cambiantes:</p>
+  <ul>
+    <li><strong>Avanzar con una Causa Justa:</strong> Sostener una visión grande y duradera que orienta decisiones año tras año, en lugar de perseguir solo métricas trimestrales.</li>
+    <li><strong>Construir equipos con confianza:</strong> Fomentar entornos donde las personas colaboren con seguridad y honestidad en vez de competir entre sí.</li>
+    <li><strong>Estudiar a los rivales dignos:</strong> Observar a competidores o referentes no para copiarlos ni destruirlos, sino para detectar puntos ciegos y mejorar tu propio oficio.</li>
+    <li><strong>Practicar la flexibilidad existencial:</strong> Mantener fidelidad a tu Causa Justa, pero estar dispuesto a cambiar tu modelo, producto o estrategia cuando cambia la realidad.</li>
+    <li><strong>Demostrar el coraje de liderar:</strong> Tomar decisiones de largo plazo que exigen paciencia, criterio y respaldo real, aun cuando resulten incómodas al inicio.</li>
+  </ul>
+</aside>
+<div class="modal" id="legado" role="dialog" aria-modal="true" aria-labelledby="legT" hidden>
+  <button class="cerrar-m" id="cerrarLeg" aria-label="Cerrar"><span></span><span></span></button>
   <h3 id="legT">Su legado</h3>
-  <p>Contenido pendiente de tu material.</p>
-</div>
-
-<div class="modal amplio" id="modalObra" role="dialog" aria-modal="true" aria-labelledby="obraT" hidden>
-  <button class="cerrar-m" id="cerrarObra" aria-label="Cerrar">Cerrar ×</button>
-  <h3 id="obraT">Obra</h3>
-  <p>Contenido pendiente de tu material.</p>
+  <div class="grid">
+    <div class="tile ancho">
+      <p>El legado de Simon Sinek radica en haber devuelto al centro de la estrategia, el trabajo y el liderazgo lo humano, el propósito y la mirada de largo plazo frente a la obsesión por los resultados inmediatos y la cultura puramente transaccional.</p>
+      <p>Más allá de haber popularizado un vocabulario común —como el porqué, el Círculo de Seguridad o la mentalidad infinita—, su aporte dejó cambios concretos en cómo piensan personas, equipos y organizaciones:</p>
+    </div>
+    <div class="tile"><span class="chip">1. Reemplazar el "qué" y el "cortoplacismo" por propósito y continuidad</span><div class="cuerpo"><ul>
+      <li><b>Un nuevo estándar de comunicación y dirección:</b> Sinek ayudó a que líderes, creadores y marcas dejaran de explicar solo qué hacen o qué venden para enfocarse en por qué lo hacen y qué creencia sostienen.</li>
+      <li><b>Corregir la trampa de los juegos finitos:</b> Su trabajo invitó a distinguir entre metas puntuales o métricas de corto plazo y proyectos que se construyen para perdurar, evitando sacrificar el futuro o los vínculos por una victoria rápida.</li>
+    </ul></div></div>
+    <div class="tile"><span class="chip">2. Redefinir el liderazgo como servicio y seguridad psicológica</span><div class="cuerpo"><ul>
+      <li><b>Del mando al cuidado:</b> Instaló la idea de que liderar no es tener autoridad ni estar arriba, sino asumir la responsabilidad de cuidar y desarrollar a las personas que están a cargo, construyendo entornos donde exista confianza real.</li>
+      <li><b>Cultura por encima del ego individual:</b> Su enfoque muestra que los equipos sólidos no se sostienen solo con incentivos o estrellas aisladas, sino con confianza mutua, respaldo y espacios donde se pueda hablar con honestidad sin miedo a ser castigado por pedir ayuda o señalar un problema.</li>
+    </ul></div></div>
+    <div class="tile"><span class="chip">3. Humanizar la ejecución en tiempos de presión y cambio</span><div class="cuerpo"><ul>
+      <li><b>Sostener lo humano en entornos exigentes:</b> En contextos marcados por el agotamiento, la prisa, la competencia y los cambios tecnológicos acelerados, su legado recuerda que los sistemas y las herramientas son medios, pero la confianza, la coherencia y el compromiso humano son lo que da sentido y continuidad.</li>
+      <li><b>Responsabilidad a largo plazo:</b> Comparar el liderazgo con comprometerse a acompañar a alguien en el tiempo —no solo con iniciar algo con entusiasmo— dejó una vara más madura sobre lo que implica sostener proyectos, equipos y comunidades.</li>
+    </ul></div></div>
+  </div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const veloM = $('veloM');
+const velo = $('velo'), veloM = $('veloM');
 function abrirLeg(){ $('legado').hidden = false; veloM.hidden = false; $('abrirLegado').setAttribute('aria-expanded','true'); $('cerrarLeg').focus(); }
 function cerrarLeg(){ $('legado').hidden = true; veloM.hidden = true; $('abrirLegado').setAttribute('aria-expanded','false'); $('abrirLegado').focus(); }
 $('abrirLegado').addEventListener('click', abrirLeg);
 $('cerrarLeg').addEventListener('click', cerrarLeg);
-veloM.addEventListener('click', () => { if (!$('legado').hidden) cerrarLeg(); if (!$('modalObra').hidden) cerrarObra(); });
+veloM.addEventListener('click', () => { if (!$('legado').hidden) cerrarLeg(); });
 
-function abrirObra(titulo){ $('obraT').textContent = titulo; $('modalObra').hidden = false; veloM.hidden = false; $('cerrarObra').focus(); }
-function cerrarObra(){ $('modalObra').hidden = true; veloM.hidden = true; $('cerrarObra').blur(); }
-document.querySelectorAll('.btn-obra').forEach(b => b.addEventListener('click', () => abrirObra(b.dataset.titulo)));
-$('cerrarObra').addEventListener('click', cerrarObra);
-
-const velo = $('velo'), pVal = $('panelValores');
-function abrirVal(){ pVal.classList.add('abierto'); velo.classList.add('abierto'); pVal.setAttribute('aria-hidden','false'); $('abrirValores').setAttribute('aria-expanded','true'); $('cerrarValores').focus(); }
-function cerrarVal(){ pVal.classList.remove('abierto'); velo.classList.remove('abierto'); pVal.setAttribute('aria-hidden','true'); $('abrirValores').setAttribute('aria-expanded','false'); $('abrirValores').focus(); }
-$('abrirValores').addEventListener('click', abrirVal);
-$('cerrarValores').addEventListener('click', cerrarVal);
-velo.addEventListener('click', () => { if (pVal.classList.contains('abierto')) cerrarVal(); if (pPorque.classList.contains('abierto')) cerrarPorque(); });
-
-const pPorque = $('panelPorque');
-function abrirPorque(){ pPorque.classList.add('abierto'); velo.classList.add('abierto'); pPorque.setAttribute('aria-hidden','false'); $('abrirPorque').setAttribute('aria-expanded','true'); $('cerrarPorque').focus(); }
-function cerrarPorque(){ pPorque.classList.remove('abierto'); velo.classList.remove('abierto'); pPorque.setAttribute('aria-hidden','true'); $('abrirPorque').setAttribute('aria-expanded','false'); $('abrirPorque').focus(); }
-$('abrirPorque').addEventListener('click', abrirPorque);
-$('cerrarPorque').addEventListener('click', cerrarPorque);
+function abrirP(p, btn){ cerrarTodosP(); p.classList.add('abierto'); velo.classList.add('abierto'); p.setAttribute('aria-hidden','false'); if (btn) { btn.setAttribute('aria-expanded','true'); p._btn = btn; } p.querySelector('.cerrar').focus(); }
+function cerrarP(p){ p.classList.remove('abierto'); p.setAttribute('aria-hidden','true'); velo.classList.remove('abierto'); if (p._btn) { p._btn.setAttribute('aria-expanded','false'); p._btn.focus(); p._btn = null; } }
+function cerrarTodosP(){ document.querySelectorAll('.panel.abierto').forEach(cerrarP); }
+document.querySelectorAll('[data-abre]').forEach(b => b.addEventListener('click', () => abrirP($(b.dataset.abre), b)));
+document.querySelectorAll('.panel .cerrar').forEach(c => c.addEventListener('click', () => cerrarP(c.closest('.panel'))));
+velo.addEventListener('click', cerrarTodosP);
 
 document.querySelectorAll('.col-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -627,9 +719,7 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (menu.classList.contains('on')) { menu.classList.remove('on'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.focus(); }
   else if (!$('legado').hidden) cerrarLeg();
-  else if (!$('modalObra').hidden) cerrarObra();
-  else if (pVal.classList.contains('abierto')) cerrarVal();
-  else if (pPorque.classList.contains('abierto')) cerrarPorque();
+  else cerrarTodosP();
 });
 </script>
 <script>
@@ -660,6 +750,16 @@ document.addEventListener('keydown', e => {
     } }
   }
   window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const abierto = !!document.querySelector('.modal:not([hidden])') || !!document.querySelector('.panel.abierto');
+    document.documentElement.classList.toggle('bloqueo', abierto);
+  };
+  new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  sync();
 })();
 </script>
 </body>
