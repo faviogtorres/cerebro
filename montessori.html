@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>María Montessori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
+  .cover h1 { font: 700 clamp(80px, 19vw, 300px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; max-width: 42ch; }
+
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(17px, 1.8vw, 24px)/1.05 var(--grotesk); letter-spacing: -0.01em; white-space: normal; max-height: calc(100% - 120px); text-align: left; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col:nth-child(3) .col-body > p { color: var(--bg); opacity: .8; }
+  .col-body dl { display: grid; gap: 18px; margin: 0; }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+  .col-body dd { margin: 4px 0 0; font-size: 16px; }
+  .col-body dd .acc { color: var(--accent); }
+  .col:nth-child(3) .col-body dd .acc { color: var(--bg); text-decoration: underline; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+
+  /* Paneles y modales */
+  .velo, .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 59; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .velo-m { background: rgba(0, 0, 0, .6); z-index: 20; opacity: 1; pointer-events: auto; }
+  .velo-m[hidden] { display: none; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(460px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 60; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { position: sticky; top: 22px; float: right; margin: -14px 0 0 16px; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; z-index: 2; }
+  .panel .cerrar span { display: block; width: 20px; height: 1.5px; background: var(--ink); }
+  .panel .cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .panel .cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel dl { display: grid; gap: 22px; margin: 0; }
+  .panel dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .panel dd { margin: 6px 0 0; font-size: 16px; }
+  .indice-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .ind { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); font: 500 11px/1 var(--mono); color: var(--muted); background: none; padding: 0; cursor: pointer; }
+  .ind:hover, .ind:focus-visible { border-color: var(--accent); outline: none; }
+  .ind.actual { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .detalle { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; font-size: 16px; min-height: 96px; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .col-body[hidden] { display: none; }
+    .indice-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Menú hamburguesa: perfiles de mentores */
+  .cover-top { padding-right: 72px; }
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+  .volver-inicio { position: fixed; top: 22px; left: 6vw; z-index: 45; height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #161616; color: var(--ink); text-decoration: none; font: 700 15px/1 var(--grotesk); letter-spacing: -0.01em; transition: border-color .25s ease; }
+  .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
+  @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
+  .isotipo { width: 22px; height: 22px; flex: none; color: var(--accent); display: inline-block; vertical-align: middle; }
+
+  /* Pie de firma (igual en todas las fichas y el home) */
+  footer.pie-firma { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; background: none; }
+  .pie-firma .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .pie-firma .corazon { color: var(--accent); }
+  .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .pie-firma .ig:hover { color: var(--accent); }
+
+/* Modal Terapia cognitiva: verde, grande, en tarjetas */
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .tile p.lead { font: italic 400 clamp(22px, 2.4vw, 30px)/1.25 var(--serif); }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .flujo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal .flujo span, .modal .cols span { border: 1px solid #0e0e0e; padding: 10px 12px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .modal .flujo span:nth-child(3) { background: #0e0e0e; color: #a6ffd6; }
+  .modal .flujo i { font-style: normal; font-size: 18px; }
+  .modal .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .modal .cols span { text-align: center; padding: 12px 6px; font-size: 11px; }
+  .modal .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .modal .pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; }
+  .modal .pasos b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .nota { font-size: 13px !important; border-top: 1px solid #0e0e0e; padding-top: 12px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .modal .cerrar-m:hover, .modal .cerrar-m:focus-visible { border-color: #0e0e0e; outline: none; }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid, .modal .cols { grid-template-columns: 1fr; } }
+  .velo-m { z-index: 20; }
+  .modal { z-index: 60; }
+  .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Respiro lateral y responsive (todas las fichas) */
+  .wrap { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); }
+  section > :not(.wrap):not(.cover) { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); box-sizing: border-box; }
+  @media (max-width: 760px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    summary > span:not(.mas) { min-width: 0; overflow-wrap: anywhere; }
+    summary .mas { flex: none; }
+  }
+  .panel ul { margin: 0 0 18px; padding: 0 0 0 20px; }
+  .panel li { margin-bottom: 10px; line-height: 1.55; }
+  .panel h3 { margin-top: 72px; }
+  .panel p.destacado { font: italic 400 clamp(20px, 2vw, 26px)/1.35 var(--serif); color: var(--accent); margin-top: 26px; }
+  .frase p { max-width: min(1000px, 100%); }
+  .panel h4.sub-h { margin: 44px 0 18px; font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--grotesk); color: var(--ink); }
+  /* Módulo 03: jerarquía de necesidades */
+  .modulo { padding: 40px 0 96px; }
+  .jer { margin: 8px 0 56px; }
+  .jer-k { margin: 0; font: 900 clamp(22px, 3.6vw, 44px)/1 var(--grotesk); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+  .jer-a { margin: 10px 0 24px; font: 800 clamp(13px, 1.5vw, 18px)/1.2 var(--grotesk); text-transform: uppercase; color: var(--muted); }
+  .jer-svg { display: block; width: 100%; height: auto; }
+  .jer-lbl { font: 700 17px/1 var(--grotesk); letter-spacing: .02em; fill: var(--ink); dominant-baseline: middle; }
+  .jer-num { font: 700 22px/1 var(--grotesk); fill: #0e0e0e; dominant-baseline: middle; }
+  .jer-list { display: none; }
+  .jer-tabla-wrap { overflow-x: auto; margin: 16px 0 40px; }
+  .jer-tabla { width: 100%; border-collapse: collapse; min-width: 560px; font: 400 16px/1.5 var(--grotesk); color: #d4d1ca; }
+  .jer-tabla th { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 20px 14px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td { text-align: left; vertical-align: top; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td:first-child { color: var(--accent); font-weight: 700; }
+  .jer-tabla td:nth-child(2) { color: var(--ink); font-weight: 700; }
+  .modulo .sub, .modulo h4.sub { margin: 64px 0 18px; font: 700 clamp(22px, 2.6vw, 34px)/1.15 var(--grotesk); letter-spacing: -0.01em; color: var(--ink); }
+  .jer-ul { list-style: none; margin: 8px 0 28px; padding: 0; }
+  .jer-ul li { position: relative; padding: 0 0 14px 28px; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .jer-ul strong { color: var(--ink); }
+  /* Módulo 03: lectura editorial después de la tabla */
+  .ed-lead { margin: 0 0 clamp(48px, 6vw, 80px); max-width: 22ch; font: 400 clamp(32px, 4.2vw, 60px)/1.1 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .ed-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin: 0 0 clamp(48px, 6vw, 80px); }
+  .ed-nota { margin: 0; padding-top: 10px; font: 400 17px/1.65 var(--grotesk); color: var(--muted); }
+  .ed-pero { margin: 0; font: italic 400 clamp(24px, 2.6vw, 34px)/1.3 var(--serif); color: var(--accent); }
+  .ed-texto { margin: 0 0 clamp(56px, 7vw, 96px); max-width: 60ch; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso { background: #1a1a18; padding: clamp(32px, 4.5vw, 64px); margin: 0 0 clamp(56px, 7vw, 96px); }
+  .ed-aviso h4.sub { margin: 0 0 28px; max-width: 24ch; }
+  .ed-aviso p { margin: 0 0 18px; max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso p:last-child { margin-bottom: 0; }
+  .jer-grid { list-style: none; margin: 0 0 clamp(56px, 7vw, 96px); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .jer-grid li { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 40px); background: #0e0e0e; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-grid strong { font: 700 clamp(20px, 2vw, 26px)/1.15 var(--grotesk); color: var(--ink); }
+  .ed-cierre { margin: 0; max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  /* Ajuste editorial: una sola superficie (el bloque de omisión); el resto en tipografía */
+  .ed-lead { font-size: clamp(34px, 4.6vw, 64px); max-width: 20ch; }
+  .ed-nota { font-size: 17px; color: var(--muted); }
+  .ed-pero { padding: 0; }
+  .ed-texto { max-width: 60ch; margin-bottom: clamp(56px, 7vw, 96px); }
+  .ed-aviso { border-top: 0; }
+  .ed-aviso h4.sub { font-size: clamp(30px, 3.6vw, 48px); max-width: 20ch; }
+  .jer-grid { background: transparent; border: 0; gap: 0; }
+  .jer-grid li { background: transparent; border-bottom: 1px solid var(--line); padding: clamp(20px, 2.4vw, 32px) 0; }
+  .jer-grid li:nth-child(odd) { padding-right: 32px; }
+  .jer-grid li:nth-child(even) { padding-left: 32px; }
+  .ed-cierre { max-width: 28ch; padding: 0; background: transparent; }
+  @media (max-width: 760px) {
+    .jer-grid li:nth-child(odd), .jer-grid li:nth-child(even) { padding: 20px 0; }
+  }
+  @media (max-width: 760px) {
+    .ed-dos, .jer-grid { grid-template-columns: 1fr; }
+    .ed-nota { padding-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .jer-svg .jer-lbl, .jer-svg .jer-bar { display: none; }
+    .jer-svg { max-width: 360px; margin: 0 auto; }
+    .jer-list { display: flex; flex-direction: column; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
+    .jer-list li { display: flex; align-items: center; gap: 14px; font: 700 15px/1.2 var(--grotesk); color: var(--ink); background: #1a1a18; padding: 12px 16px; }
+    .jer-mn { display: inline-flex; flex: none; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; color: #0e0e0e; font: 700 15px/1 var(--grotesk); }
+  }
+  /* Módulo 04: diagnóstico personal de necesidades */
+  .diag { padding: 40px 0 120px; }
+  .diag .etapa[hidden] { display: none !important; }
+  .etapa:focus { outline: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .diag-titulo { margin: 0 0 28px; max-width: 20ch; font: 400 clamp(34px, 4.6vw, 64px)/1.1 var(--serif); color: var(--ink); }
+  .diag-desc { max-width: 60ch; margin: 0 0 18px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .diag-nota { max-width: 60ch; margin: 40px 0 0; font: 400 14px/1.6 var(--mono); color: var(--muted); }
+  .diag-btn, .diag-sec { cursor: pointer; font: 700 16px/1 var(--grotesk); padding: 16px 26px; border-radius: 0; }
+  .diag-btn { background: var(--accent); color: #0e0e0e; border: 1px solid var(--accent); }
+  .diag-sec { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .diag-btn:focus-visible, .diag-sec:focus-visible, .dim-ctl input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .dims { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .dim-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .dim h3 { margin: 0; font: 700 clamp(22px, 2.6vw, 32px)/1.15 var(--grotesk); color: var(--ink); }
+  .dim-v { font: 700 clamp(28px, 3vw, 40px)/1 var(--grotesk); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .dim-d { margin: 12px 0 8px; max-width: 64ch; font: 400 15px/1.6 var(--grotesk); color: var(--muted); }
+  .dim-q { margin: 0 0 22px; max-width: 40ch; font: italic 400 clamp(19px, 2vw, 24px)/1.35 var(--serif); color: #d4d1ca; }
+  .dim-bar { height: 2px; background: var(--line); margin-bottom: 18px; }
+  .dim-bar i { display: block; height: 100%; width: 50%; background: var(--accent); transition: width .25s ease; }
+  .dim-ctl { display: block; }
+  .dim-ctl input { width: 100%; accent-color: #a6ffd6; margin: 0; }
+  .dim-esc { margin: 12px 0 0; font: 400 14px/1.4 var(--mono); color: var(--muted); }
+  .radar { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto 40px; }
+  .rg { fill: none; stroke: var(--line); }
+  .ra { stroke: var(--line); }
+  .rl { fill: #d4d1ca; font: 600 14px var(--grotesk); dominant-baseline: middle; }
+  .rp { fill: rgba(166, 255, 214, .16); stroke: var(--accent); stroke-width: 2; }
+  .rd { fill: var(--accent); }
+  .dim-res { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim-res li { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font: 700 17px/1.3 var(--grotesk); color: var(--ink); }
+  .dim-res span:last-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .int h4 { margin: 56px 0 14px; font: 700 clamp(22px, 2.4vw, 30px)/1.15 var(--grotesk); color: var(--ink); }
+  .int h4:first-child { margin-top: 0; }
+  .int p { max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .int ul { list-style: none; margin: 0; padding: 0; }
+  .int li { max-width: 60ch; padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .int .rec-g { margin-bottom: 32px; }
+  .int .rec-n { display: block; margin-bottom: 4px; font: 700 clamp(18px, 2vw, 22px)/1.3 var(--grotesk); color: var(--accent); }
+  .int p.pregunta { max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .dim-bar i { transition: none; } }
+  /* Bloque verde a ancho completo: Peak Experiences */
+  .peak { background: #a6ffd6; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .peak h2 { margin: 0 0 40px; font: 700 clamp(44px, 7vw, 104px)/0.95 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; }
+  .peak p { max-width: 60ch; margin: 0 0 24px; font: 400 18px/1.6 var(--grotesk); color: #0e0e0e; }
+  .peak .peak-intro { font: 500 clamp(22px, 2.6vw, 34px)/1.25 var(--grotesk); max-width: 30ch; }
+  .peak-lista { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid rgba(14, 14, 14, .25); max-width: 60ch; }
+  .peak-lista li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid rgba(14, 14, 14, .25); font: 500 18px/1.45 var(--grotesk); color: #0e0e0e; }
+  .peak-lista li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 10px; border-radius: 50%; background: #0e0e0e; }
+  .peak-cta { margin-top: 24px; cursor: pointer; background: #0e0e0e; color: #a6ffd6; border: 1px solid #0e0e0e; padding: 18px 28px; font: 700 17px/1 var(--grotesk); border-radius: 0; }
+  .peak-cta:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 3px; }
+  @media (max-width: 760px) { .peak-lista li { font-size: 16px; } }
+  /* Numeración del bloque verde */
+  .peak-n { display: block; margin-bottom: 40px; font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); letter-spacing: -0.04em; color: #0e0e0e; }
+  /* 06: autotrascendencia, editorial en columna */
+  .auto { padding: 120px 0; }
+  .auto .cap { margin-bottom: 56px; }
+  .auto-lead { max-width: 28ch; margin: 0 0 40px; font: 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--ink); }
+  .auto p { max-width: 60ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .auto-cta, .esp-cta { cursor: pointer; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 18px 26px; font: 700 16px/1 var(--grotesk); border-radius: 0; margin-top: 16px; }
+  .auto-cta:focus-visible, .esp-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .panel-pregunta { font: italic 400 clamp(20px, 2vw, 24px)/1.5 var(--serif) !important; color: var(--accent) !important; }
+  /* 07: espiritualidad, en dos columnas con cap fijo */
+  .esp { padding: 120px 0; border-top: 1px solid var(--line); }
+  .esp-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .esp-cap { position: static; margin: 0; display: block; }
+  .esp-cap .n { margin-bottom: 28px; }
+  .esp-cap h2 { margin-right: 24px; }
+  .esp-cap h2 { font: italic 400 clamp(44px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -0.01em; }
+  .esp-txt p { max-width: 58ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .esp-nota { padding-left: 22px; border-left: 1px solid var(--accent); color: var(--muted) !important; }
+  .esp-sintesis { grid-column: 1 / -1; max-width: 24ch; margin: 80px 0 0 !important; font: italic 400 clamp(32px, 4.4vw, 60px)/1.15 var(--serif); color: var(--accent); }
+  .ej-lista { margin: 8px 0 0; padding-left: 26px; }
+  .ej-lista li { margin-bottom: 14px; font: 400 17px/1.5 var(--grotesk); color: #d4d1ca; }
+  /* 08: obras como índice */
+  .obras-m { padding: 40px 0 120px; }
+  .obras-idx { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  /* Acordeón de obras: igual que en las demás fichas */
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: #0e0e0e; }
+  .col:nth-child(3) .mono { color: #0e0e0e; opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(17px, 1.8vw, 24px)/1.05 var(--grotesk); letter-spacing: -0.01em; white-space: normal; max-height: calc(100% - 120px); text-align: left; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  @media (max-width: 760px) {
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; }
+    .col-btn { position: relative; flex-direction: row; width: 100%; height: 72px; padding: 0 22px; }
+    .col-t { writing-mode: horizontal-tb; transform: none; margin: 0 16px 0 0; font-size: 20px; white-space: normal; }
+    .col.open { flex-grow: 0; }
+    .col.open .col-btn { width: 100%; border-right: 0; height: 72px; }
+    .col-body { position: static; width: auto; height: auto; padding: 24px 22px; }
+  }
+  /* 09: legado */
+  .leg-m { padding: 40px 0 140px; }
+  .nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  /* Modal de legado (verde, como en las demás fichas) */
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .cuerpo ul { margin: 0; padding-left: 18px; }
+  .modal .cuerpo li { margin-bottom: 8px; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 760px) {
+    .esp-in { grid-template-columns: 1fr; }
+    .esp-cap { position: static; }
+    .modal { padding: 64px 22px 28px; height: 92vh; }
+    .modal .grid { grid-template-columns: 1fr; }
+    .obras-idx li { flex-direction: column; gap: 6px; }
+  }
+  .col-body > p { margin: 0 0 26px; max-width: 46ch; font: 400 16px/1.6 var(--grotesk); color: var(--muted); }
+  .col:nth-child(3) .col-body > p { color: #0e0e0e; opacity: .85; }
+  /* 09: frases importantes, con ritmo de lectura alternado */
+  .fr { padding: 120px 0; }
+  .fr-lista { display: grid; gap: clamp(72px, 9vw, 128px); }
+  .fr-item { margin: 0; max-width: 1000px; }
+  .fr-item:nth-child(even) { margin-left: auto; }
+  .fr-item blockquote { margin: 0; font: italic 400 clamp(34px, 4.6vw, 66px)/1.12 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .fr-item figcaption { margin-top: 28px; max-width: 44ch; padding-left: 22px; border-left: 1px solid var(--accent); font: 400 18px/1.6 var(--grotesk); color: #d4d1ca; }
+  .fr-destacar { margin: 120px 0 0; padding-top: 48px; border-top: 1px solid var(--line); max-width: 34ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (max-width: 760px) {
+    .fr-item:nth-child(even) { margin-left: 0; }
+  }
+  @media (max-width: 760px) {
+    .acordeon .col { overflow: visible; }
+    .acordeon .col-btn { height: auto; min-height: 72px; padding: 18px 22px; align-items: center; }
+    .acordeon .col-t { max-height: none; margin: 0 16px 0 auto; }
+  }
+  /* Lectura de las obras: columna abierta más ancha, texto con aire */
+  @media (min-width: 761px) {
+    .acordeon .col.open { flex-grow: 9; }
+    .acordeon .col-body { width: calc(100% - 84px); padding: 56px 56px 48px; }
+    .acordeon .col-body h4 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; max-width: 18ch; margin: 0 0 36px; }
+    .acordeon .col-body > p { max-width: 58ch; margin: 0; font: 400 18px/1.75 var(--grotesk); color: #d4d1ca; }
+    .acordeon .col:nth-child(3) .col-body > p { color: #0e0e0e; opacity: 1; }
+  }
+
+  .pend { color: #8d887e; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+  .obras-h .fila { display: grid; grid-template-columns: minmax(0,1.2fr) 130px minmax(0,2fr); gap: 32px; padding: 28px 0; border-top: 1px solid #2a2926; align-items: baseline; }
+  .obras-h .fila:last-child { border-bottom: 1px solid #2a2926; }
+  .obras-h .ob-t { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; }
+  .obras-h .ob-a { font-family: var(--mono); font-size: 14px; color: #8d887e; }
+  .obras-h .ob-q { font-size: 18px; line-height: 1.6; color: #d4d1ca; }
+  .pq { border: 1px solid #2a2926; padding: 18px 20px; margin-top: 14px; }
+  .pq b { display: block; font-family: var(--mono); color: #a6ffd6; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+  @media (max-width: 760px) { .obras-h .fila { grid-template-columns: 1fr; gap: 8px; } }
+
+  section.pilares { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px, 10vw, 140px) 0; }
+  .pilares .cap .n { color: #0e0e0e; }
+  .pilares .cap h2 { color: #0e0e0e; }
+  .pilares .enlace { color: #0e0e0e; border-bottom-color: #0e0e0e; }
+  .pil-list { border-top: 1px solid #0e0e0e; margin-top: 56px; }
+  .pil { border-bottom: 1px solid #0e0e0e; }
+  .pil-btn { width: 100%; display: grid; grid-template-columns: 64px 1fr 36px; align-items: center; gap: 20px; background: none; border: 0; padding: 30px 0; text-align: left; color: #0e0e0e; cursor: pointer; font: 700 clamp(26px, 3.6vw, 48px)/1.05 var(--grotesk); letter-spacing: -0.02em; }
+  .pil-btn .pn { font: 500 14px/1 var(--mono); }
+  .pil-btn .pm { position: relative; width: 22px; height: 22px; justify-self: end; }
+  .pil-btn .pm::before, .pil-btn .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0e0e0e; transition: transform .3s ease; }
+  .pil-btn .pm::after { transform: rotate(90deg); }
+  .pil-btn[aria-expanded="true"] .pm::after { transform: rotate(0deg); }
+  .pil-btn:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 4px; }
+  .pil-body { padding: 0 0 48px 84px; max-width: 820px; }
+  .pil-body[hidden] { display: none; }
+  .pil-body p, .pil-body li { font-size: 18px; line-height: 1.7; color: #0e0e0e; }
+  .pil-body ul { padding-left: 20px; margin: 12px 0 24px; }
+  .pil-body .destacado-v { font: 700 clamp(22px, 2.6vw, 30px)/1.25 var(--grotesk); margin: 24px 0; }
+  .planos-fig { margin: 48px 0 40px; background: #121210; padding: clamp(20px, 4vw, 48px); }
+  .planos-fig svg { width: 100%; height: auto; display: block; }
+  .planos-cta { display: grid; gap: 0; margin: 24px 0 0; border-top: 1px solid #0e0e0e; }
+  .planos-cta button { background: none; border: 0; border-bottom: 1px solid #0e0e0e; padding: 22px 0; text-align: left; color: #0e0e0e; cursor: pointer; display: grid; grid-template-columns: 90px 1fr auto; gap: 16px; align-items: baseline; font: 700 clamp(20px, 2.4vw, 30px)/1.1 var(--grotesk); }
+  .planos-cta button span.s { font: 400 14px/1.4 var(--mono); }
+  .planos-cta button:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 2px; }
+  .tabla { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  .tabla th { font: 500 12px/1.4 var(--mono); color: #8d887e; text-align: left; padding: 12px 10px; border-bottom: 1px solid #2a2926; }
+  .tabla td { padding: 16px 10px; border-bottom: 1px solid #2a2926; vertical-align: top; color: #efede8; line-height: 1.5; font-size: 16px; }
+  .tabla td:first-child { color: #a6ffd6; font-family: var(--grotesk); font-weight: 700; white-space: nowrap; }
+  .pl-big { font: 700 clamp(56px, 8vw, 84px)/1 var(--grotesk); color: #a6ffd6; margin: 8px 0 12px; letter-spacing: -0.03em; }
+  .pl-sub { font: 400 14px/1.5 var(--mono); color: #8d887e; margin: 0 0 20px; }
+  .panel .pq-txt { font-size: 16px; line-height: 1.6; color: #d4d1ca; }
+  @media (max-width: 760px) { .pil-body { padding-left: 0; } .pil-btn { grid-template-columns: 44px 1fr 28px; gap: 12px; } .planos-cta button { grid-template-columns: 1fr; gap: 6px; } }
+  section.legado { border-top: 1px solid #2a2926; }
+  .pil-body h4.sub-pil { font: 700 clamp(20px,2.2vw,26px)/1.2 var(--grotesk); margin: 28px 0 14px; color: #0e0e0e; }
+
+  section.cosmo { border-top: 1px solid #2a2926; }
+  .cosmo .cos-lead { font: 400 clamp(24px,2.8vw,36px)/1.35 var(--serif); color: #efede8; max-width: 880px; margin: 8px 0 32px; }
+  .cosmo p { max-width: 760px; font-size: 18px; line-height: 1.75; color: #d4d1ca; margin: 0 0 18px; }
+  .cos-list { list-style: none; padding: 0; margin: 16px 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; max-width: 880px; border-top: 1px solid #2a2926; }
+  .cos-list li { padding: 14px 0; border-bottom: 1px solid #2a2926; font-size: 17px; color: #d4d1ca; }
+  .cos-fig { margin: 56px 0 64px; max-width: 880px; }
+  .cos-fig svg { width: 100%; height: auto; display: block; }
+  .cos-h3 { font: 700 clamp(28px,3.4vw,44px)/1.1 var(--grotesk); letter-spacing: -0.02em; color: #efede8; margin: 64px 0 24px; }
+  .cos-relatos { list-style: none; padding: 0; margin: 20px 0 36px; max-width: 880px; }
+  .cos-relatos li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline; padding: 20px 0; border-top: 1px solid #2a2926; font: 600 clamp(20px,2.2vw,28px)/1.25 var(--grotesk); color: #efede8; }
+  .cos-relatos li:last-child { border-bottom: 1px solid #2a2926; }
+  .cos-relatos .mn { font: 500 14px/1 var(--mono); color: #a6ffd6; }
+  .cosmo .cos-frase { font: italic 400 clamp(32px,4.4vw,60px)/1.12 var(--serif); color: #a6ffd6; max-width: 900px; margin: 16px 0 48px; }
+  .cos-nota { border-left: 2px solid #a6ffd6; padding-left: 22px; color: #8d887e !important; font-size: 16px !important; }
+  @media (max-width: 760px) { .cos-list { grid-template-columns: 1fr; } .cos-relatos li { grid-template-columns: 52px 1fr; } }
+
+  section.ideas { background: #ffffff; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.ideas .cap .n { color: #0e0e0e; }
+  section.ideas .cap h2 { color: #0e0e0e; }
+  .ideas-lead, .ideas-lead2 { font-size: 18px; line-height: 1.7; color: #3a3935; max-width: 760px; margin: 0 0 18px; }
+  .ideas-lead2 { margin-bottom: 48px; }
+  .id-tabla { border-top: 1px solid #0e0e0e; }
+  .id-row { display: grid; grid-template-columns: 160px minmax(0,1.1fr) minmax(0,1fr); gap: 32px; padding: 26px 0; border-bottom: 1px solid #e5e4df; align-items: baseline; }
+  .id-row.id-head { padding: 16px 0; font: 500 14px/1.4 var(--mono); color: #8d887e; border-bottom: 1px solid #e5e4df; }
+  .id-k { font: 700 22px/1.2 var(--grotesk); color: #0e0e0e; }
+  .id-f { font: italic 400 clamp(20px,2vw,26px)/1.3 var(--serif); color: #0e0e0e; }
+  .id-s { font-size: 17px; line-height: 1.6; color: #3a3935; }
+  .id-row.id-head .id-k, .id-row.id-head .id-f, .id-row.id-head .id-s { font: 500 14px/1.4 var(--mono); color: #8d887e; }
+  .id-nota { margin: 48px 0 0; max-width: 760px; border-left: 2px solid #0e0e0e; padding-left: 22px; font-size: 17px; line-height: 1.7; color: #3a3935; }
+  section.sintesis { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.sintesis .cap .n, section.sintesis .cap h2 { color: #0e0e0e; }
+  .sin-list { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; counter-reset: none; }
+  .sin-list li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; padding: 26px 0; border-top: 1px solid #0e0e0e; }
+  .sin-list .nn { font: 700 clamp(44px,5vw,64px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .sin-list .nt { font: 500 clamp(18px,1.8vw,22px)/1.35 var(--grotesk); padding-top: 6px; }
+  @media (max-width: 760px) { .id-row { grid-template-columns: 1fr; gap: 6px; } .id-row.id-head { display: none; } .sin-list { grid-template-columns: 1fr; } }
+
+  .lg-nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8d887e; }
+  .lg-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: #8d887e; transition: color .2s; }
+  .lg-btn:hover, .lg-btn:focus-visible, .lg-btn[aria-expanded="true"] { color: #a6ffd6; }
+  .lg-etq { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  section.legado { padding-bottom: 120px; }
+  .velo-leg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 59; }
+  .velo-leg[hidden], .modal-leg[hidden] { display: none; }
+  .modal-leg { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 60; }
+  .modal-leg h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .lg-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .lg-tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .lg-tile p { margin: 0; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .lg-lista { margin: 0; padding-left: 22px; }
+  .lg-lista li { margin-bottom: 10px; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-cerrar { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .lg-cerrar span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .lg-cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .lg-cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (min-width: 721px) { .lg-ancho { } }
+  @media (max-width: 720px) { .modal-leg { padding: 64px 22px 28px; height: 92vh; } }
+</style>
+</head>
+
+<body>
+<a class="volver-inicio" href="index.html" aria-label="Astreon, volver al inicio"><svg class="isotipo" viewBox="0 0 300 260" aria-hidden="true" focusable="false"><path fill-rule="evenodd" fill="currentColor" d="M150 40 C110 20 60 40 58 90 C30 100 28 150 60 165 C58 200 100 228 140 220 L150 232 L160 220 C200 228 242 200 240 165 C272 150 270 100 242 90 C240 40 190 20 150 40 Z M150.0 64.0 L165.3 105.0 L209.0 106.8 L174.7 134.0 L186.4 176.2 L150.0 152.0 L113.6 176.2 L125.3 134.0 L91.0 106.8 L134.7 105.0 Z"/></svg>Astreon</a>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 15 mentores</p><ul class='menu-lista'><li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li><li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li><li><a class='ml inactiva actual' href='montessori.html' aria-current='page'><span class='mn'>03</span><span class='mnom'>María Montessori</span></a></li><li><a class='ml hecho' href='maslow.html'><span class='mn'>04</span><span class='mnom'>Abraham Maslow</span></a></li><li><a class='ml hecho' href='munger.html'><span class='mn'>05</span><span class='mnom'>Charlie Munger</span></a></li><li><a class='ml hecho' href='buffett.html'><span class='mn'>06</span><span class='mnom'>Warren Buffett</span></a></li><li><a class='ml hecho' href='rohn.html'><span class='mn'>07</span><span class='mnom'>Jim Rohn</span></a></li><li><a class='ml hecho' href='katie.html'><span class='mn'>08</span><span class='mnom'>Byron Katie</span></a></li><li><a class='ml hecho' href='tracy.html'><span class='mn'>09</span><span class='mnom'>Brian Tracy</span></a></li><li><a class='ml hecho' href='steve-jobs.html'><span class='mn'>10</span><span class='mnom'>Steve Jobs</span></a></li><li><a class='ml hecho' href='robbins.html'><span class='mn'>11</span><span class='mnom'>Tony Robbins</span></a></li><li><a class='ml hecho' href='dispenza.html'><span class='mn'>12</span><span class='mnom'>Joe Dispenza</span></a></li><li><a class='ml hecho' href='brown.html'><span class='mn'>13</span><span class='mnom'>Brené Brown</span></a></li><li><a class='ml hecho' href='sinek.html'><span class='mn'>14</span><span class='mnom'>Simon Sinek</span></a></li><li><a class='ml hecho' href='ries.html'><span class='mn'>15</span><span class='mnom'>Eric Ries</span></a></li></ul></div></nav>
+
+<header class="cover">
+  <canvas class="retrato-puntos" data-src="img/maria-montessori-recorte.png" aria-hidden="true"></canvas>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">María<br>Montessori
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/maria-montessori.png" alt="Retrato en blanco y negro de María Montessori, con collar de perlas.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="mono">Nacimiento: 31 de agosto de 1870, Chiaravalle, Italia · Muerte: 6 de mayo de 1952, Noordwijk, Países Bajos</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <p>Montessori construyó su pensamiento a partir de la observación sistemática de niños y de una práctica educativa concreta. Su obra combina filosofía, pedagogía, antropología, psicología del desarrollo y una propuesta social y política.</p>
+        <p>Maria Tecla Artemisia Montessori fue médica, pedagoga, científica, antropóloga y filósofa italiana. Nació el 31 de agosto de 1870 en Chiaravalle, Italia, y murió el 6 de mayo de 1952 en Noordwijk, Países Bajos.</p>
+        <p>Es conocida mundialmente por desarrollar el método Montessori, pero reducirla a una metodología educativa sería quedarse corto. Su propuesta fue mucho más ambiciosa: comprender cómo se construye el ser humano y cómo la sociedad puede crear condiciones para que cada persona desarrolle su potencial sin ser sometida a modelos externos de normalización.</p>
+        <p>La Stanford Encyclopedia of Philosophy la reconoce no solamente como pedagoga, sino también como psicóloga, antropóloga, médica, crítica cultural y filósofa. Su método está presente hoy en más de 15.000 escuelas de distintos países, según esa publicación</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>No debemos tratar al niño como un recipiente que necesita ser llenado, sino como un ser humano en desarrollo al que debemos proporcionar las condiciones para construir su propia personalidad.</p>
+  <button class="enlace" data-abre="panelPreguntas" aria-controls="panelPreguntas" aria-expanded="false" style="margin-top:48px">Sus grandes preguntas <span class="flecha" aria-hidden="true">↗</span></button>
+</section>
+
+<section class="pilares">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">02</div>
+      <div><h2>Los pilares fundamentales de su pensamiento</h2></div>
+    </div>
+    <div class="pil-list">
+    <div class="pil">
+      <button class="pil-btn" type="button" aria-expanded="false" aria-controls="pilA"><span class="pn">01</span><span>La mente absorbente</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="pil-body" id="pilA" hidden>
+        <p>Uno de sus conceptos más conocidos.</p>
+        <p>Montessori sostenía que, durante los primeros años de vida, el niño posee una capacidad extraordinaria para absorber información de su entorno de manera espontánea, inconsciente y global.</p>
+        <p>No aprende únicamente porque alguien le enseñe. Aprende viviendo.</p>
+        <p>Absorbe:</p>
+        <ul>
+          <li>El lenguaje.</li>
+          <li>Los movimientos.</li>
+          <li>Las costumbres.</li>
+          <li>Los comportamientos.</li>
+          <li>Las relaciones.</li>
+          <li>Los sonidos.</li>
+          <li>Las estructuras culturales.</li>
+          <li>Las formas de interacción con el mundo.</li>
+        </ul>
+        <p>Para Montessori, el niño no nace con una personalidad completamente formada. La construye mediante su interacción con el ambiente.</p>
+        <button class="enlace" type="button" data-abre="pnlAbsorbente" aria-controls="pnlAbsorbente" aria-expanded="false" style="margin:12px 0 28px">Dos momentos de la mente absorbente <span class="flecha" aria-hidden="true">↗</span></button>
+        <p class="destacado-v"><strong>Implicación profunda:</strong> el entorno no es un simple escenario donde sucede el desarrollo. Es uno de los factores que participa activamente en la construcción de la persona.</p>
+        <p>Esto tiene consecuencias enormes para la crianza, la educación y también para la forma en que los adultos diseñamos nuestros propios ambientes.</p>
+      </div>
+    </div>
+    <div class="pil">
+      <button class="pil-btn" type="button" aria-expanded="false" aria-controls="pilB"><span class="pn">02</span><span>Los períodos sensibles</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="pil-body" id="pilB" hidden>
+        <p>Montessori observó que existen momentos del desarrollo en los que los niños muestran una especial sensibilidad e interés hacia determinadas experiencias.</p>
+        <p>Los llamó períodos sensibles.</p>
+        <p>Durante esos momentos, ciertas actividades parecen atraer intensamente su atención y facilitar la adquisición de capacidades.</p>
+        <button class="enlace" type="button" data-abre="pnlSensibles" aria-controls="pnlSensibles" aria-expanded="false" style="margin:12px 0 28px">Identificación del estudio <span class="flecha" aria-hidden="true">↗</span></button>
+        <p>No significa que, si una persona no aprende algo en determinado período, ya no podrá hacerlo.</p>
+        <p>La noción de períodos sensibles apunta a ventanas de especial receptividad, no a fechas límite absolutas.</p>
+        <p>Conexión con la neurociencia: la existencia de períodos de mayor plasticidad en el desarrollo cerebral cuenta con respaldo científico. Sin embargo, no debe suponerse que todas las categorías y edades descritas históricamente por Montessori coinciden exactamente con las ventanas de plasticidad identificadas por la neurociencia actual.</p>
+      </div>
+    </div>
+    <div class="pil">
+      <button class="pil-btn" type="button" aria-expanded="false" aria-controls="pilC"><span class="pn">03</span><span>Los cuatro planos del desarrollo humano</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="pil-body" id="pilC" hidden>
+        <figure class="planos-fig"><svg viewBox="0 0 1000 600" role="img" aria-label="Los cuatro planos del desarrollo: infancia, niñez, adolescencia y madurez, con su independencia correspondiente">
+  <text x="500" y="58" text-anchor="middle" fill="#efede8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44">Los cuatro planos del desarrollo</text>
+  <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="26" fill="#efede8" text-anchor="middle">
+    <text x="155" y="150">Infancia</text><text x="385" y="150">Niñez</text><text x="615" y="150">Adolescencia</text><text x="845" y="150">Madurez</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="22" fill="#efede8" text-anchor="middle">
+    <text x="40" y="200">0</text><text x="270" y="200">6</text><text x="500" y="200">12</text><text x="730" y="200">18</text><text x="960" y="200">24</text>
+  </g>
+  <path d="M40 215 L270 215 L155 425 Z" fill="#a6ffd6"/>
+  <path d="M270 215 L500 215 L385 425 Z" fill="#98E0BF"/>
+  <path d="M500 215 L730 215 L615 425 Z" fill="#d4d1ca"/>
+  <path d="M730 215 L960 215 L845 425 Z" fill="none" stroke="#efede8" stroke-width="3"/>
+  <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" text-anchor="middle">
+    <text x="155" y="290" fill="#0e0e0e">Independencia</text><text x="155" y="316" fill="#0e0e0e">física</text>
+    <text x="385" y="290" fill="#0e0e0e">Independencia</text><text x="385" y="316" fill="#0e0e0e">mental</text>
+    <text x="615" y="290" fill="#0e0e0e">Independencia</text><text x="615" y="316" fill="#0e0e0e">social</text>
+    <text x="845" y="290" fill="#efede8">Independencia</text><text x="845" y="316" fill="#efede8">moral</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="28" fill="#efede8" text-anchor="middle" font-weight="700">
+    <text x="155" y="478">3</text><text x="385" y="478">9</text><text x="615" y="478">15</text><text x="845" y="478">21</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="16" fill="#d4d1ca" text-anchor="middle">
+    <text x="155" y="512">Mente absorbente</text><text x="155" y="534">Períodos sensibles</text><text x="155" y="556">Comunicación</text><text x="155" y="578">Movimiento</text>
+    <text x="385" y="512">Imaginación</text><text x="385" y="534">Justicia y equidad</text><text x="385" y="556">Construcción social</text><text x="385" y="578">Función ejecutiva</text>
+    <text x="615" y="512">Identidad y comunidad</text><text x="615" y="534">Conducta y cognición social</text><text x="615" y="556">Justicia social</text><text x="615" y="578">Asumir responsabilidades</text>
+    <text x="845" y="512">Responsabilidad</text><text x="845" y="534">Propósito</text><text x="845" y="556">Lugar en la comunidad</text><text x="845" y="578">Autorrealización</text>
+  </g>
+</svg></figure>
+        <p>Esta es una de sus contribuciones más interesantes y menos conocidas fuera de los círculos Montessori.</p>
+        <p>Montessori planteó que el desarrollo humano atraviesa cuatro grandes planos, cada uno con características, necesidades y formas de aprendizaje diferentes.</p>
+        <p>Lo interesante es que Montessori no concebía la infancia como una preparación pasiva para la adultez. Cada etapa tenía un valor y una finalidad propios.</p>
+        <div class="planos-cta"><button type="button" data-abre="pl1" aria-controls="pl1" aria-expanded="false"><span>0–6</span><span>Primer plano</span><span class="s">0–6 años · La construcción de uno mismo</span></button><button type="button" data-abre="pl2" aria-controls="pl2" aria-expanded="false"><span>6–12</span><span>Segundo plano</span><span class="s">6–12 años · La exploración del mundo</span></button><button type="button" data-abre="pl3" aria-controls="pl3" aria-expanded="false"><span>12–18</span><span>Tercer plano</span><span class="s">12–18 años · La construcción de la identidad social</span></button><button type="button" data-abre="pl4" aria-controls="pl4" aria-expanded="false"><span>18–24</span><span>Cuarto plano</span><span class="s">18–24 años · La consolidación del adulto</span></button></div>
+      </div>
+    </div>
+    <div class="pil">
+      <button class="pil-btn" type="button" aria-expanded="false" aria-controls="pilD"><span class="pn">04</span><span>La libertad y la autodisciplina</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="pil-body" id="pilD" hidden>
+        <p>Uno de los principios más revolucionarios de Montessori fue considerar que la libertad es una condición del desarrollo.</p>
+        <p>Pero aquí aparece una distinción fundamental:</p>
+        <p class="destacado-v">Libertad no significa ausencia de límites.</p>
+        <p>Significa permitir que la persona pueda elegir, actuar, explorar y asumir las consecuencias de sus decisiones dentro de un entorno que protege su desarrollo y el de los demás.</p>
+        <p>Para Montessori, la disciplina más valiosa no es la que se impone desde afuera, sino la que se construye desde adentro.</p>
+        <p>Un niño que trabaja concentrado, que termina una actividad y que cuida los materiales está desarrollando una forma de autodisciplina.</p>
+      </div>
+    </div>
+    <div class="pil">
+      <button class="pil-btn" type="button" aria-expanded="false" aria-controls="pilE"><span class="pn">05</span><span>El ambiente preparado</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="pil-body" id="pilE" hidden>
+<p>El ambiente preparado es uno de los elementos más concretos de su método.</p>
+<p>Montessori entendía que el espacio físico podía facilitar o dificultar el desarrollo.</p>
+<p>Por eso diseñó entornos con determinadas características:</p>
+<ul><li>Ordenados.</li><li>Accesibles.</li><li>Proporcionados a las capacidades de los niños.</li><li>Estéticamente cuidados.</li><li>Con materiales organizados.</li><li>Con oportunidades para actuar de forma independiente.</li><li>Con actividades que permiten repetir y profundizar.</li></ul>
+<p>El entorno debe permitir que el niño haga por sí mismo aquello que está en condiciones de realizar.</p>
+<p>La idea puede trasladarse a nuestra vida adulta.</p>
+<p>Un espacio desordenado, lleno de interrupciones y estímulos contradictorios puede dificultar la concentración. Un entorno preparado puede facilitar la autonomía, el foco y la continuidad.</p>
+      </div>
+    </div>
+    <div class="pil">
+      <button class="pil-btn" type="button" aria-expanded="false" aria-controls="pilF"><span class="pn">06</span><span>El aprendizaje mediante la experiencia y el movimiento</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="pil-body" id="pilF" hidden>
+<p>Montessori cuestionaba la separación artificial entre pensamiento y acción.</p>
+<p>Para ella, el niño no desarrolla su inteligencia exclusivamente escuchando explicaciones o memorizando información.</p>
+<p>Aprende manipulando, explorando, comparando, moviéndose y experimentando.</p>
+<p>El cuerpo participa en la construcción del conocimiento.</p>
+<p>Por eso desarrolló materiales que permitían:</p>
+<ul><li>Reconocer diferencias de tamaño.</li><li>Comprender cantidades.</li><li>Asociar sonidos y símbolos.</li><li>Desarrollar coordinación.</li><li>Reconocer patrones.</li><li>Aprender conceptos abstractos a partir de experiencias concretas.</li></ul>
+      </div>
+    </div>
+    <div class="pil">
+      <button class="pil-btn" type="button" aria-expanded="false" aria-controls="pilG"><span class="pn">07</span><span>La autoeducación</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="pil-body" id="pilG" hidden>
+<p>Este concepto resume buena parte de su pensamiento.</p>
+<p>Montessori consideraba que el aprendizaje más profundo ocurre cuando la persona participa activamente en su propia formación.</p>
+<p>El educador no es el protagonista del aprendizaje. Su función es crear las condiciones para que el alumno pueda descubrir, experimentar y construir conocimiento.</p>
+<p>Esto no implica que todo conocimiento se pueda adquirir sin enseñanza explícita. Montessori utilizaba presentaciones y demostraciones muy cuidadosas. Lo que cuestionaba era que el aprendizaje dependiera permanentemente de la dirección del adulto.</p>
+<h4 class="sub-pil">El control del error</h4>
+<p>Un principio muy interesante de sus materiales es que muchos incorporan mecanismos para que el propio alumno pueda identificar sus errores.</p>
+<p>Por ejemplo, un material puede tener una única manera correcta de encajar sus piezas.</p>
+<p>El niño no necesita que el profesor le diga constantemente si lo hizo bien o mal: puede comprobarlo por sí mismo.</p>
+<p>Es una forma de desarrollar:</p>
+<ul><li>Autonomía.</li><li>Pensamiento crítico.</li><li>Capacidad de revisión.</li><li>Tolerancia a la frustración.</li><li>Responsabilidad sobre el propio proceso.</li></ul>
+<p>La diferencia es profunda: el error deja de ser una señal de fracaso y se convierte en información para aprender.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="cosmo">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">03</div>
+      <div><h2>La educación cósmica: el ser humano como parte de un todo</h2></div>
+    </div>
+    <p class="cos-lead">Esta es una de las dimensiones más profundas y filosóficas de su pensamiento.</p>
+    <p>Montessori desarrolló el concepto de Educación Cósmica, especialmente para niños de 6 a 12 años.</p>
+    <p>Su propuesta era presentar el universo como una totalidad interconectada.</p>
+    <p>En lugar de enseñar materias aisladas, buscaba mostrar cómo los diferentes elementos del mundo se relacionan y contribuyen a una historia común.</p>
+    <p>Por ejemplo:</p>
+    <ul class="cos-list">
+      <li>El universo y su formación.</li>
+      <li>La aparición de la vida.</li>
+      <li>La evolución de los organismos.</li>
+      <li>El desarrollo de la humanidad.</li>
+      <li>La historia de las civilizaciones.</li>
+      <li>El lenguaje.</li>
+      <li>Las matemáticas.</li>
+      <li>La ciencia.</li>
+      <li>La interdependencia entre los seres vivos.</li>
+    </ul>
+    <figure class="cos-fig"><svg viewBox="0 0 1000 1000" role="img" aria-label="Diagrama de la educación cósmica: anillos con la historia del universo, la vida y los seres humanos, y las áreas de estudio alrededor"><defs><path id="arc187" d="M 313 500 A 187 187 0 0 1 687 500" fill="none"/><path id="arc161" d="M 339 500 A 161 161 0 0 1 661 500" fill="none"/><path id="arc135" d="M 365 500 A 135 135 0 0 1 635 500" fill="none"/><path id="arc109" d="M 391 500 A 109 109 0 0 1 609 500" fill="none"/><path id="arc83" d="M 417 500 A 83 83 0 0 1 583 500" fill="none"/><path id="arc57" d="M 443 500 A 57 57 0 0 1 557 500" fill="none"/><path id="circ" d="M 500 75 A 425 425 0 1 1 500 925 A 425 425 0 1 1 500 75" fill="none"/></defs><circle cx="500" cy="500" r="470" fill="#1a1a18"/><circle cx="500" cy="500" r="380" fill="#121210"/><text font-family="Space Grotesk, sans-serif" font-weight="700" font-size="24" fill="#a6ffd6" textLength="2600" lengthAdjust="spacing"><textPath href="#circ" startOffset="0"><tspan font-size="34" fill="#efede8">EDUCACIÓN CÓSMICA</tspan>  –  UNIDAD DE TODO  –  INTERCONEXIÓN DE TODOS LOS PUEBLOS  –  VISIÓN GLOBAL  –  INTERDEPENDENCIA DE TODA LA VIDA  –  VISIÓN ECOLÓGICA  –</textPath></text><circle cx="500" cy="500" r="200" fill="#2a2926"/><circle cx="500" cy="500" r="174" fill="#3a3935"/><circle cx="500" cy="500" r="148" fill="#5b5a54"/><circle cx="500" cy="500" r="122" fill="#8d887e"/><circle cx="500" cy="500" r="96" fill="#d4d1ca"/><circle cx="500" cy="500" r="70" fill="#98E0BF"/><circle cx="500" cy="500" r="44" fill="#a6ffd6"/><text font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#efede8" text-anchor="middle"><textPath href="#arc187" startOffset="50%">Necesidades fundamentales del ser humano</textPath></text><text font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#efede8" text-anchor="middle"><textPath href="#arc161" startOffset="50%">La llegada de los seres humanos</textPath></text><text font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#efede8" text-anchor="middle"><textPath href="#arc135" startOffset="50%">La llegada de la vida</textPath></text><text font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0e0e0e" text-anchor="middle"><textPath href="#arc109" startOffset="50%">Historia del universo</textPath></text><text font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0e0e0e" text-anchor="middle"><textPath href="#arc83" startOffset="50%">Tendencias humanas</textPath></text><text font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0e0e0e" text-anchor="middle"><textPath href="#arc57" startOffset="50%">Educación Montessori</textPath></text><text x="500" y="498" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#0e0e0e">6 a 12</text><text x="500" y="520" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#0e0e0e">NIÑO</text><line x1="396" y1="208" x2="432.9" y2="311.6" stroke="#8d887e" stroke-width="1.5" stroke-dasharray="3 4"/><text x="392" y="150" text-anchor="end" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#a6ffd6">Material</text><text x="392" y="178" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Alimentación</text><text x="392" y="205" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Vestido</text><text x="392" y="232" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Refugio</text><text x="392" y="259" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Transporte</text><text x="392" y="286" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Defensa</text><line x1="604" y1="208" x2="567.1" y2="311.6" stroke="#8d887e" stroke-width="1.5" stroke-dasharray="3 4"/><text x="608" y="150" text-anchor="start" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#a6ffd6">Espiritual</text><text x="608" y="178" text-anchor="start" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Cultura</text><text x="608" y="205" text-anchor="start" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Arte</text><text x="608" y="232" text-anchor="start" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Religión y creencias</text><text x="608" y="259" text-anchor="start" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Etcétera</text><line x1="500" y1="206" x2="500" y2="296" stroke="#8d887e" stroke-width="1.5" stroke-dasharray="3 4"/><g font-family="Inter, sans-serif" font-size="17" fill="#d4d1ca" text-anchor="middle"><text x="500" y="128" fill="#a6ffd6" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19">Historia registrada</text><text x="500" y="160">Civilizaciones tempranas</text><text x="500" y="186">Primeros humanos</text></g><line x1="372" y1="600" x2="342.4" y2="623.1" stroke="#8d887e" stroke-width="1.5" stroke-dasharray="3 4"/><text x="372" y="596" text-anchor="end" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#a6ffd6">Ciencias</text><text x="372" y="624" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Biología</text><text x="372" y="651" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Química</text><text x="372" y="678" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Geología</text><text x="372" y="705" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Geografía</text><text x="372" y="732" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Astronomía</text><text x="372" y="759" text-anchor="end" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Física</text><line x1="628" y1="604" x2="655.2" y2="626.1" stroke="#8d887e" stroke-width="1.5" stroke-dasharray="3 4"/><text x="628" y="596" text-anchor="start" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#a6ffd6">Historia de la comunicación</text><text x="628" y="620" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#a6ffd6">en signos</text><text x="628" y="650" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Hablar</text><text x="628" y="677" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Escribir</text><text x="628" y="704" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Leer</text><text x="628" y="731" font-family="Inter, sans-serif" font-size="18" fill="#efede8">Gramática</text><line x1="500" y1="812" x2="500.0" y2="700.0" stroke="#8d887e" stroke-width="1.5" stroke-dasharray="3 4"/><g font-family="Inter, sans-serif" font-size="18" fill="#efede8" text-anchor="middle"><text x="500" y="810" fill="#a6ffd6" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19">Historia de los números</text><text x="500" y="840">Aritmética   ·   Geometría   ·   Álgebra</text></g></svg></figure>
+    <h3 class="cos-h3">La idea de los grandes relatos</h3>
+    <p>Montessori utilizaba grandes historias para despertar la imaginación y conectar conocimientos.</p>
+    <p>Algunas de las narraciones fundamentales son:</p>
+    <ol class="cos-relatos">
+      <li><span class="mn">01</span><span>La formación del universo.</span></li>
+      <li><span class="mn">02</span><span>La aparición de la vida.</span></li>
+      <li><span class="mn">03</span><span>La llegada de los seres humanos.</span></li>
+      <li><span class="mn">04</span><span>El desarrollo de la comunicación y el lenguaje.</span></li>
+      <li><span class="mn">05</span><span>La aparición de los números y las matemáticas.</span></li>
+    </ol>
+    <p>Estas historias no pretendían ser simples relatos infantiles. Eran una estructura narrativa para ayudar a comprender la relación entre los fenómenos naturales, culturales e históricos.</p>
+    <h3 class="cos-h3">El propósito</h3>
+    <p class="cos-frase">Que cada persona pueda reconocer que forma parte de un sistema mayor.</p>
+    <p>La humanidad no está aislada de la naturaleza. Depende de ella, la transforma y tiene responsabilidades respecto de su conservación.</p>
+    <p>Aquí aparece una visión de interdependencia que dialoga con perspectivas ecológicas contemporáneas.</p>
+    <p class="cos-nota">Sin embargo, conviene distinguir su pensamiento filosófico —que atribuía una finalidad y una dirección a la evolución del cosmos— de las explicaciones científicas actuales sobre la evolución biológica y el universo. No son afirmaciones equivalentes</p>
+  </div>
+</section>
+
+<section class="ideas">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">04</div>
+      <div><h2>Sus principales ideas y frases</h2></div>
+    </div>
+    <p class="ideas-lead">Algunas expresiones sintetizan muy bien su pensamiento. Es importante aclarar que existen distintas traducciones y que muchas frases populares atribuidas a Montessori circulan sin referencia verificable.</p>
+    <p class="ideas-lead2">Estas son algunas formulaciones respaldadas por sus obras o por fuentes institucionales:</p>
+    <div class="id-tabla">
+      <div class="id-row id-head"><div class="id-k">Idea</div><div class="id-f">Frase o formulación</div><div class="id-s">Significado</div></div>
+<div class="id-row"><div class="id-k">Autonomía</div><div class="id-f">«Ayúdame a hacerlo por mí mismo».</div><div class="id-s">El acompañamiento debe desarrollar independencia, no dependencia.</div></div>
+<div class="id-row"><div class="id-k">Educación</div><div class="id-f">«La educación debe ayudar a la vida».</div><div class="id-s">Educar es acompañar el desarrollo integral, no solo transmitir contenidos.</div></div>
+<div class="id-row"><div class="id-k">Infancia</div><div class="id-f">«El niño es el constructor del hombre».</div><div class="id-s">La personalidad adulta se construye durante el desarrollo.</div></div>
+<div class="id-row"><div class="id-k">Libertad</div><div class="id-f">La libertad es la base de la pedagogía.</div><div class="id-s">El desarrollo requiere posibilidades reales de elección y acción.</div></div>
+<div class="id-row"><div class="id-k">Observación</div><div class="id-f">El adulto debe aprender a observar al niño.</div><div class="id-s">Comprender antes de intervenir.</div></div>
+<div class="id-row"><div class="id-k">Paz</div><div class="id-f">La educación es un camino para construir la paz.</div><div class="id-s">La convivencia debe cultivarse desde la infancia.</div></div>
+    </div>
+    <p class="id-nota">«Ayúdame a hacerlo por mí mismo» es una conocida síntesis del pensamiento Montessori, pero no conviene presentarla como una cita textual inequívoca de una obra concreta sin verificar la edición.</p>
+  </div>
+</section>
+<section class="sintesis">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">05</div>
+      <div><h2>Síntesis: las 10 enseñanzas más importantes de Montessori</h2></div>
+    </div>
+    <ol class="sin-list">
+<li><span class="nn">01</span><span class="nt">La persona tiene capacidades que necesitan condiciones para desarrollarse.</span></li>
+<li><span class="nn">02</span><span class="nt">El entorno influye profundamente en nuestra construcción.</span></li>
+<li><span class="nn">03</span><span class="nt">La libertad necesita responsabilidad y límites.</span></li>
+<li><span class="nn">04</span><span class="nt">La autonomía se desarrolla haciendo, no solamente escuchando.</span></li>
+<li><span class="nn">05</span><span class="nt">El aprendizaje profundo requiere participación y experiencia.</span></li>
+<li><span class="nn">06</span><span class="nt">La concentración es una capacidad que debe protegerse.</span></li>
+<li><span class="nn">07</span><span class="nt">El error puede ser una fuente de información y crecimiento.</span></li>
+<li><span class="nn">08</span><span class="nt">El adulto debe aprender a observar antes de intervenir.</span></li>
+<li><span class="nn">09</span><span class="nt">Cada etapa del desarrollo tiene necesidades particulares.</span></li>
+<li><span class="nn">10</span><span class="nt">El desarrollo individual está conectado con el bienestar colectivo.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="obras-h">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">06</div>
+      <div><h2>Obras</h2></div>
+    </div>
+    <div class="fila"><div class="ob-t">The Montessori Method</div><div class="ob-a">1909 / 1912</div><div class="ob-q">Fundamentos del método y experiencias de la Casa de los Niños.</div></div>
+    <div class="fila"><div class="ob-t">Pedagogical Anthropology</div><div class="ob-a">1910</div><div class="ob-q">Relación entre desarrollo humano, ciencia y educación.</div></div>
+    <div class="fila"><div class="ob-t">The Advanced Montessori Method</div><div class="ob-a">1916–1917</div><div class="ob-q">Actividad espontánea, materiales, inteligencia y voluntad.</div></div>
+    <div class="fila"><div class="ob-t">The Secret of Childhood</div><div class="ob-a">1936</div><div class="ob-q">Desarrollo psicológico, necesidades y relación entre infancia y adultez.</div></div>
+    <div class="fila"><div class="ob-t">Education for a New World</div><div class="ob-a">1946</div><div class="ob-q">Su visión de una transformación social a través de la educación.</div></div>
+    <div class="fila"><div class="ob-t">To Educate the Human Potential</div><div class="ob-a">1948</div><div class="ob-q">Educación cósmica y desarrollo de la humanidad.</div></div>
+    <div class="fila"><div class="ob-t">The Absorbent Mind</div><div class="ob-a">1949</div><div class="ob-q">Desarrollo infantil y construcción de la mente.</div></div>
+    <div class="fila"><div class="ob-t">Education and Peace</div><div class="ob-a">1949</div><div class="ob-q">Educación, convivencia y paz.</div></div>
+    <div class="fila"><div class="ob-t">The Formation of Man</div><div class="ob-a">1955</div><div class="ob-q">Reflexiones sobre desarrollo y formación humana, publicado póstumamente.</div></div>
+  </div>
+</section>
+
+<section class="legado">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">07</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="lg-nombres">
+      <span>María</span>
+      <button class="lg-btn" id="abrirLegadoM" type="button" aria-expanded="false" aria-controls="legadoM">Montessori<span class="lg-etq">Su legado en una idea</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="velo-leg" id="veloM" hidden></div>
+<div class="modal-leg" id="legadoM" role="dialog" aria-modal="true" aria-labelledby="legMT" hidden>
+  <button class="lg-cerrar" id="cerrarLegM" type="button" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="legMT">Su legado en una idea</h3>
+  <div class="lg-grid">
+    <div class="lg-tile lg-ancho">
+      <p>Maria Montessori transformó nuestra manera de comprender el desarrollo humano.</p>
+      <p>Su legado no consiste solamente en un método educativo, sino en una nueva mirada sobre la infancia, la autonomía, la libertad y el potencial de cada persona.</p>
+      <p>Su principal aporte fue demostrar que el ser humano no necesita ser moldeado constantemente desde afuera: necesita condiciones adecuadas para desarrollar sus propias capacidades.</p>
+    </div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Sus 7 grandes contribuciones</span><ol class="lg-lista"><li><b>El niño como protagonista de su desarrollo.</b> Reconoció que los niños tienen capacidades, ritmos e intereses propios y que participan activamente en la construcción de su personalidad.</li><li><b>La autonomía como fundamento del aprendizaje.</b> Promovió que cada persona aprenda haciendo, experimentando, equivocándose y descubriendo por sí misma.</li><li><b>El ambiente como factor de transformación.</b> Demostró la importancia de crear espacios preparados que faciliten la exploración, la concentración, la independencia y el aprendizaje.</li><li><b>El respeto por los ritmos individuales.</b> Introdujo conceptos como la mente absorbente y los períodos sensibles para comprender las distintas necesidades del desarrollo.</li><li><b>Una nueva función para el educador.</b> Transformó al docente de figura central que transmite y controla en un adulto que observa, acompaña, orienta y facilita.</li><li><b>Una visión integral del desarrollo humano.</b> Concibió la educación como un proceso que involucra dimensiones cognitivas, emocionales, físicas, sociales y éticas.</li><li><b>La educación como camino hacia la paz.</b> Defendió que formar personas autónomas, responsables y conscientes de su interdependencia podía contribuir a transformar la sociedad.</li></ol></div>
+  </div>
+</div>
+
+
+
+<footer class="pie-firma">
+  <span class="mono firma">By Favio Torres con amor <span class="corazon" aria-hidden="true">♥</span> · <a class="ig" href="https://www.instagram.com/faviotorres.yuyay/" target="_blank" rel="noopener">Sígueme en Instagram</a></span>
+</footer>
+
+<div class="velo" id="velo"></div>
+
+<aside class="panel" id="panelPreguntas" role="dialog" aria-modal="true" aria-labelledby="panelPreguntasT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="panelPreguntasT">Sus grandes preguntas</h3>
+  <div class="pq"><b>01</b><span>¿Cómo se desarrolla naturalmente la inteligencia humana?</span></div>
+  <div class="pq"><b>02</b><span>¿Qué necesita un niño para construir su independencia?</span></div>
+  <div class="pq"><b>03</b><span>¿Por qué los adultos interrumpimos tantas veces los procesos naturales de aprendizaje?</span></div>
+  <div class="pq"><b>04</b><span>¿Qué relación existe entre libertad, disciplina y responsabilidad?</span></div>
+  <div class="pq"><b>05</b><span>¿Cómo se construye una personalidad equilibrada?</span></div>
+  <div class="pq"><b>06</b><span>¿Puede la educación transformar la sociedad y contribuir a la paz?</span></div>
+</aside>
+<aside class="panel" id="pnlAbsorbente" role="dialog" aria-modal="true" aria-labelledby="pnlAbsorbenteT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pnlAbsorbenteT">Dos momentos de la mente absorbente</h3>
+  <table class="tabla"><thead><tr><th>Etapa</th><th>Características</th></tr></thead><tbody>
+<tr><td>0–3 años</td><td>Absorción predominantemente inconsciente. El niño incorpora experiencias sin comprenderlas necesariamente de forma deliberada.</td></tr>
+<tr><td>3–6 años</td><td>Comienza a participar más conscientemente en la construcción de sus conocimientos, eligiendo actividades y repitiéndolas.</td></tr>
+</tbody></table>
+</aside>
+<aside class="panel" id="pnlSensibles" role="dialog" aria-modal="true" aria-labelledby="pnlSensiblesT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pnlSensiblesT">Identificación del estudio</h3>
+  <p class="pq-txt">Durante esos momentos, ciertas actividades parecen atraer intensamente su atención y facilitar la adquisición de capacidades.</p>
+  <p class="pq-txt">Entre los principales identificó:</p>
+  <table class="tabla"><thead><tr><th>Período sensible</th><th>Qué se desarrolla</th></tr></thead><tbody>
+<tr><td>Orden</td><td>Reconocimiento de secuencias, organización y regularidad.</td></tr>
+<tr><td>Lenguaje</td><td>Sonidos, palabras, comunicación y estructuras lingüísticas.</td></tr>
+<tr><td>Movimiento</td><td>Coordinación, equilibrio y control corporal.</td></tr>
+<tr><td>Refinamiento sensorial</td><td>Discriminación de formas, tamaños, texturas, sonidos y otras cualidades.</td></tr>
+<tr><td>Pequeños objetos</td><td>Atención hacia detalles y elementos pequeños.</td></tr>
+<tr><td>Vida social</td><td>Reglas, interacción, relaciones y pertenencia.</td></tr>
+</tbody></table>
+  <p class="pq-txt" style="margin-top:28px">No significa que, si una persona no aprende algo en determinado período, ya no podrá hacerlo.</p>
+  <p class="pq-txt">La noción de períodos sensibles apunta a ventanas de especial receptividad, no a fechas límite absolutas.</p>
+  <p class="pq-txt">Conexión con la neurociencia: la existencia de períodos de mayor plasticidad en el desarrollo cerebral cuenta con respaldo científico. Sin embargo, no debe suponerse que todas las categorías y edades descritas históricamente por Montessori coinciden exactamente con las ventanas de plasticidad identificadas por la neurociencia actual.</p>
+</aside>
+<aside class="panel" id="pl1" role="dialog" aria-modal="true" aria-labelledby="pl1T" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pl1T">Primer plano</h3>
+  <p class="pl-sub">0–6 años · La construcción de uno mismo</p>
+  <div class="pl-big">0–6</div>
+  <ul class="pq-txt"><li>Desarrollo de la identidad.</li><li>Construcción del lenguaje.</li><li>Coordinación del movimiento.</li><li>Desarrollo sensorial.</li><li>Adaptación al entorno.</li></ul>
+  <p class="destacado">Pregunta central: ¿Quién soy y cómo funciona el mundo?</p>
+</aside>
+<aside class="panel" id="pl2" role="dialog" aria-modal="true" aria-labelledby="pl2T" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pl2T">Segundo plano</h3>
+  <p class="pl-sub">6–12 años · La exploración del mundo</p>
+  <div class="pl-big">6–12</div>
+  <ul class="pq-txt"><li>Desarrollo del pensamiento abstracto.</li><li>Curiosidad intelectual.</li><li>Imaginación.</li><li>Interés por las ciencias y la historia.</li><li>Desarrollo del sentido moral.</li></ul>
+  <p class="destacado">Pregunta central: ¿Por qué suceden las cosas?</p>
+</aside>
+<aside class="panel" id="pl3" role="dialog" aria-modal="true" aria-labelledby="pl3T" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pl3T">Tercer plano</h3>
+  <p class="pl-sub">12–18 años · La construcción de la identidad social</p>
+  <div class="pl-big">12–18</div>
+  <ul class="pq-txt"><li>Transformaciones físicas y emocionales.</li><li>Búsqueda de identidad.</li><li>Necesidad de pertenencia.</li><li>Independencia.</li><li>Responsabilidad social y económica.</li></ul>
+  <p class="destacado">Pregunta central: ¿Quién soy dentro de la sociedad?</p>
+</aside>
+<aside class="panel" id="pl4" role="dialog" aria-modal="true" aria-labelledby="pl4T" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pl4T">Cuarto plano</h3>
+  <p class="pl-sub">18–24 años · La consolidación del adulto</p>
+  <div class="pl-big">18–24</div>
+  <ul class="pq-txt"><li>Construcción de autonomía.</li><li>Desarrollo de competencias profesionales.</li><li>Integración social.</li><li>Consolidación de valores.</li><li>Contribución a la comunidad.</li></ul>
+  <p class="destacado">Pregunta central: ¿Qué lugar quiero ocupar y qué puedo aportar?</p>
+</aside>
+<script>
+(function(){
+  var m = document.getElementById('legadoM'), v = document.getElementById('veloM');
+  var b = document.getElementById('abrirLegadoM'), c = document.getElementById('cerrarLegM');
+  function abrir(){ m.hidden = false; v.hidden = false; b.setAttribute('aria-expanded', 'true'); c.focus(); }
+  function cerrar(){ m.hidden = true; v.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  b.addEventListener('click', abrir);
+  c.addEventListener('click', cerrar);
+  v.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) cerrar(); });
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.pil-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var o=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',String(!o));
+      document.getElementById(b.getAttribute('aria-controls')).hidden=o;
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var velo=document.getElementById('velo');
+  function cerrarTodos(){ document.querySelectorAll('.panel.abierto').forEach(function(p){ p.classList.remove('abierto'); p.setAttribute('aria-hidden','true'); }); velo.classList.remove('abierto'); document.querySelectorAll('[data-abre]').forEach(function(b){ b.setAttribute('aria-expanded','false'); }); }
+  document.querySelectorAll('[data-abre]').forEach(function(b){
+    b.addEventListener('click', function(){
+      cerrarTodos();
+      var p=document.getElementById(b.dataset.abre); p.classList.add('abierto'); p.setAttribute('aria-hidden','false'); velo.classList.add('abierto'); b.setAttribute('aria-expanded','true');
+      p.querySelector('.cerrar').focus();
+    });
+  });
+  document.querySelectorAll('.panel .cerrar').forEach(function(c){ c.addEventListener('click', cerrarTodos); });
+  velo.addEventListener('click', cerrarTodos);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrarTodos(); });
+})();
+</script>
+<script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
+</body>
+</html>
