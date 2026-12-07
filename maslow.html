@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abraham Maslow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
+  .cover h1 { font: 700 clamp(80px, 19vw, 300px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; max-width: 42ch; }
+
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(17px, 1.8vw, 24px)/1.05 var(--grotesk); letter-spacing: -0.01em; white-space: normal; max-height: calc(100% - 120px); text-align: left; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col:nth-child(3) .col-body > p { color: var(--bg); opacity: .8; }
+  .col-body dl { display: grid; gap: 18px; margin: 0; }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+  .col-body dd { margin: 4px 0 0; font-size: 16px; }
+  .col-body dd .acc { color: var(--accent); }
+  .col:nth-child(3) .col-body dd .acc { color: var(--bg); text-decoration: underline; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+
+  /* Paneles y modales */
+  .velo, .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 59; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .velo-m { background: rgba(0, 0, 0, .6); z-index: 20; opacity: 1; pointer-events: auto; }
+  .velo-m[hidden] { display: none; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(460px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 60; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { position: sticky; top: 22px; float: right; margin: -14px 0 0 16px; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; z-index: 2; }
+  .panel .cerrar span { display: block; width: 20px; height: 1.5px; background: var(--ink); }
+  .panel .cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .panel .cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel dl { display: grid; gap: 22px; margin: 0; }
+  .panel dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .panel dd { margin: 6px 0 0; font-size: 16px; }
+  .indice-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .ind { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); font: 500 11px/1 var(--mono); color: var(--muted); background: none; padding: 0; cursor: pointer; }
+  .ind:hover, .ind:focus-visible { border-color: var(--accent); outline: none; }
+  .ind.actual { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .detalle { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; font-size: 16px; min-height: 96px; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .col-body[hidden] { display: none; }
+    .indice-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Menú hamburguesa: perfiles de mentores */
+  .cover-top { padding-right: 72px; }
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+  .volver-inicio { position: fixed; top: 22px; left: 6vw; z-index: 45; height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #161616; color: var(--ink); text-decoration: none; font: 700 15px/1 var(--grotesk); letter-spacing: -0.01em; transition: border-color .25s ease; }
+  .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
+  @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
+  .isotipo { width: 22px; height: 22px; flex: none; color: var(--accent); display: inline-block; vertical-align: middle; }
+
+  /* Pie de firma (igual en todas las fichas y el home) */
+  footer.pie-firma { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; background: none; }
+  .pie-firma .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .pie-firma .corazon { color: var(--accent); }
+  .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .pie-firma .ig:hover { color: var(--accent); }
+
+/* Modal Terapia cognitiva: verde, grande, en tarjetas */
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .tile p.lead { font: italic 400 clamp(22px, 2.4vw, 30px)/1.25 var(--serif); }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .flujo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal .flujo span, .modal .cols span { border: 1px solid #0e0e0e; padding: 10px 12px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .modal .flujo span:nth-child(3) { background: #0e0e0e; color: #a6ffd6; }
+  .modal .flujo i { font-style: normal; font-size: 18px; }
+  .modal .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .modal .cols span { text-align: center; padding: 12px 6px; font-size: 11px; }
+  .modal .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .modal .pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; }
+  .modal .pasos b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .nota { font-size: 13px !important; border-top: 1px solid #0e0e0e; padding-top: 12px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .modal .cerrar-m:hover, .modal .cerrar-m:focus-visible { border-color: #0e0e0e; outline: none; }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid, .modal .cols { grid-template-columns: 1fr; } }
+  .velo-m { z-index: 20; }
+  .modal { z-index: 60; }
+  .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Respiro lateral y responsive (todas las fichas) */
+  .wrap { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); }
+  section > :not(.wrap):not(.cover) { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); box-sizing: border-box; }
+  @media (max-width: 760px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    summary > span:not(.mas) { min-width: 0; overflow-wrap: anywhere; }
+    summary .mas { flex: none; }
+  }
+  .panel ul { margin: 0 0 18px; padding: 0 0 0 20px; }
+  .panel li { margin-bottom: 10px; line-height: 1.55; }
+  .panel h3 { margin-top: 72px; }
+  .panel p.destacado { font: italic 400 clamp(20px, 2vw, 26px)/1.35 var(--serif); color: var(--accent); margin-top: 26px; }
+  .frase p { max-width: min(1000px, 100%); }
+  .panel h4.sub-h { margin: 44px 0 18px; font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--grotesk); color: var(--ink); }
+  /* Módulo 03: jerarquía de necesidades */
+  .modulo { padding: 40px 0 96px; }
+  .jer { margin: 8px 0 56px; }
+  .jer-k { margin: 0; font: 900 clamp(22px, 3.6vw, 44px)/1 var(--grotesk); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+  .jer-a { margin: 10px 0 24px; font: 800 clamp(13px, 1.5vw, 18px)/1.2 var(--grotesk); text-transform: uppercase; color: var(--muted); }
+  .jer-svg { display: block; width: 100%; height: auto; }
+  .jer-lbl { font: 700 17px/1 var(--grotesk); letter-spacing: .02em; fill: var(--ink); dominant-baseline: middle; }
+  .jer-num { font: 700 22px/1 var(--grotesk); fill: #0e0e0e; dominant-baseline: middle; }
+  .jer-list { display: none; }
+  .jer-tabla-wrap { overflow-x: auto; margin: 16px 0 40px; }
+  .jer-tabla { width: 100%; border-collapse: collapse; min-width: 560px; font: 400 16px/1.5 var(--grotesk); color: #d4d1ca; }
+  .jer-tabla th { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 20px 14px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td { text-align: left; vertical-align: top; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td:first-child { color: var(--accent); font-weight: 700; }
+  .jer-tabla td:nth-child(2) { color: var(--ink); font-weight: 700; }
+  .modulo .sub, .modulo h4.sub { margin: 64px 0 18px; font: 700 clamp(22px, 2.6vw, 34px)/1.15 var(--grotesk); letter-spacing: -0.01em; color: var(--ink); }
+  .jer-ul { list-style: none; margin: 8px 0 28px; padding: 0; }
+  .jer-ul li { position: relative; padding: 0 0 14px 28px; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .jer-ul strong { color: var(--ink); }
+  /* Módulo 03: lectura editorial después de la tabla */
+  .ed-lead { margin: 0 0 clamp(48px, 6vw, 80px); max-width: 22ch; font: 400 clamp(32px, 4.2vw, 60px)/1.1 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .ed-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin: 0 0 clamp(48px, 6vw, 80px); }
+  .ed-nota { margin: 0; padding-top: 10px; font: 400 17px/1.65 var(--grotesk); color: var(--muted); }
+  .ed-pero { margin: 0; font: italic 400 clamp(24px, 2.6vw, 34px)/1.3 var(--serif); color: var(--accent); }
+  .ed-texto { margin: 0 0 clamp(56px, 7vw, 96px); max-width: 60ch; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso { background: #1a1a18; padding: clamp(32px, 4.5vw, 64px); margin: 0 0 clamp(56px, 7vw, 96px); }
+  .ed-aviso h4.sub { margin: 0 0 28px; max-width: 24ch; }
+  .ed-aviso p { margin: 0 0 18px; max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso p:last-child { margin-bottom: 0; }
+  .jer-grid { list-style: none; margin: 0 0 clamp(56px, 7vw, 96px); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .jer-grid li { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 40px); background: #0e0e0e; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-grid strong { font: 700 clamp(20px, 2vw, 26px)/1.15 var(--grotesk); color: var(--ink); }
+  .ed-cierre { margin: 0; max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  /* Ajuste editorial: una sola superficie (el bloque de omisión); el resto en tipografía */
+  .ed-lead { font-size: clamp(34px, 4.6vw, 64px); max-width: 20ch; }
+  .ed-nota { font-size: 17px; color: var(--muted); }
+  .ed-pero { padding: 0; }
+  .ed-texto { max-width: 60ch; margin-bottom: clamp(56px, 7vw, 96px); }
+  .ed-aviso { border-top: 0; }
+  .ed-aviso h4.sub { font-size: clamp(30px, 3.6vw, 48px); max-width: 20ch; }
+  .jer-grid { background: transparent; border: 0; gap: 0; }
+  .jer-grid li { background: transparent; border-bottom: 1px solid var(--line); padding: clamp(20px, 2.4vw, 32px) 0; }
+  .jer-grid li:nth-child(odd) { padding-right: 32px; }
+  .jer-grid li:nth-child(even) { padding-left: 32px; }
+  .ed-cierre { max-width: 28ch; padding: 0; background: transparent; }
+  @media (max-width: 760px) {
+    .jer-grid li:nth-child(odd), .jer-grid li:nth-child(even) { padding: 20px 0; }
+  }
+  @media (max-width: 760px) {
+    .ed-dos, .jer-grid { grid-template-columns: 1fr; }
+    .ed-nota { padding-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .jer-svg .jer-lbl, .jer-svg .jer-bar { display: none; }
+    .jer-svg { max-width: 360px; margin: 0 auto; }
+    .jer-list { display: flex; flex-direction: column; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
+    .jer-list li { display: flex; align-items: center; gap: 14px; font: 700 15px/1.2 var(--grotesk); color: var(--ink); background: #1a1a18; padding: 12px 16px; }
+    .jer-mn { display: inline-flex; flex: none; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; color: #0e0e0e; font: 700 15px/1 var(--grotesk); }
+  }
+  /* Módulo 04: diagnóstico personal de necesidades */
+  .diag { padding: 40px 0 120px; }
+  .diag .etapa[hidden] { display: none !important; }
+  .etapa:focus { outline: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .diag-titulo { margin: 0 0 28px; max-width: 20ch; font: 400 clamp(34px, 4.6vw, 64px)/1.1 var(--serif); color: var(--ink); }
+  .diag-desc { max-width: 60ch; margin: 0 0 18px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .diag-nota { max-width: 60ch; margin: 40px 0 0; font: 400 14px/1.6 var(--mono); color: var(--muted); }
+  .diag-btn, .diag-sec { cursor: pointer; font: 700 16px/1 var(--grotesk); padding: 16px 26px; border-radius: 0; }
+  .diag-btn { background: var(--accent); color: #0e0e0e; border: 1px solid var(--accent); }
+  .diag-sec { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .diag-btn:focus-visible, .diag-sec:focus-visible, .dim-ctl input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .dims { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .dim-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .dim h3 { margin: 0; font: 700 clamp(22px, 2.6vw, 32px)/1.15 var(--grotesk); color: var(--ink); }
+  .dim-v { font: 700 clamp(28px, 3vw, 40px)/1 var(--grotesk); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .dim-d { margin: 12px 0 8px; max-width: 64ch; font: 400 15px/1.6 var(--grotesk); color: var(--muted); }
+  .dim-q { margin: 0 0 22px; max-width: 40ch; font: italic 400 clamp(19px, 2vw, 24px)/1.35 var(--serif); color: #d4d1ca; }
+  .dim-bar { height: 2px; background: var(--line); margin-bottom: 18px; }
+  .dim-bar i { display: block; height: 100%; width: 50%; background: var(--accent); transition: width .25s ease; }
+  .dim-ctl { display: block; }
+  .dim-ctl input { width: 100%; accent-color: #a6ffd6; margin: 0; }
+  .dim-esc { margin: 12px 0 0; font: 400 14px/1.4 var(--mono); color: var(--muted); }
+  .radar { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto 40px; }
+  .rg { fill: none; stroke: var(--line); }
+  .ra { stroke: var(--line); }
+  .rl { fill: #d4d1ca; font: 600 14px var(--grotesk); dominant-baseline: middle; }
+  .rp { fill: rgba(166, 255, 214, .16); stroke: var(--accent); stroke-width: 2; }
+  .rd { fill: var(--accent); }
+  .dim-res { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim-res li { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font: 700 17px/1.3 var(--grotesk); color: var(--ink); }
+  .dim-res span:last-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .int h4 { margin: 56px 0 14px; font: 700 clamp(22px, 2.4vw, 30px)/1.15 var(--grotesk); color: var(--ink); }
+  .int h4:first-child { margin-top: 0; }
+  .int p { max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .int ul { list-style: none; margin: 0; padding: 0; }
+  .int li { max-width: 60ch; padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .int .rec-g { margin-bottom: 32px; }
+  .int .rec-n { display: block; margin-bottom: 4px; font: 700 clamp(18px, 2vw, 22px)/1.3 var(--grotesk); color: var(--accent); }
+  .int p.pregunta { max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .dim-bar i { transition: none; } }
+  /* Bloque verde a ancho completo: Peak Experiences */
+  .peak { background: #a6ffd6; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .peak h2 { margin: 0 0 40px; font: 700 clamp(44px, 7vw, 104px)/0.95 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; }
+  .peak p { max-width: 60ch; margin: 0 0 24px; font: 400 18px/1.6 var(--grotesk); color: #0e0e0e; }
+  .peak .peak-intro { font: 500 clamp(22px, 2.6vw, 34px)/1.25 var(--grotesk); max-width: 30ch; }
+  .peak-lista { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid rgba(14, 14, 14, .25); max-width: 60ch; }
+  .peak-lista li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid rgba(14, 14, 14, .25); font: 500 18px/1.45 var(--grotesk); color: #0e0e0e; }
+  .peak-lista li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 10px; border-radius: 50%; background: #0e0e0e; }
+  .peak-cta { margin-top: 24px; cursor: pointer; background: #0e0e0e; color: #a6ffd6; border: 1px solid #0e0e0e; padding: 18px 28px; font: 700 17px/1 var(--grotesk); border-radius: 0; }
+  .peak-cta:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 3px; }
+  @media (max-width: 760px) { .peak-lista li { font-size: 16px; } }
+  /* Numeración del bloque verde */
+  .peak-n { display: block; margin-bottom: 40px; font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); letter-spacing: -0.04em; color: #0e0e0e; }
+  /* 06: autotrascendencia, editorial en columna */
+  .auto { padding: 120px 0; }
+  .auto .cap { margin-bottom: 56px; }
+  .auto-lead { max-width: 28ch; margin: 0 0 40px; font: 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--ink); }
+  .auto p { max-width: 60ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .auto-cta, .esp-cta { cursor: pointer; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 18px 26px; font: 700 16px/1 var(--grotesk); border-radius: 0; margin-top: 16px; }
+  .auto-cta:focus-visible, .esp-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .panel-pregunta { font: italic 400 clamp(20px, 2vw, 24px)/1.5 var(--serif) !important; color: var(--accent) !important; }
+  /* 07: espiritualidad, en dos columnas con cap fijo */
+  .esp { padding: 120px 0; border-top: 1px solid var(--line); }
+  .esp-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .esp-cap { position: static; margin: 0; display: block; }
+  .esp-cap .n { margin-bottom: 28px; }
+  .esp-cap h2 { margin-right: 24px; }
+  .esp-cap h2 { font: italic 400 clamp(44px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -0.01em; }
+  .esp-txt p { max-width: 58ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .esp-nota { padding-left: 22px; border-left: 1px solid var(--accent); color: var(--muted) !important; }
+  .esp-sintesis { grid-column: 1 / -1; max-width: 24ch; margin: 80px 0 0 !important; font: italic 400 clamp(32px, 4.4vw, 60px)/1.15 var(--serif); color: var(--accent); }
+  .ej-lista { margin: 8px 0 0; padding-left: 26px; }
+  .ej-lista li { margin-bottom: 14px; font: 400 17px/1.5 var(--grotesk); color: #d4d1ca; }
+  /* 08: obras como índice */
+  .obras-m { padding: 40px 0 120px; }
+  .obras-idx { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  /* Acordeón de obras: igual que en las demás fichas */
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: #0e0e0e; }
+  .col:nth-child(3) .mono { color: #0e0e0e; opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(17px, 1.8vw, 24px)/1.05 var(--grotesk); letter-spacing: -0.01em; white-space: normal; max-height: calc(100% - 120px); text-align: left; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  @media (max-width: 760px) {
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; }
+    .col-btn { position: relative; flex-direction: row; width: 100%; height: 72px; padding: 0 22px; }
+    .col-t { writing-mode: horizontal-tb; transform: none; margin: 0 16px 0 0; font-size: 20px; white-space: normal; }
+    .col.open { flex-grow: 0; }
+    .col.open .col-btn { width: 100%; border-right: 0; height: 72px; }
+    .col-body { position: static; width: auto; height: auto; padding: 24px 22px; }
+  }
+  /* 09: legado */
+  .leg-m { padding: 40px 0 140px; }
+  .nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  /* Modal de legado (verde, como en las demás fichas) */
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .cuerpo ul { margin: 0; padding-left: 18px; }
+  .modal .cuerpo li { margin-bottom: 8px; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 760px) {
+    .esp-in { grid-template-columns: 1fr; }
+    .esp-cap { position: static; }
+    .modal { padding: 64px 22px 28px; height: 92vh; }
+    .modal .grid { grid-template-columns: 1fr; }
+    .obras-idx li { flex-direction: column; gap: 6px; }
+  }
+  .col-body > p { margin: 0 0 26px; max-width: 46ch; font: 400 16px/1.6 var(--grotesk); color: var(--muted); }
+  .col:nth-child(3) .col-body > p { color: #0e0e0e; opacity: .85; }
+  /* 09: frases importantes, con ritmo de lectura alternado */
+  .fr { padding: 120px 0; }
+  .fr-lista { display: grid; gap: clamp(72px, 9vw, 128px); }
+  .fr-item { margin: 0; max-width: 1000px; }
+  .fr-item:nth-child(even) { margin-left: auto; }
+  .fr-item blockquote { margin: 0; font: italic 400 clamp(34px, 4.6vw, 66px)/1.12 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .fr-item figcaption { margin-top: 28px; max-width: 44ch; padding-left: 22px; border-left: 1px solid var(--accent); font: 400 18px/1.6 var(--grotesk); color: #d4d1ca; }
+  .fr-destacar { margin: 120px 0 0; padding-top: 48px; border-top: 1px solid var(--line); max-width: 34ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (max-width: 760px) {
+    .fr-item:nth-child(even) { margin-left: 0; }
+  }
+  @media (max-width: 760px) {
+    .acordeon .col { overflow: visible; }
+    .acordeon .col-btn { height: auto; min-height: 72px; padding: 18px 22px; align-items: center; }
+    .acordeon .col-t { max-height: none; margin: 0 16px 0 auto; }
+  }
+  /* Lectura de las obras: columna abierta más ancha, texto con aire */
+  @media (min-width: 761px) {
+    .acordeon .col.open { flex-grow: 9; }
+    .acordeon .col-body { width: calc(100% - 84px); padding: 56px 56px 48px; }
+    .acordeon .col-body h4 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; max-width: 18ch; margin: 0 0 36px; }
+    .acordeon .col-body > p { max-width: 58ch; margin: 0; font: 400 18px/1.75 var(--grotesk); color: #d4d1ca; }
+    .acordeon .col:nth-child(3) .col-body > p { color: #0e0e0e; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="volver-inicio" href="index.html" aria-label="Astreon, volver al inicio"><svg class="isotipo" viewBox="0 0 300 260" aria-hidden="true" focusable="false"><path fill-rule="evenodd" fill="currentColor" d="M150 40 C110 20 60 40 58 90 C30 100 28 150 60 165 C58 200 100 228 140 220 L150 232 L160 220 C200 228 242 200 240 165 C272 150 270 100 242 90 C240 40 190 20 150 40 Z M150.0 64.0 L165.3 105.0 L209.0 106.8 L174.7 134.0 L186.4 176.2 L150.0 152.0 L113.6 176.2 L125.3 134.0 L91.0 106.8 L134.7 105.0 Z"/></svg>Astreon</a>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 14 mentores</p><ul class='menu-lista'><li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li><li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li><li><a class='ml inactiva actual' href='maslow.html' aria-current='page'><span class='mn'>03</span><span class='mnom'>Abraham Maslow</span></a></li><li><a class='ml hecho' href='munger.html'><span class='mn'>04</span><span class='mnom'>Charlie Munger</span></a></li><li><a class='ml hecho' href='buffett.html'><span class='mn'>05</span><span class='mnom'>Warren Buffett</span></a></li><li><a class='ml hecho' href='rohn.html'><span class='mn'>06</span><span class='mnom'>Jim Rohn</span></a></li><li><a class='ml hecho' href='katie.html'><span class='mn'>07</span><span class='mnom'>Byron Katie</span></a></li><li><a class='ml hecho' href='tracy.html'><span class='mn'>08</span><span class='mnom'>Brian Tracy</span></a></li><li><a class='ml hecho' href='steve-jobs.html'><span class='mn'>09</span><span class='mnom'>Steve Jobs</span></a></li><li><a class='ml hecho' href='robbins.html'><span class='mn'>10</span><span class='mnom'>Tony Robbins</span></a></li><li><a class='ml hecho' href='dispenza.html'><span class='mn'>11</span><span class='mnom'>Joe Dispenza</span></a></li><li><a class='ml hecho' href='brown.html'><span class='mn'>12</span><span class='mnom'>Brené Brown</span></a></li><li><a class='ml hecho' href='sinek.html'><span class='mn'>13</span><span class='mnom'>Simon Sinek</span></a></li><li><a class='ml hecho' href='ries.html'><span class='mn'>14</span><span class='mnom'>Eric Ries</span></a></li></ul></div></nav>
+
+<header class="cover">
+  <canvas class="retrato-puntos" data-src="img/abraham-maslow-recorte.png" aria-hidden="true"></canvas>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Abraham<br>Maslow
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/abraham-maslow.png" alt="Retrato de Abraham Maslow sonriente, sentado con un suéter café.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="mono">Nacimiento: 1 de abril de 1908, Brooklyn, Nueva York, Estados Unidos · Muerte: 1970</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <p>Abraham Harold Maslow (1908–1970). Nació el 1 de abril de 1908 en Brooklyn, Nueva York. Fue un psicólogo estadounidense, uno de los fundadores de la psicología humanista y una de las figuras que más influyeron en la manera contemporánea de pensar la motivación, el bienestar y el potencial humano.</p>
+        <p>Pero reducirlo a la famosa pirámide de necesidades es quedarse con una pequeña parte de su obra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>Su pregunta fundamental era mucho más ambiciosa: <span>¿Qué puede llegar a ser un ser humano cuando, además de sobrevivir, encuentra las condiciones para desarrollar plenamente sus capacidades?</span></p>
+  <button class="enlace" data-abre="panelRuptura" aria-controls="panelRuptura" aria-expanded="false" style="margin-top:48px">Cambiar la pregunta de la psicología <span class="flecha" aria-hidden="true">↗</span></button>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">02</div>
+      <div>
+        <h2>Su mirada</h2>
+        <p>Maslow quería construir una psicología que no estudiara solamente la enfermedad, el conflicto y las limitaciones, sino también la salud, la creatividad, la plenitud, el amor, la experiencia de lo trascendente y las posibilidades más elevadas de la existencia.</p>
+        <p>Su pensamiento puede servir como un puente entre la psicología, la educación, la filosofía, el desarrollo personal y algunas preguntas espirituales. Sin embargo, es importante distinguir sus conceptos psicológicos de las interpretaciones espirituales que posteriormente se han construido alrededor de ellos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="modulo">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">03</div>
+      <div>
+        <h2>La jerarquía de necesidades</h2>
+        <em>mucho más que una pirámide</em>
+      </div>
+    </div>
+    <div class="jer">
+      <p class="jer-k">Jerarquía de necesidades</p>
+      <p class="jer-a">Abraham H. Maslow, 1954</p>
+      <svg class="jer-svg" viewBox="0 0 900 580" role="img" aria-label="Pirámide de necesidades de Maslow, de fisiológicas en la base a autorrealización en la cima">
+        <line class="jer-lead" x1="86" y1="445" x2="167" y2="445" stroke="#F47C6C" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="445" r="22" fill="#F47C6C"/><text class="jer-num" x="60" y="453" text-anchor="middle">1</text><rect class="jer-bar" x="560" y="418" width="330" height="54" fill="#1a1a18"/><rect class="jer-bar" x="560" y="418" width="14" height="54" fill="#F47C6C"/><text class="jer-lbl" x="592" y="452">FISIOLÓGICAS</text><line class="jer-lead" x1="86" y1="365" x2="182" y2="365" stroke="#8FE3DE" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="365" r="22" fill="#8FE3DE"/><text class="jer-num" x="60" y="373" text-anchor="middle">2</text><rect class="jer-bar" x="560" y="338" width="330" height="54" fill="#1a1a18"/><rect class="jer-bar" x="560" y="338" width="14" height="54" fill="#8FE3DE"/><text class="jer-lbl" x="592" y="372">SEGURIDAD</text><line class="jer-lead" x1="86" y1="285" x2="197" y2="285" stroke="#D6E040" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="285" r="22" fill="#D6E040"/><text class="jer-num" x="60" y="293" text-anchor="middle">3</text><rect class="jer-bar" x="560" y="258" width="330" height="54" fill="#1a1a18"/><rect class="jer-bar" x="560" y="258" width="14" height="54" fill="#D6E040"/><text class="jer-lbl" x="592" y="292">PERTENENCIA Y AMOR</text><line class="jer-lead" x1="86" y1="205" x2="212" y2="205" stroke="#8D92E8" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="205" r="22" fill="#8D92E8"/><text class="jer-num" x="60" y="213" text-anchor="middle">4</text><rect class="jer-bar" x="560" y="178" width="330" height="54" fill="#1a1a18"/><rect class="jer-bar" x="560" y="178" width="14" height="54" fill="#8D92E8"/><text class="jer-lbl" x="592" y="212">ESTIMA Y RECONOCIMIENTO</text><line class="jer-lead" x1="86" y1="95" x2="281" y2="95" stroke="#1F6FAF" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="95" r="22" fill="#1F6FAF"/><text class="jer-num" x="60" y="103" text-anchor="middle">5</text><rect class="jer-bar" x="560" y="68" width="330" height="54" fill="#1a1a18"/><rect class="jer-bar" x="560" y="68" width="14" height="54" fill="#1F6FAF"/><text class="jer-lbl" x="592" y="102">AUTORREALIZACIÓN</text>
+        <polygon points="485.0,445.0 330.0,522.5 330.0,548.5 485.0,471.0" fill="#C2412F"/><polygon points="175.0,445.0 330.0,522.5 330.0,548.5 175.0,471.0" fill="#E4574A"/><path d="M330.0 367.5 L485.0 445.0 L330.0 522.5 L175.0 445.0Z M330.0 404.7 L410.6 445.0 L330.0 485.3 L249.4 445.0Z" fill="#F47C6C" fill-rule="evenodd"/><polygon points="470.0,365.0 330.0,435.0 330.0,461.0 470.0,391.0" fill="#2E8F8C"/><polygon points="190.0,365.0 330.0,435.0 330.0,461.0 190.0,391.0" fill="#5FBDB8"/><path d="M330.0 295.0 L470.0 365.0 L330.0 435.0 L190.0 365.0Z M330.0 328.6 L402.8 365.0 L330.0 401.4 L257.2 365.0Z" fill="#8FE3DE" fill-rule="evenodd"/><polygon points="455.0,285.0 330.0,347.5 330.0,373.5 455.0,311.0" fill="#8E9A13"/><polygon points="205.0,285.0 330.0,347.5 330.0,373.5 205.0,311.0" fill="#B5C41F"/><path d="M330.0 222.5 L455.0 285.0 L330.0 347.5 L205.0 285.0Z M330.0 252.5 L395.0 285.0 L330.0 317.5 L265.0 285.0Z" fill="#D6E040" fill-rule="evenodd"/><polygon points="440.0,205.0 330.0,260.0 330.0,286.0 440.0,231.0" fill="#4E53A8"/><polygon points="220.0,205.0 330.0,260.0 330.0,286.0 220.0,231.0" fill="#7A80D8"/><path d="M330.0 150.0 L440.0 205.0 L330.0 260.0 L220.0 205.0Z M330.0 176.4 L387.2 205.0 L330.0 233.6 L272.8 205.0Z" fill="#8D92E8" fill-rule="evenodd"/><polygon points="330.0,40 266.0,122 330.0,150" fill="#1F6FAF"/><polygon points="330.0,40 394.0,122 330.0,150" fill="#0E4C7E"/>
+      </svg>
+      <ol class="jer-list"><li><span class="jer-mn" style="background:#1F6FAF">5</span>AUTORREALIZACIÓN</li><li><span class="jer-mn" style="background:#8D92E8">4</span>ESTIMA Y RECONOCIMIENTO</li><li><span class="jer-mn" style="background:#D6E040">3</span>PERTENENCIA Y AMOR</li><li><span class="jer-mn" style="background:#8FE3DE">2</span>SEGURIDAD</li><li><span class="jer-mn" style="background:#F47C6C">1</span>FISIOLÓGICAS</li></ol>
+    </div>
+    <p>En ese trabajo propuso cinco grandes categorías de necesidades humanas:</p>
+    <div class="jer-tabla-wrap">
+      <table class="jer-tabla">
+        <thead><tr><th scope="col">Nivel</th><th scope="col">Necesidad</th><th scope="col">¿Qué significa?</th></tr></thead>
+        <tbody><tr><td>1</td><td>Fisiológicas</td><td>Alimentación, agua, descanso, respiración y condiciones corporales básicas.</td></tr><tr><td>2</td><td>Seguridad</td><td>Protección, estabilidad, salud, recursos y previsibilidad.</td></tr><tr><td>3</td><td>Amor y pertenencia</td><td>Vínculos, afecto, amistad, intimidad y comunidad.</td></tr><tr><td>4</td><td>Estima</td><td>Respeto propio, competencia, reconocimiento y dignidad.</td></tr><tr><td>5</td><td>Autorrealización</td><td>Desarrollar las capacidades y convertirse en aquello que uno puede llegar a ser.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="ed-lead">La idea central era que las necesidades más urgentes tienden a dominar nuestra atención cuando no están suficientemente satisfechas.</p>
+    <div class="ed-dos">
+      <p class="ed-nota">Por ejemplo, una persona que no sabe dónde dormirá esa noche probablemente tenga dificultades para concentrarse en proyectos creativos de largo plazo.</p>
+      <p class="ed-pero">Pero Maslow no decía que debamos completar un nivel al 100 % para acceder al siguiente.</p>
+    </div>
+    <p class="ed-texto">De hecho, en el artículo original explicó que las necesidades pueden coexistir parcialmente satisfechas y parcialmente insatisfechas. La emergencia de una necesidad superior es gradual, no un salto automático.</p>
+    <div class="ed-aviso">
+      <h4 class="sub">Algo que suele omitirse: la pirámide no es el pensamiento completo de Maslow</h4>
+      <p>La representación gráfica de la pirámide se popularizó posteriormente, especialmente en el mundo empresarial y educativo. No hay que confundir ese esquema visual simplificado con toda su teoría.</p>
+      <p>Maslow fue desarrollando y ampliando su pensamiento. También estudió:</p>
+    </div>
+    <ul class="jer-grid">
+      <li><strong>Necesidades cognitivas:</strong> conocer, comprender y explorar.</li>
+      <li><strong>Necesidades estéticas:</strong> belleza, armonía y orden.</li>
+      <li><strong>Valores del ser:</strong> verdad, bondad, belleza, justicia, totalidad y simplicidad.</li>
+      <li><strong>Trascendencia:</strong> ir más allá de la satisfacción individual y orientarse hacia algo que supera al propio yo.</li>
+    </ul>
+    <p class="ed-cierre">Por eso, leer únicamente la pirámide es perder buena parte de la profundidad de su obra.</p>
+  </div>
+</section>
+
+<section class="diag" id="diagnostico">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">04</div>
+      <div>
+        <h2>Diagnóstico personal de necesidades</h2>
+      </div>
+    </div>
+
+    <div class="diag-app">
+      <div class="etapa" data-e="A">
+        <p class="diag-titulo">¿Cómo estás habitando tu vida hoy?</p>
+        <p class="diag-desc">A veces estamos tan concentrados en resolver lo cotidiano que dejamos de observar cómo nos encontramos realmente.</p>
+        <p class="diag-desc">Este espacio te invita a detenerte, mirar hacia adentro y reconocer qué aspectos de tu vida están siendo atendidos y cuáles necesitan un poco más de cuidado.</p>
+        <div class="acciones"><button class="diag-btn" type="button" data-ir="B">Explorar mi mapa</button></div>
+        <p class="diag-nota">No es un test psicológico ni una evaluación clínica. Es un ejercicio de reflexión personal inspirado en las ideas de Abraham Maslow.</p>
+      </div>
+
+      <div class="etapa" data-e="B" hidden>
+        <ol class="dims">
+          <li class="dim">
+            <div class="dim-h"><h3>Necesidades fisiológicas</h3><span class="dim-v" data-v="0">5</span></div>
+            <p class="dim-d">Descanso y sueño · Alimentación e hidratación · Energía y vitalidad · Movimiento y cuidado corporal · Necesidades físicas básicas.</p>
+            <p class="dim-q">¿Estoy atendiendo adecuadamente las necesidades fundamentales de mi cuerpo?</p>
+            <div class="dim-bar"><i data-b="0"></i></div>
+            <label class="dim-ctl"><span class="sr-only">Valoración de Necesidades fisiológicas, del 1 al 10</span><input type="range" min="1" max="10" step="1" value="5" data-i="0"></label>
+            <p class="dim-esc" data-e-txt="0">Parcialmente satisfecho</p>
+          </li>
+          <li class="dim">
+            <div class="dim-h"><h3>Seguridad</h3><span class="dim-v" data-v="1">5</span></div>
+            <p class="dim-d">Estabilidad económica · Seguridad física y emocional · Vivienda y condiciones de vida · Estabilidad laboral · Sensación de control y previsibilidad.</p>
+            <p class="dim-q">¿Siento que tengo una base suficientemente estable y segura desde la cual vivir y construir?</p>
+            <div class="dim-bar"><i data-b="1"></i></div>
+            <label class="dim-ctl"><span class="sr-only">Valoración de Seguridad, del 1 al 10</span><input type="range" min="1" max="10" step="1" value="5" data-i="1"></label>
+            <p class="dim-esc" data-e-txt="1">Parcialmente satisfecho</p>
+          </li>
+          <li class="dim">
+            <div class="dim-h"><h3>Amor y pertenencia</h3><span class="dim-v" data-v="2">5</span></div>
+            <p class="dim-d">Relaciones afectivas · Familia y amistades · Comunidad · Intimidad y conexión · Sentido de pertenencia · Apoyo emocional.</p>
+            <p class="dim-q">¿Me siento conectado, acompañado y parte de algo o de alguien?</p>
+            <div class="dim-bar"><i data-b="2"></i></div>
+            <label class="dim-ctl"><span class="sr-only">Valoración de Amor y pertenencia, del 1 al 10</span><input type="range" min="1" max="10" step="1" value="5" data-i="2"></label>
+            <p class="dim-esc" data-e-txt="2">Parcialmente satisfecho</p>
+          </li>
+          <li class="dim">
+            <div class="dim-h"><h3>Estima y reconocimiento</h3><span class="dim-v" data-v="3">5</span></div>
+            <p class="dim-d">Autoestima · Confianza personal · Autonomía · Reconocimiento · Competencia y valoración de las propias capacidades · Respeto propio.</p>
+            <p class="dim-q">¿Reconozco mi propio valor y siento confianza en mis capacidades?</p>
+            <div class="dim-bar"><i data-b="3"></i></div>
+            <label class="dim-ctl"><span class="sr-only">Valoración de Estima y reconocimiento, del 1 al 10</span><input type="range" min="1" max="10" step="1" value="5" data-i="3"></label>
+            <p class="dim-esc" data-e-txt="3">Parcialmente satisfecho</p>
+          </li>
+          <li class="dim">
+            <div class="dim-h"><h3>Autorrealización</h3><span class="dim-v" data-v="4">5</span></div>
+            <p class="dim-d">Propósito y sentido · Creatividad · Desarrollo del potencial · Aprendizaje · Vocación · Expresión personal · Coherencia entre valores y acciones.</p>
+            <p class="dim-q">¿Estoy desarrollando aquello que siento que puedo llegar a ser?</p>
+            <div class="dim-bar"><i data-b="4"></i></div>
+            <label class="dim-ctl"><span class="sr-only">Valoración de Autorrealización, del 1 al 10</span><input type="range" min="1" max="10" step="1" value="5" data-i="4"></label>
+            <p class="dim-esc" data-e-txt="4">Parcialmente satisfecho</p>
+          </li>
+        </ol>
+        <div class="acciones">
+          <button class="diag-sec" type="button" data-ir="A">Volver</button>
+          <button class="diag-btn" type="button" data-ir="C">Ver mi mapa</button>
+        </div>
+      </div>
+
+      <div class="etapa" data-e="C" hidden>
+        <svg class="radar" id="radar" viewBox="0 0 600 440" role="img" aria-label="Mapa radar con las cinco valoraciones de necesidades"></svg>
+        <ul class="dim-res" id="dim-res"></ul>
+        <div class="acciones">
+          <button class="diag-sec" type="button" data-ir="B">Ajustar valoraciones</button>
+          <button class="diag-btn" type="button" data-ir="D">Ver interpretación</button>
+        </div>
+      </div>
+
+      <div class="etapa int" data-e="D" hidden>
+        <h4>Lectura general</h4>
+        <p id="int-general"></p>
+        <p>Las cinco dimensiones pueden coexistir. No hace falta completar una para empezar a atender otra.</p>
+        <h4>Fortalezas actuales</h4>
+        <p id="int-fuertes"></p>
+        <h4>Dimensiones que merecen atención</h4>
+        <p id="int-atencion"></p>
+        <h4>Recomendaciones prácticas</h4>
+        <div id="int-recs"></div>
+        <h4>Pregunta de reflexión</h4>
+        <p class="pregunta">¿Qué pequeño cambio podrías hacer esta semana para cuidar aquello que hoy está necesitando más atención?</p>
+        <div class="acciones">
+          <button class="diag-sec" type="button" data-ir="C">Volver al mapa</button>
+          <button class="diag-sec" type="button" id="diag-reset">Reiniciar ejercicio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="peak">
+  <div class="wrap">
+    <span class="peak-n">05</span>
+    <h2>Peak Experiences</h2>
+    <p class="peak-intro">Maslow investigó un fenómeno que llamó Peak Experiences, o experiencias cumbre.</p>
+    <p>Se refería a momentos extraordinarios en los que una persona puede experimentar:</p>
+    <ul class="peak-lista">
+      <li>Una sensación intensa de plenitud.</li>
+      <li>Asombro y admiración.</li>
+      <li>Conexión profunda con la vida.</li>
+      <li>Pérdida momentánea de la preocupación por el yo.</li>
+      <li>Una percepción de unidad o totalidad.</li>
+      <li>Una sensación de que el tiempo transcurre de manera diferente.</li>
+      <li>Una apreciación intensa del valor de la existencia.</li>
+    </ul>
+    <p>Podían aparecer durante una obra artística, una experiencia amorosa, la contemplación de la naturaleza, una actividad creativa, una experiencia intelectual o una vivencia espiritual.</p>
+    <button class="peak-cta" type="button" data-abre="panelPeak" aria-controls="panelPeak" aria-expanded="false">¿Qué descubrió Maslow? <span class="flecha" aria-hidden="true">↗</span></button>
+  </div>
+</section>
+
+<aside class="panel" id="panelPeak" role="dialog" aria-modal="true" aria-labelledby="panelPeakT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="panelPeakT">¿Qué descubrió Maslow?</h3>
+  <p>Estudió experiencias relatadas por personas que consideraba psicológicamente saludables y encontró descripciones similares a las que distintas tradiciones religiosas habían llamado experiencias místicas.</p>
+  <p>Pero realizó una distinción importante: quería estudiar esas experiencias como fenómenos humanos y psicológicos, sin asumir que demostraban necesariamente una realidad sobrenatural.</p>
+  <p>En Motivation and Personality describió estas experiencias y en Religions, Values, and Peak-Experiences (1964) profundizó en su relación con la religión, los valores y la experiencia humana.</p>
+</aside>
+
+<section class="auto">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">06</div>
+      <div><h2>La última evolución de su pensamiento: trascender el yo</h2></div>
+    </div>
+    <p class="auto-lead">Este es, posiblemente, el aspecto más interesante para quien busca comprender la dimensión espiritual y filosófica de Maslow.</p>
+    <p>Durante mucho tiempo se difundió su modelo como si la autorrealización fuera el punto máximo del desarrollo humano.</p>
+    <p>Pero en sus últimos años comenzó a explorar una posibilidad más amplia: que el desarrollo no termine en la realización del propio potencial, sino que continúe hacia algo que trasciende al individuo.</p>
+    <p>A esta orientación se la conoce como <em>self-transcendence</em>, o autotrascendencia.</p>
+    <button class="auto-cta" type="button" data-abre="panelAutotras" aria-controls="panelAutotras" aria-expanded="false">¿Qué significa autotrascender? <span class="flecha" aria-hidden="true">↗</span></button>
+  </div>
+</section>
+
+<aside class="panel" id="panelAutotras" role="dialog" aria-modal="true" aria-labelledby="panelAutotrasT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="panelAutotrasT">¿Qué significa autotrascender?</h3>
+  <p>Es pasar de una vida centrada exclusivamente en el propio desarrollo hacia una vida orientada también a algo más grande:</p>
+  <ul>
+    <li>Una comunidad.</li>
+    <li>Una causa.</li>
+    <li>El cuidado de otras personas.</li>
+    <li>La humanidad.</li>
+    <li>La naturaleza.</li>
+    <li>La búsqueda de la verdad.</li>
+    <li>Una experiencia espiritual o religiosa.</li>
+    <li>Un propósito que supera los intereses personales.</li>
+  </ul>
+  <p class="panel-pregunta">«¿En quién puedo convertirme?»<br>Y empieza a ser:<br>«¿Al servicio de qué puedo poner aquello en lo que me he convertido?»</p>
+  <p>Un estudio de Mark E. Koltko-Rivera, publicado en 2006 en Review of General Psychology, recuperó esta evolución del pensamiento de Maslow y mostró que la versión popular de su jerarquía no representa completamente su pensamiento tardío.</p>
+</aside>
+
+<section class="esp">
+  <div class="wrap esp-in">
+    <div class="cap esp-cap">
+      <div class="n">07</div>
+      <div><h2>Una conexión con la espiritualidad</h2></div>
+    </div>
+    <div class="esp-txt">
+      <p>Maslow investigó experiencias que podían ser descritas como místicas, religiosas o trascendentes, pero no las redujo a una religión particular.</p>
+      <p>Tampoco afirmó que una experiencia cumbre demostrara la existencia de Dios.</p>
+      <p>Su aproximación consistía en estudiar qué ocurre en la experiencia humana cuando una persona siente una conexión profunda con algo que considera más grande que ella misma.</p>
+      <p class="esp-nota">Es una diferencia importante: su obra puede dialogar con distintas tradiciones espirituales, pero no debe presentarse como una validación científica de sus afirmaciones metafísicas.</p>
+      <button class="esp-cta" type="button" data-abre="panelEjercicio" aria-controls="panelEjercicio" aria-expanded="false">Ejercicio: del yo al nosotros <span class="flecha" aria-hidden="true">↗</span></button>
+    </div>
+    <p class="esp-sintesis">Una síntesis posible del pensamiento tardío de Maslow sería: el crecimiento personal adquiere una dimensión mayor cuando deja de ser exclusivamente personal.</p>
+  </div>
+</section>
+
+<aside class="panel" id="panelEjercicio" role="dialog" aria-modal="true" aria-labelledby="panelEjercicioT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="panelEjercicioT">Ejercicio: del yo al nosotros</h3>
+  <p>Respondé estas preguntas:</p>
+  <ol class="ej-lista">
+    <li>¿Qué capacidades he desarrollado a lo largo de mi vida?</li>
+    <li>¿Qué conocimientos o experiencias podrían beneficiar a otras personas?</li>
+    <li>¿Qué problema del mundo me importa genuinamente?</li>
+    <li>¿Qué podría construir, enseñar, compartir o transformar?</li>
+    <li>¿Qué haría si mi objetivo no fuera solamente mi propio éxito?</li>
+  </ol>
+</aside>
+
+<section class="obras-m">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">08</div>
+      <div><h2>Obras</h2></div>
+    </div>
+    <div class="acordeon" id="acordeon">
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-1">
+          <span class="mono">1943</span>
+          <span class="col-t">A Theory of Human Motivation</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-1" hidden><h4>A Theory of Human Motivation</h4><p>Maslow fija los principios que debe cumplir una teoría de la motivación humana: centrarse en el organismo como un todo, en las metas básicas más que en las superficiales, y en el ser humano más que en el animal. Su idea central es que las necesidades se ordenan en jerarquías de predominio: una necesidad superior aparece cuando la anterior ya está en buena medida satisfecha.</p></div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-2">
+          <span class="mono">1954</span>
+          <span class="col-t">Motivation and Personality</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-2" hidden><h4>Motivation and Personality</h4><p>Es considerada una de sus obras más conocidas sobre las necesidades humanas. Propone una jerarquía que va desde las necesidades físicas básicas hasta las necesidades espirituales o trascendentes. Describe a las personas autorrealizadas como quienes aceptan lo desconocido y lo ambiguo, y tienen un propósito.</p></div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-3">
+          <span class="mono">1962</span>
+          <span class="col-t">Toward a Psychology of Being</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-3" hidden><h4>Toward a Psychology of Being</h4><p>Presenta una serie de hipótesis sobre la condición humana: qué desean las personas en su naturaleza, en qué consiste el bienestar y cómo se produce el crecimiento psicológico. Su tesis central es que los seres humanos tienen una necesidad innata de autorrealizarse, y que una capacidad que no se usa puede atrofiarse.</p></div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-4">
+          <span class="mono">1964</span>
+          <span class="col-t">Religions, Values, and Peak-Experiences</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-4" hidden><h4>Religions, Values, and Peak-Experiences</h4><p>Propone estudiar la experiencia religiosa como un tema legítimo de la investigación científica. Describe las experiencias cumbre como momentos de máxima felicidad y plenitud, que tienen valor en sí mismos. Maslow las trata como hechos psicológicos que pueden estudiarse, no como pruebas de realidades sobrenaturales.</p></div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-5">
+          <span class="mono">1965</span>
+          <span class="col-t">Eupsychian Management</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-5" hidden><h4>Eupsychian Management</h4><p>Nace de un diario que Maslow escribió tras observar, en 1962, una planta de electrónica en California. Propone el «eupsiquismo»: un ambiente de trabajo que favorece la salud psicológica y la autorrealización de las personas, con autonomía y cooperación. Ve la empresa como un espacio que puede hacer crecer o frenar a quienes trabajan en ella.</p></div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-6">
+          <span class="mono">1966</span>
+          <span class="col-t">The Psychology of Science</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-6" hidden><h4>The Psychology of Science</h4><p>Contrasta una ciencia humanista con la ciencia ortodoxa, que se presenta como libre de valores. Propone un nuevo paradigma de conocimiento que reemplace la objetividad científica clásica. Dialoga con la idea de Kuhn sobre la ciencia normal y la ciencia revolucionaria, y reflexiona sobre cómo la ciencia puede ser un instrumento de crecimiento.</p></div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob-7">
+          <span class="mono">1971</span>
+          <span class="col-t">The Farther Reaches of Human Nature</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob-7" hidden><h4>The Farther Reaches of Human Nature</h4><p>Es una colección póstuma de notas, charlas, ensayos y comentarios que reflejan su pensamiento en los últimos años. Su esposa, Bertha Maslow, la compiló después de su muerte. Extiende las ideas de Toward a Psychology of Being y combina métodos empíricos con la reflexión filosófica sobre la naturaleza humana.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fr">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">09</div>
+      <div><h2>Frases importantes y su significado</h2></div>
+    </div>
+    <div class="fr-lista">
+      <figure class="fr-item">
+        <blockquote>“What a man can be, he must be.”</blockquote>
+        <figcaption>Aquello que podemos llegar a ser necesita encontrar expresión.</figcaption>
+      </figure>
+      <figure class="fr-item">
+        <blockquote>“Man is a perpetually wanting animal”</blockquote>
+        <figcaption>El ser humano siempre tiene nuevas necesidades y aspiraciones.</figcaption>
+      </figure>
+      <figure class="fr-item">
+        <blockquote>“The story of the human race is the story of men and women selling themselves short.”</blockquote>
+        <figcaption>La historia humana también es la historia de personas que no llegan a desarrollar lo que podrían ser.</figcaption>
+      </figure>
+      <figure class="fr-item">
+        <blockquote>“If you plan on being anything less than you are capable of being, you will probably be unhappy all the days of your life.”</blockquote>
+        <figcaption>Vivir por debajo de nuestras capacidades puede generar insatisfacción.</figcaption>
+      </figure>
+    </div>
+    <p class="fr-destacar">Una idea que atraviesa toda su obra: no basta con preguntarnos qué necesitamos para estar bien; también debemos preguntarnos qué necesitamos para llegar a ser plenamente humanos.</p>
+  </div>
+</section>
+
+<section class="leg-m">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">10</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="nombres">
+      <span>Abraham</span>
+      <button class="lect-btn" id="abrirLegadoM" type="button" aria-expanded="false" aria-controls="legadoM">Maslow<span class="etiqueta">Su legado</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="velo-m" id="veloM" hidden></div>
+<div class="modal" id="legadoM" role="dialog" aria-modal="true" aria-labelledby="legMT" hidden>
+  <button class="cerrar-m" id="cerrarLegM" type="button" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="legMT">Su legado</h3>
+  <div class="grid">
+    <div class="tile ancho">
+      <p>El legado de Abraham Maslow consiste en haber ampliado la mirada sobre la motivación humana: no solo explicar lo que nos falta, sino también estudiar lo que puede florecer en una persona.</p>
+    </div>
+    <div class="tile ancho"><span class="chip">Sus principales aportes</span><div class="cuerpo"><ul>
+      <li><b>Una psicología del crecimiento:</b> abrió un camino de estudio sobre la salud psicológica y el desarrollo personal, además de los conflictos y las patologías.</li>
+      <li><b>La tercera fuerza:</b> junto a otros autores, impulsó la psicología humanista como alternativa al psicoanálisis y al conductismo.</li>
+      <li><b>Las experiencias cumbre:</b> dio nombre a momentos de plenitud y unidad que hoy siguen siendo objeto de investigación.</li>
+      <li><b>Una visión que va más allá del individuo:</b> en su última etapa planteó la autotrascendencia como horizonte del desarrollo humano.</li>
+    </ul></div></div>
+  </div>
+</div>
+
+<footer class="pie-firma">
+  <span class="mono firma">By Favio Torres con amor <span class="corazon" aria-hidden="true">♥</span> · <a class="ig" href="https://www.instagram.com/faviotorres.yuyay/" target="_blank" rel="noopener">Sígueme en Instagram</a></span>
+</footer>
+
+<div class="velo" id="velo"></div>
+
+<aside class="panel" id="panelRuptura" role="dialog" aria-modal="true" aria-labelledby="panelRupturaT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="panelRupturaT">Su gran ruptura: cambiar la pregunta de la psicología</h3>
+  <p>Durante buena parte del siglo XX, dos grandes corrientes dominaban la psicología estadounidense:</p>
+  <ul>
+    <li><strong>Psicoanálisis:</strong> estudiaba el inconsciente, los conflictos, las neurosis y las experiencias que podían explicar el sufrimiento.</li>
+    <li><strong>Conductismo:</strong> estudiaba la conducta observable, el aprendizaje y la influencia del ambiente.</li>
+  </ul>
+  <p>Maslow consideraba que ambas perspectivas eran insuficientes si pretendían explicar al ser humano en su totalidad.</p>
+  <p>No negaba la importancia de estudiar la enfermedad o la conducta. Lo que cuestionaba era que la psicología se concentrara casi exclusivamente en lo que falla.</p>
+  <p>Su propuesta fue estudiar también a las personas psicológicamente saludables, creativas, autónomas y capaces de encontrar significado en su existencia.</p>
+  <p>En 1951 llegó a la Universidad Brandeis, donde fundó el departamento de Psicología y fue su director durante buena parte de su trayectoria allí, hasta 1969. En ese entorno desarrolló buena parte de su proyecto de psicología humanista.</p>
+  <h4 class="sub-h">La tercera fuerza de la psicología</h4>
+  <p>Maslow fue uno de los principales impulsores de lo que se llamó la tercera fuerza de la psicología: la psicología humanista.</p>
+  <p>Su propuesta sostenía que el ser humano no debía entenderse únicamente como:</p>
+  <ul>
+    <li>Un organismo que responde a estímulos.</li>
+    <li>Una personalidad determinada por conflictos inconscientes.</li>
+    <li>Un conjunto de necesidades biológicas.</li>
+  </ul>
+  <p>También debía comprenderse como un ser con capacidad de elegir, crear, amar, desarrollar valores, construir significado y desplegar su potencial.</p>
+  <p class="destacado">Esta mirada tuvo una enorme influencia en la psicoterapia humanista, la educación, el liderazgo y el posterior desarrollo de la psicología positiva. No debe confundirse, sin embargo, la psicología humanista de Maslow con la psicología positiva, que se consolidaría como movimiento académico décadas después.</p>
+</aside>
+
+<script>
+(function(){
+  var velo=document.getElementById('velo');
+  function cerrarTodos(){ document.querySelectorAll('.panel.abierto').forEach(function(p){ p.classList.remove('abierto'); p.setAttribute('aria-hidden','true'); }); velo.classList.remove('abierto'); document.querySelectorAll('[data-abre]').forEach(function(b){ b.setAttribute('aria-expanded','false'); }); }
+  document.querySelectorAll('[data-abre]').forEach(function(b){
+    b.addEventListener('click', function(){
+      cerrarTodos();
+      var p=document.getElementById(b.dataset.abre); p.classList.add('abierto'); p.setAttribute('aria-hidden','false'); velo.classList.add('abierto'); b.setAttribute('aria-expanded','true');
+      p.querySelector('.cerrar').focus();
+    });
+  });
+  document.querySelectorAll('.panel .cerrar').forEach(function(c){ c.addEventListener('click', cerrarTodos); });
+  velo.addEventListener('click', cerrarTodos);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrarTodos(); });
+})();
+</script>
+<script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(function(){
+  var DIMS = [
+    {c:'Fisiológicas', n:'Necesidades fisiológicas', r:['Fijá una hora razonable para dormir durante esta semana.','Sumá un vaso de agua al despertar y otro antes de cada comida.','Hacé una pausa corta de movimiento durante el día.']},
+    {c:'Seguridad', n:'Seguridad', r:['Anotá tus gastos fijos del mes para ver con claridad tu base.','Identificá una persona o un recurso al que recurrir si algo se complica.','Elegí una cosa de tu entorno que quieras hacer más previsible.']},
+    {c:'Pertenencia', n:'Amor y pertenencia', r:['Escribile a alguien con quien hace tiempo no hablás.','Agendá un encuentro breve con tu círculo cercano.','Sumate a una actividad donde compartas con otras personas.']},
+    {c:'Estima', n:'Estima y reconocimiento', r:['Anotá tres cosas que hiciste bien esta semana.','Pedí una devolución honesta a alguien de confianza sobre algo que hacés bien.','Reconocé en voz alta un logro, aunque sea pequeño.']},
+    {c:'Autorrealización', n:'Autorrealización', r:['Dedicá veinte minutos a algo que quieras crear o aprender.','Escribí una decisión de esta semana que refleje un valor importante para vos.','Observá qué actividades te dan sentido y buscá más tiempo para ellas.']}
+  ];
+  var S = [5,5,5,5,5];
+  var CX = 300, CY = 220, R = 130;
+  var svg = document.getElementById('radar');
+  var inputs = document.querySelectorAll('.dim-ctl input');
+  var etapas = document.querySelectorAll('.etapa');
+
+  function pt(i, r){ var a = (-90 + i*72) * Math.PI / 180; return [CX + r*Math.cos(a), CY + r*Math.sin(a)]; }
+  function escala(v){
+    return v <= 2 ? 'Muy poco satisfecho' : v <= 4 ? 'Poco satisfecho' : v <= 6 ? 'Parcialmente satisfecho' : v <= 8 ? 'Bastante satisfecho' : 'Muy satisfecho';
+  }
+
+  // Radar base: anillos, ejes y etiquetas
+  var base = '';
+  [2,4,6,8,10].forEach(function(g){
+    var p = []; for (var i = 0; i < 5; i++) p.push(pt(i, R*g/10).join(','));
+    base += '<polygon class="rg" points="' + p.join(' ') + '"/>';
+  });
+  for (var i = 0; i < 5; i++){
+    var q = pt(i, R);
+    base += '<line class="ra" x1="' + CX + '" y1="' + CY + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '"/>';
+    var l = pt(i, R + 30);
+    var anc = l[0] < CX - 5 ? 'end' : (l[0] > CX + 5 ? 'start' : 'middle');
+    base += '<text class="rl" x="' + l[0].toFixed(1) + '" y="' + l[1].toFixed(1) + '" text-anchor="' + anc + '">' + DIMS[i].c + '</text>';
+  }
+  base += '<polygon class="rp" id="rp"/>';
+  for (i = 0; i < 5; i++) base += '<circle class="rd" id="rd' + i + '" r="4"/>';
+  svg.innerHTML = base;
+
+  function setRadar(){
+    var p = [];
+    for (var i = 0; i < 5; i++){
+      var q = pt(i, R*S[i]/10);
+      p.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
+      var c = document.getElementById('rd' + i);
+      c.setAttribute('cx', q[0].toFixed(1)); c.setAttribute('cy', q[1].toFixed(1));
+    }
+    document.getElementById('rp').setAttribute('points', p.join(' '));
+  }
+
+  function interpreta(){
+    var bajas = [], altas = [];
+    S.forEach(function(v, i){ if (v <= 4) bajas.push(i); if (v >= 7) altas.push(i); });
+    var general;
+    if (bajas.length) general = 'Hoy hay dimensiones que reciben menos atención. Describe este momento, no define tu manera de ser ni tu camino.';
+    else if (altas.length === 5) general = 'Las cinco dimensiones están bastante o muy atendidas en este momento.';
+    else general = 'Tu mapa combina dimensiones bien atendidas con otras que podrían recibir un poco más de cuidado.';
+    document.getElementById('int-general').textContent = general;
+
+    document.getElementById('int-fuertes').textContent = altas.length
+      ? altas.map(function(i){ return DIMS[i].n + ' (' + S[i] + ')'; }).join(' · ') + '. Son recursos con los que contás hoy.'
+      : 'Todavía no hay dimensiones por encima de 7.';
+
+    document.getElementById('int-atencion').textContent = bajas.length
+      ? bajas.map(function(i){ return DIMS[i].n + ' (' + S[i] + ')'; }).join(' · ') + '. Podría ser valioso prestarles atención.'
+      : 'Ninguna dimensión está en los niveles más bajos.';
+
+    var html = '';
+    bajas.forEach(function(i){
+      html += '<div class="rec-g"><span class="rec-n">' + DIMS[i].n + '</span><ul>' + DIMS[i].r.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+    });
+    document.getElementById('int-recs').innerHTML = html || '<p>Por ahora no hay dimensiones que pidan una acción específica.</p>';
+  }
+
+  function render(){
+    S.forEach(function(v, i){
+      inputs[i].value = v;
+      document.querySelector('[data-v="' + i + '"]').textContent = v;
+      document.querySelector('[data-b="' + i + '"]').style.width = (v*10) + '%';
+      document.querySelector('[data-e-txt="' + i + '"]').textContent = escala(v);
+    });
+    setRadar();
+    document.getElementById('dim-res').innerHTML = S.map(function(v, i){
+      return '<li><span>' + DIMS[i].n + '</span><span>' + v + ' · ' + escala(v) + '</span></li>';
+    }).join('');
+    interpreta();
+  }
+
+  function ir(e){
+    etapas.forEach(function(x){ x.hidden = x.getAttribute('data-e') !== e; });
+    var activa = document.querySelector('.etapa[data-e="' + e + '"]');
+    activa.setAttribute('tabindex', '-1');
+    activa.focus({preventScroll: true});
+    activa.scrollIntoView({behavior: 'smooth', block: 'start'});
+    render();
+  }
+
+  inputs.forEach(function(inp){
+    inp.addEventListener('input', function(){ S[+inp.getAttribute('data-i')] = +inp.value; render(); });
+  });
+  document.querySelectorAll('[data-ir]').forEach(function(b){
+    b.addEventListener('click', function(){ ir(b.getAttribute('data-ir')); });
+  });
+  document.getElementById('diag-reset').addEventListener('click', function(){
+    S = [5,5,5,5,5]; ir('A');
+  });
+  render();
+})();
+</script>
+<script>
+(function(){
+  var m = document.getElementById('legadoM'), v = document.getElementById('veloM');
+  var b = document.getElementById('abrirLegadoM'), c = document.getElementById('cerrarLegM');
+  function abrir(){ m.hidden = false; v.hidden = false; b.setAttribute('aria-expanded', 'true'); c.focus(); }
+  function cerrar(){ m.hidden = true; v.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  b.addEventListener('click', abrir);
+  c.addEventListener('click', cerrar);
+  v.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) cerrar(); });
+})();
+</script>
+<script>
+document.querySelectorAll('#acordeon .col-btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var col = b.parentElement;
+    var cuerpo = document.getElementById(b.getAttribute('aria-controls'));
+    var estabaAbierta = b.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('#acordeon .col').forEach(function(c){
+      c.classList.remove('open');
+      c.querySelector('.col-btn').setAttribute('aria-expanded', 'false');
+      c.querySelector('.col-body').hidden = true;
+    });
+    if (!estabaAbierta){
+      col.classList.add('open');
+      b.setAttribute('aria-expanded', 'true');
+      cuerpo.hidden = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
