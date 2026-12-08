@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Gilbert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
+  .cover h1 { font: 700 clamp(80px, 19vw, 300px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; max-width: 42ch; }
+
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+
+  /* Paneles y modales */
+  .velo, .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 59; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .velo-m { background: rgba(0, 0, 0, .6); z-index: 20; opacity: 1; pointer-events: auto; }
+  .velo-m[hidden] { display: none; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(460px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 60; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { position: sticky; top: 22px; float: right; margin: -14px 0 0 16px; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; z-index: 2; }
+  .panel .cerrar span { display: block; width: 20px; height: 1.5px; background: var(--ink); }
+  .panel .cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .panel .cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel dl { display: grid; gap: 22px; margin: 0; }
+  .panel dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .panel dd { margin: 6px 0 0; font-size: 16px; }
+  .indice-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .ind { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); font: 500 11px/1 var(--mono); color: var(--muted); background: none; padding: 0; cursor: pointer; }
+  .ind:hover, .ind:focus-visible { border-color: var(--accent); outline: none; }
+  .ind.actual { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .detalle { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; font-size: 16px; min-height: 96px; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .indice-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Menú hamburguesa: perfiles de mentores */
+  .cover-top { padding-right: 72px; }
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+  .volver-inicio { position: fixed; top: 22px; left: 6vw; z-index: 45; height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #161616; color: var(--ink); text-decoration: none; font: 700 15px/1 var(--grotesk); letter-spacing: -0.01em; transition: border-color .25s ease; }
+  .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
+  @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
+  .isotipo { width: 22px; height: 22px; flex: none; color: var(--accent); display: inline-block; vertical-align: middle; }
+
+  /* Pie de firma (igual en todas las fichas y el home) */
+  footer.pie-firma { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; background: none; }
+  .pie-firma .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .pie-firma .corazon { color: var(--accent); }
+  .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .pie-firma .ig:hover { color: var(--accent); }
+
+/* Modal Terapia cognitiva: verde, grande, en tarjetas */
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .tile p.lead { font: italic 400 clamp(22px, 2.4vw, 30px)/1.25 var(--serif); }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .flujo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal .flujo span, .modal .cols span { border: 1px solid #0e0e0e; padding: 10px 12px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .modal .flujo span:nth-child(3) { background: #0e0e0e; color: #a6ffd6; }
+  .modal .flujo i { font-style: normal; font-size: 18px; }
+  .modal .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .modal .cols span { text-align: center; padding: 12px 6px; font-size: 11px; }
+  .modal .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .modal .pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; }
+  .modal .pasos b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .nota { font-size: 13px !important; border-top: 1px solid #0e0e0e; padding-top: 12px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .modal .cerrar-m:hover, .modal .cerrar-m:focus-visible { border-color: #0e0e0e; outline: none; }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid, .modal .cols { grid-template-columns: 1fr; } }
+  .velo-m { z-index: 20; }
+  .modal { z-index: 60; }
+  .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Respiro lateral y responsive (todas las fichas) */
+  .wrap { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); }
+  section > :not(.wrap):not(.cover) { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); box-sizing: border-box; }
+  @media (max-width: 760px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    summary > span:not(.mas) { min-width: 0; overflow-wrap: anywhere; }
+    summary .mas { flex: none; }
+  }
+  .panel ul { margin: 0 0 18px; padding: 0 0 0 20px; }
+  .panel li { margin-bottom: 10px; line-height: 1.55; }
+  .panel h3 { margin-top: 72px; }
+  .panel p.destacado { font: italic 400 clamp(20px, 2vw, 26px)/1.35 var(--serif); color: var(--accent); margin-top: 26px; }
+  .frase p { max-width: min(1000px, 100%); }
+  .panel h4.sub-h { margin: 44px 0 18px; font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--grotesk); color: var(--ink); }
+  /* Módulo 03: jerarquía de necesidades */
+  .modulo { padding: 40px 0 96px; }
+  .jer { margin: 8px 0 56px; }
+  .jer-k { margin: 0; font: 900 clamp(22px, 3.6vw, 44px)/1 var(--grotesk); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+  .jer-a { margin: 10px 0 24px; font: 800 clamp(13px, 1.5vw, 18px)/1.2 var(--grotesk); text-transform: uppercase; color: var(--muted); }
+  .jer-svg { display: block; width: 100%; height: auto; }
+  .jer-lbl { font: 700 17px/1 var(--grotesk); letter-spacing: .02em; fill: var(--ink); dominant-baseline: middle; }
+  .jer-num { font: 700 22px/1 var(--grotesk); fill: #0e0e0e; dominant-baseline: middle; }
+  .jer-list { display: none; }
+  .jer-tabla-wrap { overflow-x: auto; margin: 16px 0 40px; }
+  .jer-tabla { width: 100%; border-collapse: collapse; min-width: 560px; font: 400 16px/1.5 var(--grotesk); color: #d4d1ca; }
+  .jer-tabla th { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 20px 14px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td { text-align: left; vertical-align: top; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td:first-child { color: var(--accent); font-weight: 700; }
+  .jer-tabla td:nth-child(2) { color: var(--ink); font-weight: 700; }
+  .modulo .sub, .modulo h4.sub { margin: 64px 0 18px; font: 700 clamp(22px, 2.6vw, 34px)/1.15 var(--grotesk); letter-spacing: -0.01em; color: var(--ink); }
+  .jer-ul { list-style: none; margin: 8px 0 28px; padding: 0; }
+  .jer-ul li { position: relative; padding: 0 0 14px 28px; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .jer-ul strong { color: var(--ink); }
+  /* Módulo 03: lectura editorial después de la tabla */
+  .ed-lead { margin: 0 0 clamp(48px, 6vw, 80px); max-width: 22ch; font: 400 clamp(32px, 4.2vw, 60px)/1.1 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .ed-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin: 0 0 clamp(48px, 6vw, 80px); }
+  .ed-nota { margin: 0; padding-top: 10px; font: 400 17px/1.65 var(--grotesk); color: var(--muted); }
+  .ed-pero { margin: 0; font: italic 400 clamp(24px, 2.6vw, 34px)/1.3 var(--serif); color: var(--accent); }
+  .ed-texto { margin: 0 0 clamp(56px, 7vw, 96px); max-width: 60ch; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso { background: #1a1a18; padding: clamp(32px, 4.5vw, 64px); margin: 0 0 clamp(56px, 7vw, 96px); }
+  .ed-aviso h4.sub { margin: 0 0 28px; max-width: 24ch; }
+  .ed-aviso p { margin: 0 0 18px; max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso p:last-child { margin-bottom: 0; }
+  .jer-grid { list-style: none; margin: 0 0 clamp(56px, 7vw, 96px); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .jer-grid li { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 40px); background: #0e0e0e; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-grid strong { font: 700 clamp(20px, 2vw, 26px)/1.15 var(--grotesk); color: var(--ink); }
+  .ed-cierre { margin: 0; max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  /* Ajuste editorial: una sola superficie (el bloque de omisión); el resto en tipografía */
+  .ed-lead { font-size: clamp(34px, 4.6vw, 64px); max-width: 20ch; }
+  .ed-nota { font-size: 17px; color: var(--muted); }
+  .ed-pero { padding: 0; }
+  .ed-texto { max-width: 60ch; margin-bottom: clamp(56px, 7vw, 96px); }
+  .ed-aviso { border-top: 0; }
+  .ed-aviso h4.sub { font-size: clamp(30px, 3.6vw, 48px); max-width: 20ch; }
+  .jer-grid { background: transparent; border: 0; gap: 0; }
+  .jer-grid li { background: transparent; border-bottom: 1px solid var(--line); padding: clamp(20px, 2.4vw, 32px) 0; }
+  .jer-grid li:nth-child(odd) { padding-right: 32px; }
+  .jer-grid li:nth-child(even) { padding-left: 32px; }
+  .ed-cierre { max-width: 28ch; padding: 0; background: transparent; }
+  @media (max-width: 760px) {
+    .jer-grid li:nth-child(odd), .jer-grid li:nth-child(even) { padding: 20px 0; }
+  }
+  @media (max-width: 760px) {
+    .ed-dos, .jer-grid { grid-template-columns: 1fr; }
+    .ed-nota { padding-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .jer-svg .jer-lbl, .jer-svg .jer-bar { display: none; }
+    .jer-svg { max-width: 360px; margin: 0 auto; }
+    .jer-list { display: flex; flex-direction: column; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
+    .jer-list li { display: flex; align-items: center; gap: 14px; font: 700 15px/1.2 var(--grotesk); color: var(--ink); background: #1a1a18; padding: 12px 16px; }
+    .jer-mn { display: inline-flex; flex: none; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; color: #0e0e0e; font: 700 15px/1 var(--grotesk); }
+  }
+  /* Módulo 04: diagnóstico personal de necesidades */
+  .diag { padding: 40px 0 120px; }
+  .diag .etapa[hidden] { display: none !important; }
+  .etapa:focus { outline: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .diag-titulo { margin: 0 0 28px; max-width: 20ch; font: 400 clamp(34px, 4.6vw, 64px)/1.1 var(--serif); color: var(--ink); }
+  .diag-desc { max-width: 60ch; margin: 0 0 18px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .diag-nota { max-width: 60ch; margin: 40px 0 0; font: 400 14px/1.6 var(--mono); color: var(--muted); }
+  .diag-btn, .diag-sec { cursor: pointer; font: 700 16px/1 var(--grotesk); padding: 16px 26px; border-radius: 0; }
+  .diag-btn { background: var(--accent); color: #0e0e0e; border: 1px solid var(--accent); }
+  .diag-sec { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .diag-btn:focus-visible, .diag-sec:focus-visible, .dim-ctl input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .dims { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .dim-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .dim h3 { margin: 0; font: 700 clamp(22px, 2.6vw, 32px)/1.15 var(--grotesk); color: var(--ink); }
+  .dim-v { font: 700 clamp(28px, 3vw, 40px)/1 var(--grotesk); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .dim-d { margin: 12px 0 8px; max-width: 64ch; font: 400 15px/1.6 var(--grotesk); color: var(--muted); }
+  .dim-q { margin: 0 0 22px; max-width: 40ch; font: italic 400 clamp(19px, 2vw, 24px)/1.35 var(--serif); color: #d4d1ca; }
+  .dim-bar { height: 2px; background: var(--line); margin-bottom: 18px; }
+  .dim-bar i { display: block; height: 100%; width: 50%; background: var(--accent); transition: width .25s ease; }
+  .dim-ctl { display: block; }
+  .dim-ctl input { width: 100%; accent-color: #a6ffd6; margin: 0; }
+  .dim-esc { margin: 12px 0 0; font: 400 14px/1.4 var(--mono); color: var(--muted); }
+  .radar { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto 40px; }
+  .rg { fill: none; stroke: var(--line); }
+  .ra { stroke: var(--line); }
+  .rl { fill: #d4d1ca; font: 600 14px var(--grotesk); dominant-baseline: middle; }
+  .rp { fill: rgba(166, 255, 214, .16); stroke: var(--accent); stroke-width: 2; }
+  .rd { fill: var(--accent); }
+  .dim-res { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim-res li { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font: 700 17px/1.3 var(--grotesk); color: var(--ink); }
+  .dim-res span:last-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .int h4 { margin: 56px 0 14px; font: 700 clamp(22px, 2.4vw, 30px)/1.15 var(--grotesk); color: var(--ink); }
+  .int h4:first-child { margin-top: 0; }
+  .int p { max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .int ul { list-style: none; margin: 0; padding: 0; }
+  .int li { max-width: 60ch; padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .int .rec-g { margin-bottom: 32px; }
+  .int .rec-n { display: block; margin-bottom: 4px; font: 700 clamp(18px, 2vw, 22px)/1.3 var(--grotesk); color: var(--accent); }
+  .int p.pregunta { max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .dim-bar i { transition: none; } }
+  /* Bloque verde a ancho completo: Peak Experiences */
+  .peak { background: #a6ffd6; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .peak h2 { margin: 0 0 40px; font: 700 clamp(44px, 7vw, 104px)/0.95 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; }
+  .peak p { max-width: 60ch; margin: 0 0 24px; font: 400 18px/1.6 var(--grotesk); color: #0e0e0e; }
+  .peak .peak-intro { font: 500 clamp(22px, 2.6vw, 34px)/1.25 var(--grotesk); max-width: 30ch; }
+  .peak-lista { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid rgba(14, 14, 14, .25); max-width: 60ch; }
+  .peak-lista li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid rgba(14, 14, 14, .25); font: 500 18px/1.45 var(--grotesk); color: #0e0e0e; }
+  .peak-lista li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 10px; border-radius: 50%; background: #0e0e0e; }
+  .peak-cta { margin-top: 24px; cursor: pointer; background: #0e0e0e; color: #a6ffd6; border: 1px solid #0e0e0e; padding: 18px 28px; font: 700 17px/1 var(--grotesk); border-radius: 0; }
+  .peak-cta:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 3px; }
+  @media (max-width: 760px) { .peak-lista li { font-size: 16px; } }
+  /* Numeración del bloque verde */
+  .peak-n { display: block; margin-bottom: 40px; font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); letter-spacing: -0.04em; color: #0e0e0e; }
+  /* 06: autotrascendencia, editorial en columna */
+  .auto { padding: 120px 0; }
+  .auto .cap { margin-bottom: 56px; }
+  .auto-lead { max-width: 28ch; margin: 0 0 40px; font: 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--ink); }
+  .auto p { max-width: 60ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .auto-cta, .esp-cta { cursor: pointer; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 18px 26px; font: 700 16px/1 var(--grotesk); border-radius: 0; margin-top: 16px; }
+  .auto-cta:focus-visible, .esp-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .panel-pregunta { font: italic 400 clamp(20px, 2vw, 24px)/1.5 var(--serif) !important; color: var(--accent) !important; }
+  /* 07: espiritualidad, en dos columnas con cap fijo */
+  .esp { padding: 120px 0; border-top: 1px solid var(--line); }
+  .esp-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .esp-cap { position: static; margin: 0; display: block; }
+  .esp-cap .n { margin-bottom: 28px; }
+  .esp-cap h2 { margin-right: 24px; }
+  .esp-cap h2 { font: italic 400 clamp(44px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -0.01em; }
+  .esp-txt p { max-width: 58ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .esp-nota { padding-left: 22px; border-left: 1px solid var(--accent); color: var(--muted) !important; }
+  .esp-sintesis { grid-column: 1 / -1; max-width: 24ch; margin: 80px 0 0 !important; font: italic 400 clamp(32px, 4.4vw, 60px)/1.15 var(--serif); color: var(--accent); }
+  .ej-lista { margin: 8px 0 0; padding-left: 26px; }
+  .ej-lista li { margin-bottom: 14px; font: 400 17px/1.5 var(--grotesk); color: #d4d1ca; }
+  /* 08: obras como índice */
+  .obras-m { padding: 40px 0 120px; }
+  .obras-idx { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  /* Acordeón de obras: igual que en las demás fichas */
+  @media (max-width: 760px) {
+  }
+  /* 09: legado */
+  .leg-m { padding: 40px 0 140px; }
+  .nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  /* Modal de legado (verde, como en las demás fichas) */
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .cuerpo ul { margin: 0; padding-left: 18px; }
+  .modal .cuerpo li { margin-bottom: 8px; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 760px) {
+    .esp-in { grid-template-columns: 1fr; }
+    .esp-cap { position: static; }
+    .modal { padding: 64px 22px 28px; height: 92vh; }
+    .modal .grid { grid-template-columns: 1fr; }
+    .obras-idx li { flex-direction: column; gap: 6px; }
+  }
+  /* 09: frases importantes, con ritmo de lectura alternado */
+  .fr { padding: 120px 0; }
+  .fr-lista { display: grid; gap: clamp(72px, 9vw, 128px); }
+  .fr-item { margin: 0; max-width: 1000px; }
+  .fr-item:nth-child(even) { margin-left: auto; }
+  .fr-item blockquote { margin: 0; font: italic 400 clamp(34px, 4.6vw, 66px)/1.12 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .fr-item figcaption { margin-top: 28px; max-width: 44ch; padding-left: 22px; border-left: 1px solid var(--accent); font: 400 18px/1.6 var(--grotesk); color: #d4d1ca; }
+  .fr-destacar { margin: 120px 0 0; padding-top: 48px; border-top: 1px solid var(--line); max-width: 34ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (max-width: 760px) {
+    .fr-item:nth-child(even) { margin-left: 0; }
+  }
+  @media (max-width: 760px) {
+  }
+  /* Lectura de las obras: columna abierta más ancha, texto con aire */
+  @media (min-width: 761px) {
+  }
+
+  .pend { color: #8d887e; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+  .obras-h .fila { display: grid; grid-template-columns: minmax(0,1.2fr) 130px minmax(0,2fr); gap: 32px; padding: 28px 0; border-top: 1px solid #2a2926; align-items: baseline; }
+  .obras-h .fila:last-child { border-bottom: 1px solid #2a2926; }
+  .obras-h .ob-t { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; }
+  .obras-h .ob-a { font-family: var(--mono); font-size: 14px; color: #8d887e; }
+  .obras-h .ob-q { font-size: 18px; line-height: 1.6; color: #d4d1ca; }
+  .pq { border: 1px solid #2a2926; padding: 18px 20px; margin-top: 14px; }
+  .pq b { display: block; font-family: var(--mono); color: #a6ffd6; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+  @media (max-width: 760px) { .obras-h .fila { grid-template-columns: 1fr; gap: 8px; } }
+
+  section.pilares { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px, 10vw, 140px) 0; }
+  .pilares .cap .n { color: #0e0e0e; }
+  .pilares .cap h2 { color: #0e0e0e; }
+  .pilares .enlace { color: #0e0e0e; border-bottom-color: #0e0e0e; }
+  .pil-list { border-top: 1px solid #0e0e0e; margin-top: 56px; }
+  .pil { border-bottom: 1px solid #0e0e0e; }
+  .pil-btn { width: 100%; display: grid; grid-template-columns: 64px 1fr 36px; align-items: center; gap: 20px; background: none; border: 0; padding: 30px 0; text-align: left; color: #0e0e0e; cursor: pointer; font: 700 clamp(26px, 3.6vw, 48px)/1.05 var(--grotesk); letter-spacing: -0.02em; }
+  .pil-btn .pn { font: 500 14px/1 var(--mono); }
+  .pil-btn .pm { position: relative; width: 22px; height: 22px; justify-self: end; }
+  .pil-btn .pm::before, .pil-btn .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0e0e0e; transition: transform .3s ease; }
+  .pil-btn .pm::after { transform: rotate(90deg); }
+  .pil-btn[aria-expanded="true"] .pm::after { transform: rotate(0deg); }
+  .pil-btn:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 4px; }
+  .pil-body { padding: 0 0 48px 84px; max-width: 820px; }
+  .pil-body[hidden] { display: none; }
+  .pil-body p, .pil-body li { font-size: 18px; line-height: 1.7; color: #0e0e0e; }
+  .pil-body ul { padding-left: 20px; margin: 12px 0 24px; }
+  .pil-body .destacado-v { font: 700 clamp(22px, 2.6vw, 30px)/1.25 var(--grotesk); margin: 24px 0; }
+  .planos-fig { margin: 48px 0 40px; background: #121210; padding: clamp(20px, 4vw, 48px); }
+  .planos-fig svg { width: 100%; height: auto; display: block; }
+  .planos-cta { display: grid; gap: 0; margin: 24px 0 0; border-top: 1px solid #0e0e0e; }
+  .planos-cta button { background: none; border: 0; border-bottom: 1px solid #0e0e0e; padding: 22px 0; text-align: left; color: #0e0e0e; cursor: pointer; display: grid; grid-template-columns: 90px 1fr auto; gap: 16px; align-items: baseline; font: 700 clamp(20px, 2.4vw, 30px)/1.1 var(--grotesk); }
+  .planos-cta button span.s { font: 400 14px/1.4 var(--mono); }
+  .planos-cta button:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 2px; }
+  .tabla { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  .tabla th { font: 500 12px/1.4 var(--mono); color: #8d887e; text-align: left; padding: 12px 10px; border-bottom: 1px solid #2a2926; }
+  .tabla td { padding: 16px 10px; border-bottom: 1px solid #2a2926; vertical-align: top; color: #efede8; line-height: 1.5; font-size: 16px; }
+  .tabla td:first-child { color: #a6ffd6; font-family: var(--grotesk); font-weight: 700; white-space: nowrap; }
+  .pl-big { font: 700 clamp(56px, 8vw, 84px)/1 var(--grotesk); color: #a6ffd6; margin: 8px 0 12px; letter-spacing: -0.03em; }
+  .pl-sub { font: 400 14px/1.5 var(--mono); color: #8d887e; margin: 0 0 20px; }
+  .panel .pq-txt { font-size: 16px; line-height: 1.6; color: #d4d1ca; }
+  @media (max-width: 760px) { .pil-body { padding-left: 0; } .pil-btn { grid-template-columns: 44px 1fr 28px; gap: 12px; } .planos-cta button { grid-template-columns: 1fr; gap: 6px; } }
+  section.legado { border-top: 1px solid #2a2926; }
+  .pil-body h4.sub-pil { font: 700 clamp(20px,2.2vw,26px)/1.2 var(--grotesk); margin: 28px 0 14px; color: #0e0e0e; }
+
+  section.cosmo { border-top: 1px solid #2a2926; }
+  .cosmo .cos-lead { font: 400 clamp(24px,2.8vw,36px)/1.35 var(--serif); color: #efede8; max-width: 880px; margin: 8px 0 32px; }
+  .cosmo p { max-width: 760px; font-size: 18px; line-height: 1.75; color: #d4d1ca; margin: 0 0 18px; }
+  .cos-list { list-style: none; padding: 0; margin: 16px 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; max-width: 880px; border-top: 1px solid #2a2926; }
+  .cos-list li { padding: 14px 0; border-bottom: 1px solid #2a2926; font-size: 17px; color: #d4d1ca; }
+  .cos-fig { margin: 56px 0 64px; max-width: 880px; }
+  .cos-fig svg { width: 100%; height: auto; display: block; }
+  .cos-h3 { font: 700 clamp(28px,3.4vw,44px)/1.1 var(--grotesk); letter-spacing: -0.02em; color: #efede8; margin: 64px 0 24px; }
+  .cos-relatos { list-style: none; padding: 0; margin: 20px 0 36px; max-width: 880px; }
+  .cos-relatos li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline; padding: 20px 0; border-top: 1px solid #2a2926; font: 600 clamp(20px,2.2vw,28px)/1.25 var(--grotesk); color: #efede8; }
+  .cos-relatos li:last-child { border-bottom: 1px solid #2a2926; }
+  .cos-relatos .mn { font: 500 14px/1 var(--mono); color: #a6ffd6; }
+  .cosmo .cos-frase { font: italic 400 clamp(32px,4.4vw,60px)/1.12 var(--serif); color: #a6ffd6; max-width: 900px; margin: 16px 0 48px; }
+  .cos-nota { border-left: 2px solid #a6ffd6; padding-left: 22px; color: #8d887e !important; font-size: 16px !important; }
+  @media (max-width: 760px) { .cos-list { grid-template-columns: 1fr; } .cos-relatos li { grid-template-columns: 52px 1fr; } }
+
+  section.ideas { background: #ffffff; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.ideas .cap .n { color: #0e0e0e; }
+  section.ideas .cap h2 { color: #0e0e0e; }
+  .ideas-lead, .ideas-lead2 { font-size: 18px; line-height: 1.7; color: #3a3935; max-width: 760px; margin: 0 0 18px; }
+  .ideas-lead2 { margin-bottom: 48px; }
+  .id-tabla { border-top: 1px solid #0e0e0e; }
+  .id-row { display: grid; grid-template-columns: 160px minmax(0,1.1fr) minmax(0,1fr); gap: 32px; padding: 26px 0; border-bottom: 1px solid #e5e4df; align-items: baseline; }
+  .id-row.id-head { padding: 16px 0; font: 500 14px/1.4 var(--mono); color: #8d887e; border-bottom: 1px solid #e5e4df; }
+  .id-k { font: 700 22px/1.2 var(--grotesk); color: #0e0e0e; }
+  .id-f { font: italic 400 clamp(20px,2vw,26px)/1.3 var(--serif); color: #0e0e0e; }
+  .id-s { font-size: 17px; line-height: 1.6; color: #3a3935; }
+  .id-row.id-head .id-k, .id-row.id-head .id-f, .id-row.id-head .id-s { font: 500 14px/1.4 var(--mono); color: #8d887e; }
+  .id-nota { margin: 48px 0 0; max-width: 760px; border-left: 2px solid #0e0e0e; padding-left: 22px; font-size: 17px; line-height: 1.7; color: #3a3935; }
+  section.sintesis { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.sintesis .cap .n, section.sintesis .cap h2 { color: #0e0e0e; }
+  .sin-list { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; counter-reset: none; }
+  .sin-list li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; padding: 26px 0; border-top: 1px solid #0e0e0e; }
+  .sin-list .nn { font: 700 clamp(44px,5vw,64px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .sin-list .nt { font: 500 clamp(18px,1.8vw,22px)/1.35 var(--grotesk); padding-top: 6px; }
+  @media (max-width: 760px) { .id-row { grid-template-columns: 1fr; gap: 6px; } .id-row.id-head { display: none; } .sin-list { grid-template-columns: 1fr; } }
+
+  .lg-nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8d887e; }
+  .lg-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: #8d887e; transition: color .2s; }
+  .lg-btn:hover, .lg-btn:focus-visible, .lg-btn[aria-expanded="true"] { color: #a6ffd6; }
+  .lg-etq { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  section.legado { padding-bottom: 120px; }
+  .velo-leg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 59; }
+  .velo-leg[hidden], .modal-leg[hidden] { display: none; }
+  .modal-leg { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 60; }
+  .modal-leg h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .lg-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .lg-tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .lg-tile p { margin: 0; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .lg-lista { margin: 0; padding-left: 22px; }
+  .lg-lista li { margin-bottom: 10px; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-cerrar { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .lg-cerrar span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .lg-cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .lg-cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (min-width: 721px) { .lg-ancho { } }
+  @media (max-width: 720px) { .modal-leg { padding: 64px 22px 28px; height: 92vh; } }
+
+  section.preguntas-th { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  .preguntas-th .cap .n, .preguntas-th .cap h2 { color: #0e0e0e; }
+  .pf-grid { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; counter-reset: none; }
+  .pf-item { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 34px 0 40px; border-top: 1px solid #0e0e0e; }
+  .pf-n { font: 700 clamp(40px,4.4vw,56px)/0.9 var(--grotesk); letter-spacing: -0.03em; }
+  .pf-q { margin: 0; font: italic 400 clamp(24px,2.5vw,34px)/1.2 var(--serif); color: #0e0e0e; }
+  .pf-dest { margin-top: 56px; padding-top: 40px; border-top: 2px solid #0e0e0e; max-width: 980px; }
+  .pf-label { margin: 0 0 22px; font: 500 16px/1.5 var(--grotesk); color: #0e0e0e; }
+  .pf-afirm { margin: 0; font: 700 clamp(32px,4.6vw,64px)/1.05 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; }
+  @media (max-width: 760px) { .pf-grid { grid-template-columns: 1fr; gap: 0; } }
+
+  section.sangha { background: #ffffff; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.sangha .cap .n, section.sangha .cap h2 { color: #0e0e0e; }
+  .sangha p { max-width: 760px; font-size: 18px; line-height: 1.75; color: #3a3935; margin: 0 0 22px; }
+  .sangha .sg-lead { margin-top: 56px; font: italic 400 clamp(26px,3vw,40px)/1.3 var(--serif); color: #0e0e0e; max-width: 880px; }
+  .sangha .sg-big { font: 700 clamp(34px,4.8vw,64px)/1.05 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; margin: 28px 0 48px; max-width: 980px; }
+  .sangha .sg-cierre { margin-top: 48px; padding-left: 24px; border-left: 2px solid #0e0e0e; color: #0e0e0e; font: 500 clamp(18px,1.8vw,22px)/1.5 var(--grotesk); }
+
+  section.pilares-centrales { border-top: 1px solid #2a2926; padding: clamp(80px,10vw,140px) 0; }
+  .pc-list { border-top: 1px solid #2a2926; margin-top: 56px; }
+  .pc-item { border-bottom: 1px solid #2a2926; }
+  .pc-btn { width: 100%; display: grid; grid-template-columns: 64px 1fr 36px; align-items: center; gap: 20px; background: none; border: 0; padding: 30px 0; text-align: left; color: #efede8; cursor: pointer; }
+  .pc-n { font: 500 14px/1 var(--mono); color: #a6ffd6; }
+  .pc-t { font: 700 clamp(26px, 3.6vw, 48px)/1.05 var(--grotesk); letter-spacing: -0.02em; }
+  .pc-m { position: relative; width: 22px; height: 22px; justify-self: end; }
+  .pc-m::before, .pc-m::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #a6ffd6; transition: transform .3s ease; }
+  .pc-m::after { transform: rotate(90deg); }
+  .pc-btn[aria-expanded="true"] .pc-m::after { transform: rotate(0deg); }
+  .pc-btn:focus-visible { outline: 2px solid #a6ffd6; outline-offset: 4px; }
+  .pc-body { padding: 0 0 48px 84px; max-width: 820px; }
+  .pc-body[hidden] { display: none; }
+  .pc-body p, .pc-body li { font-size: 18px; line-height: 1.7; color: #d4d1ca; }
+  .pc-body p strong { color: #efede8; }
+  .pc-body ol, .pc-body ul { padding-left: 22px; margin: 12px 0 24px; }
+  .pc-body li { margin-bottom: 6px; }
+  .pc-sub { font: 700 clamp(20px,2.2vw,26px)/1.2 var(--grotesk); margin: 28px 0 14px; color: #efede8; }
+  @media (max-width: 760px) { .pc-body { padding-left: 0; } .pc-btn { grid-template-columns: 44px 1fr 28px; gap: 12px; } }
+  #pnSuperficial { width: min(780px, 100%); }
+  #pnSuperficial .tabla td:first-child { white-space: normal; }
+  #pnSuperficial .tabla th:first-child, #pnSuperficial .tabla td:first-child { width: 42%; }
+  #pnSuperficial .tabla td:first-child { font-size: 17px; }
+  #pnCuatroAmor, #pnCincoAgregados { width: min(780px, 100%); }
+  #pnCuatroAmor .tabla td:first-child, #pnCincoAgregados .tabla td:first-child { white-space: normal; }
+  section.practicas { background: #ffffff; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.practicas .cap .n, section.practicas .cap h2 { color: #0e0e0e; }
+  .pr-list { border-top: 1px solid #d9d6cf; margin-top: 56px; }
+  .pr-row { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 20px; padding: 40px 0; border-bottom: 1px solid #d9d6cf; }
+  .pr-n { font: 500 14px/1.4 var(--mono); color: #0e0e0e; padding-top: 10px; }
+  .pr-t { font: 700 clamp(26px,3.2vw,40px)/1.1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 20px; color: #0e0e0e; }
+  .pr-c p, .pr-c li { font-size: 18px; line-height: 1.65; color: #2b2a27; max-width: 760px; }
+  .pr-c p { margin: 0 0 12px; }
+  .pr-c ul { padding-left: 22px; margin: 8px 0 14px; }
+  .pr-c li { margin-bottom: 4px; }
+  @media (max-width: 760px) { .pr-row { grid-template-columns: 1fr; gap: 8px; } }
+  .obras-h .ob-intro { font-size: 18px; line-height: 1.6; color: #d4d1ca; max-width: 820px; margin: 40px 0 48px; }
+  .obras-h .ob-sub { font: 500 12px/1.4 var(--mono); color: #8d887e; margin: 0 0 8px; }
+  .obras-h .ob-ref { font-size: 16px; line-height: 1.6; color: #d4d1ca; max-width: 820px; margin-top: 40px; }
+  .obras-h .ob-ref a { color: #a6ffd6; }
+  section.frases-th { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.frases-th .cap .n, section.frases-th .cap h2 { color: #0e0e0e; }
+  .fr-intro { font-size: 18px; line-height: 1.6; color: #0e0e0e; max-width: 760px; margin: 40px 0 0; }
+  .fr-list { margin-top: 56px; border-top: 1px solid rgba(14,14,14,.3); }
+  .fr-item { padding: 40px 0; border-bottom: 1px solid rgba(14,14,14,.3); display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; align-items: baseline; }
+  .fr-q { font: italic 400 clamp(28px,3.4vw,46px)/1.12 var(--serif); margin: 0; color: #0e0e0e; }
+  .fr-e { font-size: 18px; line-height: 1.6; margin: 0; color: #0e0e0e; }
+  @media (max-width: 760px) { .fr-item { grid-template-columns: 1fr; gap: 14px; } }
+  .legado .enlace { color: #efede8; }
+  #pnLegado { width: min(620px, 100%); }
+  #pnLegado p, #pnLegado li { font-size: 17px; line-height: 1.6; color: #d4d1ca; }
+  #pnLegado .lg-p { padding-left: 22px; margin: 24px 0 0; }
+  #pnLegado .lg-p li { margin-bottom: 18px; }
+  #pnLegado .lg-p strong { color: #efede8; font-weight: 700; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col:nth-child(3) .col-body > p { color: var(--bg); opacity: .8; }
+  .col-body dl { display: grid; gap: 18px; margin: 0; }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+  .col-body dd { margin: 4px 0 0; font-size: 16px; }
+  .col-body dd .acc { color: var(--accent); }
+  .col:nth-child(3) .col-body dd .acc { color: var(--bg); text-decoration: underline; }
+  .col-body ul { padding-left: 20px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .col-body ul li { margin-bottom: 6px; }
+  .col-body > p { margin: 0 0 18px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  @media (max-width: 760px) {
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .col-body[hidden] { display: none; }
+  }
+
+  /* Obras posteriores: arco de publicaciones */
+  .gil-pub { padding-top: 96px; }
+  .gil-pub-t { font: italic 400 clamp(20px, 2vw, 26px)/1.3 var(--serif); color: var(--muted); margin: 0 0 110px; text-align: center; }
+  .arc { position: relative; width: 100%; max-width: 860px; margin: 0 auto 80px; aspect-ratio: 2 / 1; }
+  .arc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .arc-base { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .arc-draw { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1); }
+  .arc.visto .arc-draw { stroke-dashoffset: 0; }
+  .arc-node { all: unset; cursor: pointer; position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .arc-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--bg); transition: all .4s ease; }
+  .arc-lab { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--muted); transition: color .3s; }
+  .arc-node:hover .arc-dot, .arc-node:focus-visible .arc-dot { border-color: var(--accent); }
+  .arc-node.on .arc-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 8px rgba(166,255,214,.15); transform: scale(1.2); }
+  .arc-node.on .arc-lab { color: var(--accent); }
+  .arc-c { position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); width: 62%; text-align: center; pointer-events: none; }
+  .arc-y { display: block; font: italic 400 clamp(56px, 8vw, 104px)/1 var(--serif); color: var(--ink); }
+  .arc-n { display: block; margin-top: 10px; font: 700 clamp(20px, 2.4vw, 32px)/1.1 var(--grotesk); color: var(--accent); }
+  .arc-t { display: block; margin: 12px auto 0; max-width: 34ch; font: 400 16px/1.4 var(--grotesk); color: #d4d1ca; }
+  .arc-y.in, .arc-n.in, .arc-t.in { animation: arcIn .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes arcIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 760px) {
+    .arc-c { width: 74%; bottom: 0; }
+    .arc-t { font-size: 14px; }
+    .arc-lab { font-size: 10px; }
+  }
+
+  /* Big Magic: módulo blanco */
+  .big-m { background: #ffffff; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .big-m .cap .n { color: #0e0e0e; }
+  .big-m .cap h2 { color: #0e0e0e; font-size: clamp(38px, 5vw, 72px); }
+  .big-m .bm-lead { font: 400 clamp(24px, 2.6vw, 36px)/1.28 var(--serif); color: #0e0e0e; max-width: 34ch; margin: 0 0 96px; }
+  .big-m .bm-tesis { margin: 0 0 112px; padding: 0 0 0 32px; border-left: 3px solid #98E0BF; }
+  .big-m .bm-tesis-l { font: 400 17px/1.5 var(--grotesk); color: #5f5b53; margin: 0 0 22px; }
+  .big-m .bm-tesis p { font: italic 400 clamp(30px, 3.6vw, 52px)/1.12 var(--serif); color: #0e0e0e; margin: 0; max-width: 24ch; }
+  .big-m .bm-tesis p.bm-tesis-l { font: 400 17px/1.5 var(--grotesk); color: #5f5b53; margin: 0 0 22px; max-width: none; }
+  .big-m .bm-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin: 0 0 120px; }
+  .big-m .bm-dos p { margin: 0; font: 400 19px/1.6 var(--grotesk); color: #2a2926; }
+  .big-m .bm-p-lead { font: 700 clamp(24px, 2.8vw, 36px)/1.2 var(--grotesk); letter-spacing: -0.01em; color: #0e0e0e; max-width: 30ch; margin: 0 0 56px; }
+  .big-m .bm-tr-ends { display: flex; justify-content: space-between; gap: 24px; font: 700 clamp(22px, 2.6vw, 34px)/1.1 var(--grotesk); letter-spacing: -0.01em; margin-bottom: 22px; }
+  .big-m .bm-tr-ends span:last-child { text-align: right; }
+  .big-m .bm-tr-line { position: relative; height: 2px; background: linear-gradient(90deg, #0e0e0e, #98E0BF); }
+  .big-m .bm-tr-line::before, .big-m .bm-tr-line::after { content: ""; position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; transform: translateY(-50%); }
+  .big-m .bm-tr-line::before { left: 0; background: #0e0e0e; }
+  .big-m .bm-tr-line::after { right: 0; background: #98E0BF; }
+  .big-m .bm-chips { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .big-m .bm-chips li { padding: 13px 20px; border: 1px solid #0e0e0e; border-radius: 999px; font: 500 16px/1.2 var(--grotesk); color: #0e0e0e; }
+  .big-m .enlace { color: #0e0e0e; border-bottom-color: #0e0e0e; }
+  .big-m .enlace:hover, .big-m .enlace:focus-visible { color: #2f7a5c; border-bottom-color: #2f7a5c; }
+  .big-m .bm-cta-row { margin: 72px 0 0; }
+  .big-m .bm-pilares { list-style: none; margin: 112px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #0e0e0e; }
+  .big-m .bm-p { padding: 36px 28px 44px; border-bottom: 1px solid #d9d6cf; }
+  .big-m .bm-p:nth-child(3n+1) { padding-left: 0; }
+  .big-m .bm-p:nth-child(3n) { padding-right: 0; }
+  .big-m .bm-p:nth-child(3n+2), .big-m .bm-p:nth-child(3n) { border-left: 1px solid #d9d6cf; }
+  .big-m .bm-p-n { font: 500 13px/1 var(--mono); color: #5f5b53; }
+  .big-m .bm-p-en { display: block; margin: 26px 0 10px; font: italic 400 clamp(34px, 3.6vw, 48px)/1 var(--serif); color: #0e0e0e; }
+  .big-m .bm-p-es { margin: 0 0 16px; font: 700 18px/1.2 var(--grotesk); color: #2f7a5c; }
+  .big-m .bm-p-t { margin: 0; font: 400 16px/1.55 var(--grotesk); color: #3a3832; }
+  @media (max-width: 760px) {
+    .big-m .bm-dos { grid-template-columns: 1fr; gap: 28px; }
+    .big-m .bm-pilares { grid-template-columns: 1fr; }
+    .big-m .bm-p { padding: 28px 0 36px !important; border-left: 0 !important; }
+    .big-m .bm-tr-ends { font-size: 20px; }
+  }
+
+  /* Big Magic en la vida real: módulo negro */
+  .vida { background: #0e0e0e; color: #efede8; padding: clamp(80px, 10vw, 140px) 0; }
+  .vida .cap .n { color: #a6ffd6; }
+  .vida .cap h2 { font-size: clamp(38px, 5vw, 72px); }
+  .vida .vida-sub { font: italic 400 clamp(24px, 2.6vw, 34px)/1.25 var(--serif); color: #8d887e; max-width: 30ch; margin: 0 0 88px; }
+  .vida-head, .vida-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 40px minmax(0, 1.4fr); gap: 24px; align-items: center; }
+  .vida-head { margin: 0 -14px; padding: 0 14px 18px; border-bottom: 1px solid #2a2926; font: 500 13px/1.3 var(--mono); letter-spacing: .04em; color: #8d887e; }
+  .vida-head .vh-b { color: #a6ffd6; }
+  .vida-list { list-style: none; margin: 0; padding: 0; }
+  .vida-row { padding: 30px 14px; margin: 0 -14px; border-bottom: 1px solid #2a2926; transition: background .3s ease; }
+  .vida-row:hover, .vida-row:focus-within { background: #161616; }
+  .vida-s { font: 700 clamp(18px, 1.8vw, 24px)/1.2 var(--grotesk); color: #efede8; letter-spacing: -0.01em; }
+  .vida-f { font: 400 clamp(16px, 1.4vw, 19px)/1.4 var(--grotesk); color: #8d887e; }
+  .vida-arr { font: 400 20px/1 var(--mono); color: #2a2926; text-align: center; transition: color .3s ease, transform .3s ease; }
+  .vida-row:hover .vida-arr { color: #a6ffd6; transform: translateX(4px); }
+  .vida-b { font: italic 400 clamp(24px, 2.6vw, 34px)/1.15 var(--serif); color: #a6ffd6; }
+  @media (max-width: 760px) {
+    .vida-head { display: none; }
+    .vida-row { grid-template-columns: 1fr; gap: 14px; padding: 28px 14px; }
+    .vida-arr { display: none; }
+    .vida-f::before, .vida-b::before { content: attr(data-k); display: block; margin-bottom: 6px; font: 500 12px/1.3 var(--mono); color: #8d887e; }
+    .vida-b::before { color: #a6ffd6; }
+  }
+
+
+  .lg-nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8d887e; }
+  .lg-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: #8d887e; transition: color .2s; }
+  .lg-btn:hover, .lg-btn:focus-visible, .lg-btn[aria-expanded="true"] { color: #a6ffd6; }
+  .lg-etq { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  section.legado { padding-bottom: 120px; }
+  .velo-leg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 59; }
+  .velo-leg[hidden], .modal-leg[hidden] { display: none; }
+  .modal-leg { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 60; }
+  .modal-leg h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .lg-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .lg-tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .lg-tile p { margin: 0; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .lg-cerrar { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .lg-cerrar span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .lg-cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .lg-cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 720px) { .modal-leg { padding: 64px 22px 28px; height: 92vh; } }
+</style>
+</head>
+<body>
+<a class="volver-inicio" href="index.html" aria-label="Astreon, volver al inicio"><svg class="isotipo" viewBox="0 0 300 260" aria-hidden="true" focusable="false"><path fill-rule="evenodd" fill="currentColor" d="M150 40 C110 20 60 40 58 90 C30 100 28 150 60 165 C58 200 100 228 140 220 L150 232 L160 220 C200 228 242 200 240 165 C272 150 270 100 242 90 C240 40 190 20 150 40 Z M150.0 64.0 L165.3 105.0 L209.0 106.8 L174.7 134.0 L186.4 176.2 L150.0 152.0 L113.6 176.2 L125.3 134.0 L91.0 106.8 L134.7 105.0 Z"/></svg>Astreon</a>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 17 mentores</p><ul class='menu-lista'><li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li><li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li><li><a class='ml hecho' href='montessori.html'><span class='mn'>03</span><span class='mnom'>María Montessori</span></a></li><li><a class='ml hecho' href='maslow.html'><span class='mn'>04</span><span class='mnom'>Abraham Maslow</span></a></li><li><a class='ml hecho' href='munger.html'><span class='mn'>05</span><span class='mnom'>Charlie Munger</span></a></li><li><a class='ml hecho' href='thich-nhat-hanh.html'><span class='mn'>06</span><span class='mnom'>Thich Nhat Hanh</span></a></li><li><a class='ml hecho' href='buffett.html'><span class='mn'>07</span><span class='mnom'>Warren Buffett</span></a></li><li><a class='ml hecho' href='rohn.html'><span class='mn'>08</span><span class='mnom'>Jim Rohn</span></a></li><li><a class='ml hecho' href='katie.html'><span class='mn'>09</span><span class='mnom'>Byron Katie</span></a></li><li><a class='ml hecho' href='tracy.html'><span class='mn'>10</span><span class='mnom'>Brian Tracy</span></a></li><li><a class='ml hecho' href='steve-jobs.html'><span class='mn'>11</span><span class='mnom'>Steve Jobs</span></a></li><li><a class='ml hecho' href='robbins.html'><span class='mn'>12</span><span class='mnom'>Tony Robbins</span></a></li><li><a class='ml hecho' href='dispenza.html'><span class='mn'>13</span><span class='mnom'>Joe Dispenza</span></a></li><li><a class='ml hecho' href='brown.html'><span class='mn'>14</span><span class='mnom'>Brené Brown</span></a></li><li><a class='ml inactiva actual' href='elizabeth-gilbert.html' aria-current='page'><span class='mn'>15</span><span class='mnom'>Elizabeth Gilbert</span></a></li><li><a class='ml hecho' href='sinek.html'><span class='mn'>16</span><span class='mnom'>Simon Sinek</span></a></li><li><a class='ml hecho' href='ries.html'><span class='mn'>17</span><span class='mnom'>Eric Ries</span></a></li></ul></div></nav>
+
+<header class="cover">
+  <canvas class="retrato-puntos" data-src="img/elizabeth-gilbert-recorte.png" aria-hidden="true"></canvas>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Elizabeth<br>Gilbert
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/elizabeth-gilbert.png" alt="Retrato de Elizabeth Gilbert.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="mono">Nacimiento: 18 de julio de 1969, Waterbury, Connecticut, Estados Unidos</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <p>Escritora, periodista y novelista estadounidense. Es conocida internacionalmente por explorar temas como la búsqueda personal, la espiritualidad, el amor, la creatividad, el miedo y la libertad de vivir una vida auténtica.</p>
+        <p>Estudió Ciencias Políticas en la Universidad de Nueva York y comenzó su carrera como periodista, escribiendo para publicaciones como GQ, Spin y The New York Times Magazine.</p>
+        <p>Su primera colección de cuentos, Pilgrims (1997), fue finalista del PEN/Hemingway Award.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>«No tenemos que esperar a convertirnos en otra persona para comenzar a vivir creativamente».</p>
+  <button class="enlace" type="button" data-abre="pnTed" aria-controls="pnTed" aria-expanded="false" style="margin-top:48px">Su TED Talk <span class="flecha" aria-hidden="true">↗</span></button>
+</section>
+
+<section class="frases-th">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">02</div>
+      <div><h2>Sus principales ideas</h2></div>
+    </div>
+    <div class="fr-list">
+    <div class="fr-item">
+      <p class="fr-q">Creatividad</p>
+      <p class="fr-e">Es una capacidad que podemos cultivar, no un privilegio de unos pocos.</p>
+    </div>
+    <div class="fr-item">
+      <p class="fr-q">Curiosidad</p>
+      <p class="fr-e">Puede ser una brújula para descubrir nuevas posibilidades.</p>
+    </div>
+    <div class="fr-item">
+      <p class="fr-q">Miedo</p>
+      <p class="fr-e">No necesitamos eliminarlo; podemos aprender a actuar a pesar de él.</p>
+    </div>
+    <div class="fr-item">
+      <p class="fr-q">Autenticidad</p>
+      <p class="fr-e">Vivir sin quedar completamente condicionados por las expectativas externas.</p>
+    </div>
+    <div class="fr-item">
+      <p class="fr-q">Inspiración</p>
+      <p class="fr-e">Estar disponibles para las ideas y comprometernos con su desarrollo.</p>
+    </div>
+    <div class="fr-item">
+      <p class="fr-q">Búsqueda personal</p>
+      <p class="fr-e">Explorar nuestra vida sin asumir que existe una única respuesta correcta.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="big-m">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">03</div>
+      <div><h2>Big Magic: una exploración profunda de la creatividad según Elizabeth Gilbert</h2></div>
+    </div>
+    <p class="bm-lead">Big Magic: Creative Living Beyond Fear (2015), de Elizabeth Gilbert, es mucho más que un libro sobre cómo ser creativo. Es una invitación a construir una relación diferente con la creatividad, el miedo, la curiosidad y el acto de crear.</p>
+    <blockquote class="bm-tesis">
+      <p class="bm-tesis-l">Su tesis central podría resumirse así:</p>
+      <p>«No necesitás ser un genio para vivir creativamente. Necesitás darte permiso para explorar, sostener la curiosidad y atreverte a hacer cosas que te importan».</p>
+    </blockquote>
+    <div class="bm-dos">
+      <p>Gilbert intenta desmontar una idea muy instalada: que la creatividad es un don reservado para artistas excepcionales, personas especialmente talentosas o individuos destinados a producir grandes obras.</p>
+      <p>Para ella, la creatividad no es exclusivamente una profesión ni un resultado: es una forma de relacionarse con la vida.</p>
+    </div>
+    <p class="bm-p-lead">El libro propone pasar de una vida gobernada por el miedo a una vida guiada por la curiosidad. Y esa diferencia tiene consecuencias muy concretas:</p>
+    <div class="bm-tr" aria-hidden="true">
+      <div class="bm-tr-ends"><span>Gobernada por el miedo</span><span>Guiada por la curiosidad</span></div>
+      <div class="bm-tr-line"></div>
+    </div>
+    <ul class="bm-chips">
+      <li>Qué proyectos empezamos</li>
+      <li>Cuáles abandonamos</li>
+      <li>Cuánto nos exponemos</li>
+      <li>Qué esperamos de nosotros mismos</li>
+      <li>Qué lugar le damos al juego y al descubrimiento</li>
+    </ul>
+    <div class="bm-cta-row">
+      <button class="enlace" type="button" data-abre="pnColab" aria-controls="pnColab" aria-expanded="false">La idea fundamental <span class="flecha" aria-hidden="true">↗</span></button>
+    </div>
+    <ol class="bm-pilares">
+      <li class="bm-p"><span class="bm-p-n">01</span><span class="bm-p-en">Courage</span><p class="bm-p-es">Coraje</p><p class="bm-p-t">Crear a pesar del miedo.</p></li>
+      <li class="bm-p"><span class="bm-p-n">02</span><span class="bm-p-en">Enchantment</span><p class="bm-p-es">Encantamiento</p><p class="bm-p-t">Recuperar la capacidad de asombro.</p></li>
+      <li class="bm-p"><span class="bm-p-n">03</span><span class="bm-p-en">Permission</span><p class="bm-p-es">Permiso</p><p class="bm-p-t">Autorizarte a crear sin necesitar títulos, reconocimiento, aprobación externa o una justificación económica inmediata.</p></li>
+      <li class="bm-p"><span class="bm-p-n">04</span><span class="bm-p-en">Persistence</span><p class="bm-p-es">Persistencia</p><p class="bm-p-t">Sostener el trabajo creativo incluso cuando desaparece la emoción inicial.</p></li>
+      <li class="bm-p"><span class="bm-p-n">05</span><span class="bm-p-en">Trust</span><p class="bm-p-es">Confianza</p><p class="bm-p-t">Confiar en que no necesitás controlar cada resultado.</p></li>
+      <li class="bm-p"><span class="bm-p-n">06</span><span class="bm-p-en">Divinity</span><p class="bm-p-es">Divinidad</p><p class="bm-p-t">Reconocer que crear puede ser una experiencia de conexión con algo más grande que el ego.</p></li>
+    </ol>
+    <div class="bm-cta-row">
+      <button class="enlace" type="button" data-abre="pnPilares" aria-controls="pnPilares" aria-expanded="false">Los seis pilares de Big Magic <span class="flecha" aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="vida">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">04</div>
+      <div><h2>Cómo se traduce Big Magic en la vida real</h2></div>
+    </div>
+    <p class="vida-sub">Una forma de comprender mejor el libro es observar cómo se manifiesta en diferentes situaciones.</p>
+    <div class="vida-head" aria-hidden="true"><span>Situación</span><span>Mentalidad gobernada por el miedo</span><span></span><span class="vh-b">Mentalidad Big Magic</span></div>
+    <ul class="vida-list">
+      <li class="vida-row"><span class="vida-s">Una idea nueva</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">No sé si va a funcionar</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">¿Qué puedo descubrir?</span></li>
+      <li class="vida-row"><span class="vida-s">Falta de experiencia</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">No estoy preparado</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">Puedo empezar aprendiendo</span></li>
+      <li class="vida-row"><span class="vida-s">Opinión externa</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">¿Qué van a pensar?</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">¿Esto me interesa de verdad?</span></li>
+      <li class="vida-row"><span class="vida-s">Fracaso</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">Esto demuestra que no sirvo</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">Esto me aporta información</span></li>
+      <li class="vida-row"><span class="vida-s">Falta de inspiración</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">Hoy no puedo crear</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">Voy a trabajar igualmente</span></li>
+      <li class="vida-row"><span class="vida-s">Proyecto grande</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">Necesito resolverlo todo</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">Voy a construir una primera versión</span></li>
+      <li class="vida-row"><span class="vida-s">Éxito</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">Ahora tengo que superarme</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">Puedo disfrutarlo sin quedar atrapado</span></li>
+      <li class="vida-row"><span class="vida-s">Cambio de dirección</span><span class="vida-f" data-k="Mentalidad gobernada por el miedo">Estoy abandonando</span><span class="vida-arr" aria-hidden="true">→</span><span class="vida-b" data-k="Mentalidad Big Magic">Estoy aprendiendo algo nuevo</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="obras-h">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">05</div>
+      <div><h2>Sus dos grandes contribuciones</h2></div>
+    </div>
+    <div class="wrap obras">
+    <div class="acordeon" id="acordeon">
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob1">
+          <span class="mono">01</span>
+          <span class="col-t">Eat, Pray, Love (2006)</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob1" hidden>
+          <h4>Eat, Pray, Love (2006)</h4>
+          <p>Es el relato de una mujer que, después de una crisis personal y un divorcio, emprende un viaje por Italia, India e Indonesia.</p>
+          <p>Explora tres dimensiones:</p>
+          <ul><li>Italia: placer y disfrute.</li><li>India: espiritualidad y devoción.</li><li>Indonesia: equilibrio, amor y reconstrucción personal.</li></ul>
+        </div>
+      </article>
+      <article class="col">
+        <button class="col-btn" aria-expanded="false" aria-controls="ob2">
+          <span class="mono">02</span>
+          <span class="col-t">Big Magic (2015)</span>
+          <span class="col-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="col-body" id="ob2" hidden>
+          <h4>Big Magic (2015)</h4>
+          <p>Su propuesta es que podemos construir una vida creativa sin esperar a que desaparezcan nuestros miedos.</p>
+          <p>Explora:</p>
+          <ul><li>Curiosidad como motor creativo.</li><li>Miedo y valentía.</li><li>Inspiración.</li><li>Disciplina y práctica.</li><li>Permiso para crear.</li><li>Cómo dejar de exigir perfección.</li></ul>
+        </div>
+      </article>
+    </div>
+    </div>
+  </div>
+  <div class="wrap gil-pub">
+    <p class="gil-pub-t">Posteriormente publicó:</p>
+    <div class="arc" id="gArc">
+      <svg class="arc-svg" viewBox="0 0 1000 500" aria-hidden="true">
+        <path class="arc-base" d="M0 500 A500 500 0 0 1 1000 500"/>
+        <path class="arc-draw" d="M0 500 A500 500 0 0 1 1000 500" pathLength="1"/>
+      </svg>
+        <button class="arc-node on" style="left:0.00%;top:100.00%" data-i="0" aria-label="2000 Stern Men"><span class="arc-dot"></span><span class="arc-lab">2000</span></button>
+        <button class="arc-node" style="left:14.29%;top:30.01%" data-i="1" aria-label="2002 The Last American Man"><span class="arc-dot"></span><span class="arc-lab">2002</span></button>
+        <button class="arc-node" style="left:28.57%;top:9.65%" data-i="2" aria-label="2006 Eat, Pray, Love"><span class="arc-dot"></span><span class="arc-lab">2006</span></button>
+        <button class="arc-node" style="left:42.86%;top:1.03%" data-i="3" aria-label="2010 Committed"><span class="arc-dot"></span><span class="arc-lab">2010</span></button>
+        <button class="arc-node" style="left:57.14%;top:1.03%" data-i="4" aria-label="2013 The Signature of All Things"><span class="arc-dot"></span><span class="arc-lab">2013</span></button>
+        <button class="arc-node" style="left:71.43%;top:9.65%" data-i="5" aria-label="2015 Big Magic"><span class="arc-dot"></span><span class="arc-lab">2015</span></button>
+        <button class="arc-node" style="left:85.71%;top:30.01%" data-i="6" aria-label="2019 City of Girls"><span class="arc-dot"></span><span class="arc-lab">2019</span></button>
+        <button class="arc-node" style="left:100.00%;top:100.00%" data-i="7" aria-label="2025 All the Way to the River"><span class="arc-dot"></span><span class="arc-lab">2025</span></button>
+      <div class="arc-c" aria-live="polite">
+        <span class="arc-y" id="gArcY">2000</span>
+        <span class="arc-n" id="gArcN">Stern Men</span>
+        <span class="arc-t" id="gArcT">Novela</span>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var data=[["2000", "Stern Men", "Novela"], ["2002", "The Last American Man", "Biografía de Eustace Conway"], ["2006", "Eat, Pray, Love", "Memorias"], ["2010", "Committed", "Reflexión autobiográfica sobre el matrimonio"], ["2013", "The Signature of All Things", "Novela histórica"], ["2015", "Big Magic", "Sobre creatividad"], ["2019", "City of Girls", "Novela ambientada en el mundo teatral de Nueva York durante los años cuarenta"], ["2025", "All the Way to the River", "Memorias sobre amor, adicción, pérdida y transformación personal"]];
+    var arc=document.getElementById('gArc'), nodes=arc.querySelectorAll('.arc-node');
+    var ty=document.getElementById('gArcY'), tn=document.getElementById('gArcN'), tt=document.getElementById('gArcT');
+    var cur=0, timer=null, manual=false;
+    function show(i){
+      cur=i;
+      nodes.forEach(function(n,k){ n.classList.toggle('on', k===i); });
+      [ty,tn,tt].forEach(function(el){ el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); });
+      ty.textContent=data[i][0]; tn.textContent=data[i][1]; tt.textContent=data[i][2];
+    }
+    nodes.forEach(function(n){ n.addEventListener('click', function(){ manual=true; clearInterval(timer); show(+n.dataset.i); }); });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          arc.classList.add('visto');
+          if(!timer && !manual) timer=setInterval(function(){ show((cur+1)%data.length); }, 2600);
+        } else { clearInterval(timer); timer=null; }
+      });
+    },{threshold:.4});
+    io.observe(arc);
+  })();
+  </script>
+</section>
+
+<section class="legado">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">06</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="lg-nombres">
+      <span>Elizabeth</span>
+      <button class="lg-btn" id="abrirLegadoG" type="button" aria-expanded="false" aria-controls="legadoG">Gilbert<span class="lg-etq">Su legado</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="velo-leg" id="veloG" hidden></div>
+<div class="modal-leg" id="legadoG" role="dialog" aria-modal="true" aria-labelledby="legGT" hidden>
+  <button class="lg-cerrar" id="cerrarLegG" type="button" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="legGT">Su legado</h3>
+  <div class="lg-grid">
+    <div class="lg-tile lg-ancho">
+      <p>El legado de Elizabeth Gilbert es habernos invitado a recuperar algo que muchas veces perdemos al crecer: el permiso de vivir con curiosidad, explorar sin garantías y crear sin necesitar demostrar nuestro valor.</p>
+      <p>Su contribución no está en haber desarrollado una teoría científica revolucionaria ni un sistema filosófico cerrado. Está en haber acercado preguntas profundas sobre la creatividad, el miedo, la identidad y el sentido de la vida a millones de personas mediante la escritura autobiográfica, la narrativa y la reflexión.</p>
+      <p>Creo que su legado puede entenderse a través de siete grandes aportes.</p>
+    </div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Democratizó la creatividad</span><p>Gilbert ayudó a cuestionar la idea de que la creatividad pertenece exclusivamente a artistas, escritores o personas extraordinariamente talentosas.</p><p>Su mensaje es que todos podemos desarrollar una relación creativa con la vida.</p><p>No hace falta producir una obra maestra. Podemos crear una empresa, cultivar un jardín, diseñar una experiencia, aprender un instrumento o encontrar una manera diferente de resolver un problema.</p><p><b>Legado:</b> La creatividad deja de ser un privilegio de unos pocos y se convierte en una posibilidad humana.</p></div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Nos enseñó a convivir con el miedo</span><p>Uno de sus aportes más memorables es cambiar la relación entre miedo y acción.</p><p>No necesitamos esperar a que desaparezca el miedo para comenzar. Podemos reconocerlo, escucharlo cuando aporta información y continuar a pesar de su presencia.</p><p><b>Legado:</b> El coraje no es ausencia de miedo, sino la capacidad de no permitir que determine toda nuestra vida.</p></div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Cambió la pasión por la curiosidad</span><p>Gilbert cuestionó la presión de encontrar una única pasión o vocación que defina nuestra existencia.</p><p>Nos propone seguir pequeñas señales de interés, explorar preguntas y permitir que nuestros caminos evolucionen.</p><p>Esto tiene una consecuencia importante: no estamos obligados a convertir todos nuestros intereses en una identidad permanente.</p><p><b>Legado:</b> Podemos construir nuestro camino descubriendo, en lugar de exigirnos tener todas las respuestas desde el principio.</p></div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Separó la creatividad del sufrimiento</span><p>La figura del artista atormentado ha condicionado durante mucho tiempo nuestra idea de la creación.</p><p>Gilbert defendió una alternativa: crear desde el juego, el disfrute, la curiosidad y el entusiasmo.</p><p>No necesitamos destruirnos para producir algo valioso.</p><p><b>Legado:</b> El bienestar y la creatividad pueden coexistir. La alegría también puede ser una fuente de profundidad y creación.</p></div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Nos invitó a desprendernos del ego creativo</span><p>Su concepción de la inspiración propone que no somos los propietarios absolutos de nuestras ideas ni necesitamos convertir cada resultado en una demostración de nuestra grandeza.</p><p>Podemos trabajar con dedicación y, al mismo tiempo, aceptar que hay algo misterioso e imprevisible en el proceso creativo.</p><p><b>Legado:</b> Crear sin quedar atrapados en la necesidad de reconocimiento, perfección o éxito.</p></div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Transformó la búsqueda personal en una conversación colectiva</span><p>Con Eat, Pray, Love, convirtió una experiencia íntima de crisis, transformación y búsqueda de sentido en una conversación cultural global.</p><p>Con Big Magic, llevó esa conversación hacia la creatividad y la libertad de explorar.</p><p>Su escritura permitió que muchas personas hablaran de temas que a veces quedan relegados: la insatisfacción, los cambios de identidad, la espiritualidad, el deseo, el miedo y la necesidad de reinventarse.</p><p><b>Legado:</b> Mostrar que las experiencias personales pueden convertirse en puentes para que otros comprendan las propias.</p></div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Recuperó el valor de vivir creativamente</span><p>Quizás este sea su aporte más importante.</p><p>Gilbert no nos pide necesariamente que cambiemos de profesión, abandonemos nuestras responsabilidades o persigamos una vida extraordinaria.</p><p>Nos invita a cambiar la manera en que habitamos nuestra vida cotidiana.</p><p>Podemos vivir creativamente en nuestro trabajo, nuestras relaciones, nuestros proyectos, nuestras preguntas y nuestra manera de interpretar el mundo.</p><p><b>Legado:</b> La creatividad no es solamente algo que hacemos; también puede ser una manera de vivir.</p></div>
+  </div>
+</div>
+
+<footer class="pie-firma">
+  <span class="mono firma">By Favio Torres con amor <span class="corazon" aria-hidden="true">♥</span> · <a class="ig" href="https://www.instagram.com/faviotorres.yuyay/" target="_blank" rel="noopener">Sígueme en Instagram</a></span>
+</footer>
+
+<aside class="panel" id="pnTed" role="dialog" aria-modal="true" aria-labelledby="pnTedT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pnTedT">Su TED Talk</h3>
+  <p class="pq-txt">Cuestiona la idea de que el artista debe ser un genio excepcional y propone una relación diferente entre creatividad e inspiración.</p>
+  <p class="pq-txt">Recupera una antigua concepción del genio como algo que acompaña al creador, en lugar de ser una cualidad extraordinaria que define su identidad.</p>
+  <p class="pq-txt">Es una mirada interesante porque reduce la presión de tener que producir obras maestras y permite entender la creatividad como una práctica humana.</p>
+  <a class="enlace" href="https://www.ted.com/talks/elizabeth_gilbert_your_elusive_creative_genius" target="_blank" rel="noopener" style="margin-top:32px">Ver video <span class="flecha" aria-hidden="true">↗</span></a>
+</aside>
+
+<aside class="panel" id="pnColab" role="dialog" aria-modal="true" aria-labelledby="pnColabT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pnColabT">La creatividad como colaboración</h3>
+  <p class="pq-txt">Gilbert define Big Magic como la relación entre el esfuerzo humano y los misterios de la inspiración. No cree que crear sea solamente sentarse a trabajar ni que las ideas sean exclusivamente producto de nuestra voluntad.</p>
+  <p class="pq-txt">Su propuesta combina dos fuerzas:</p>
+  <ul class="pq-txt"><li><b>El trabajo humano:</b> investigar, practicar, escribir, diseñar, equivocarse, corregir y perseverar.</li><li><b>La inspiración:</b> esa aparición inesperada de conexiones, imágenes, intuiciones o posibilidades que no siempre podemos explicar.</li></ul>
+  <p class="pq-txt">Para Gilbert, la creatividad ocurre en el encuentro entre ambas.</p>
+  <p class="pq-txt">Esto es importante porque no propone esperar pasivamente a que llegue la inspiración. Tampoco propone creer que todo depende del esfuerzo. Propone trabajar y permanecer receptivo.</p>
+  <p class="pq-txt">En su interpretación más espiritual, las ideas son entidades que buscan encontrar una persona capaz de materializarlas. Una idea puede visitarte, pero si no la desarrollás, quizá termine encontrando otra forma de existir.</p>
+  <p class="pq-txt">No es una afirmación científica: es una metáfora deliberadamente mágica para explicar la experiencia subjetiva de la inspiración. Gilbert reconoce que cada persona puede adoptar esa mirada o interpretarla de una manera más racional.</p>
+  <h4 class="sub-h">Una consecuencia poderosa</h4>
+  <p class="pq-txt">No tenés que sentirte dueño absoluto de una idea ni demostrar que sos extraordinario por haberla tenido. Tu responsabilidad es darle una oportunidad.</p>
+  <p class="pq-txt">Esto puede aliviar dos cargas habituales:</p>
+  <ul class="pq-txt"><li>La presión de tener que producir algo genial.</li><li>El miedo de que el resultado no esté a la altura de lo que imaginaste.</li></ul>
+  <p class="destacado">La creatividad deja de ser una prueba de valor personal y se convierte en una práctica de colaboración con algo que te interesa.</p>
+</aside>
+
+<aside class="panel" id="pnPilares" role="dialog" aria-modal="true" aria-labelledby="pnPilaresT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pnPilaresT">Los seis pilares de Big Magic</h3>
+  <p class="pq-txt">El libro está organizado alrededor de seis grandes conceptos: Courage, Enchantment, Permission, Persistence, Trust y Divinity. No son etapas rígidas, sino dimensiones que se refuerzan entre sí.</p>
+  <h4 class="sub-h">1. Courage — Coraje</h4>
+  <p class="pq-txt">Crear a pesar del miedo. No esperar a sentir seguridad absoluta para comenzar. El coraje no consiste en no tener miedo, sino en no entregarle todas las decisiones.</p>
+  <p class="pq-txt">El miedo puede aparecer porque:</p>
+  <ul class="pq-txt"><li>Nos exponemos a la opinión de otras personas.</li><li>Podemos fracasar.</li><li>Podemos descubrir que no somos tan buenos como imaginábamos.</li><li>Podemos invertir tiempo en algo que no funcione.</li><li>Podemos tener éxito y enfrentarnos a nuevas expectativas.</li></ul>
+  <p class="pq-txt">Su propuesta es dejar que el miedo viaje con nosotros, pero sin darle el volante.</p>
+  <h4 class="sub-h">2. Enchantment — Encantamiento</h4>
+  <p class="pq-txt">Recuperar la capacidad de asombro. Estar atento a las pequeñas señales de interés, las coincidencias, las preguntas y las cosas que despiertan curiosidad.</p>
+  <p class="pq-txt">Este es uno de los aportes más interesantes de Gilbert. La cultura suele decirnos: «Encontrá tu pasión y dedicá tu vida a ella». Gilbert considera que ese mandato puede resultar intimidante. La pasión parece exigir una vocación definitiva, una entrega absoluta y una identidad clara.</p>
+  <p class="pq-txt">En cambio, propone seguir la curiosidad. La curiosidad es más pequeña, accesible y flexible. No necesitás saber qué querés hacer durante los próximos veinte años. Solo necesitás identificar qué está despertando tu atención hoy.</p>
+  <h4 class="sub-h">3. Permission — Permiso</h4>
+  <p class="pq-txt">Autorizarte a crear sin necesitar títulos, reconocimiento, aprobación externa o una justificación económica inmediata.</p>
+  <p class="pq-txt">Este capítulo aborda una barrera especialmente profunda: muchas personas no crean porque creen que no tienen derecho a hacerlo. Piensan que necesitan:</p>
+  <ul class="pq-txt"><li>Una carrera específica.</li><li>Una certificación.</li><li>Ser reconocidas por otros.</li><li>Tener una audiencia.</li><li>Contar con una trayectoria.</li><li>Ser suficientemente buenas.</li></ul>
+  <p class="pq-txt">Gilbert sostiene que la autorización para crear no tiene que venir del exterior. No necesitás que alguien te declare artista, escritor, investigador o creador para empezar a hacer algo.</p>
+  <p class="pq-txt">Una distinción importante: darte permiso para crear no significa asumir que tenés todas las competencias para enseñar, ejercer una profesión regulada o intervenir en la vida de otras personas. Significa que podés explorar, aprender y producir sin esperar una validación previa de tu identidad.</p>
+  <h4 class="sub-h">4. Persistence — Persistencia</h4>
+  <p class="pq-txt">Sostener el trabajo creativo incluso cuando desaparece la emoción inicial. La creatividad también requiere disciplina, oficio y repetición.</p>
+  <p class="pq-txt">El talento no reemplaza el trabajo. Gilbert cuestiona el mito del artista atormentado que necesita sufrir para producir algo valioso. Crear también es una actividad cotidiana. La inspiración puede iniciar un proyecto, pero no necesariamente lo termina.</p>
+  <p class="pq-txt">Persistir significa:</p>
+  <ul class="pq-txt"><li>Presentarse a trabajar.</li><li>Aceptar que habrá días mediocres.</li><li>Aprender las herramientas necesarias.</li><li>Repetir hasta mejorar.</li><li>Terminar proyectos.</li><li>No abandonar una idea únicamente porque perdió su novedad.</li></ul>
+  <p class="pq-txt">Aquí aparece una tensión interesante: podemos romantizar tanto la inspiración que olvidamos el trabajo. Gilbert no propone eso. Ella misma describe su escritura como una combinación de inspiración y esfuerzo sostenido.</p>
+  <h4 class="sub-h">5. Trust — Confianza</h4>
+  <p class="pq-txt">Confiar en que no necesitás controlar cada resultado. Aceptar la incertidumbre, experimentar y permitir que el proyecto evolucione.</p>
+  <p class="pq-txt">La confianza creativa consiste en aceptar que el proceso puede llevarte a un lugar diferente del que imaginabas. Una idea puede cambiar cuando investigás. Un proyecto puede transformarse después de hablar con usuarios. Una obra puede adquirir un significado que no estaba presente al comienzo.</p>
+  <p class="pq-txt">Esto exige abandonar una expectativa: que la primera versión de una idea contiene necesariamente su forma definitiva.</p>
+  <h4 class="sub-h">6. Divinity — Divinidad</h4>
+  <p class="pq-txt">Reconocer que crear puede ser una experiencia de conexión con algo más grande que el ego: la vida, la belleza, la naturaleza, el misterio o lo sagrado.</p>
+  <p class="pq-txt">Este es el componente más espiritual del libro. Gilbert propone recuperar una concepción de la creatividad en la que el ser humano no es necesariamente el único origen de aquello que crea. En su charla TED de 2009, recupera la antigua idea del daemon griego y del genius romano: una presencia o espíritu asociado a la inspiración. En esa interpretación, no eras un genio; tenías un genio que te acompañaba.</p>
+  <p class="pq-txt">Esto le permite plantear una relación más saludable con el éxito y el fracaso:</p>
+  <ul class="pq-txt"><li>Si una obra funciona, no tenés que convertirte en una persona superior.</li><li>Si una obra fracasa, no significa que tu identidad esté destruida.</li><li>Si una idea no prospera, podés aprender y continuar.</li><li>Si algo extraordinario sucede, podés agradecerlo sin creer que ahora tenés que repetirlo eternamente.</li></ul>
+  <p class="pq-txt">Su propuesta es quitarle al ego el peso de tener que ser responsable de toda la magia. Desde una lectura no religiosa, esta dimensión también puede entenderse como la experiencia de conexión con el mundo, la naturaleza, la cultura y otras personas que hace posible crear.</p>
+</aside>
+
+<div class="velo" id="velo"></div>
+
+
+
+
+<script>
+(function(){
+  var velo=document.getElementById('velo');
+  function cerrarTodos(){ document.querySelectorAll('.panel.abierto').forEach(function(p){ p.classList.remove('abierto'); p.setAttribute('aria-hidden','true'); }); velo.classList.remove('abierto'); document.querySelectorAll('[data-abre]').forEach(function(b){ b.setAttribute('aria-expanded','false'); }); }
+  document.querySelectorAll('[data-abre]').forEach(function(b){
+    b.addEventListener('click', function(){
+      cerrarTodos();
+      var p=document.getElementById(b.dataset.abre); p.classList.add('abierto'); p.setAttribute('aria-hidden','false'); velo.classList.add('abierto'); b.setAttribute('aria-expanded','true');
+      p.querySelector('.cerrar').focus();
+    });
+  });
+  document.querySelectorAll('.panel .cerrar').forEach(function(c){ c.addEventListener('click', cerrarTodos); });
+  velo.addEventListener('click', cerrarTodos);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrarTodos(); });
+})();
+</script>
+<script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.pc-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var o=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',String(!o));
+      document.getElementById(b.getAttribute('aria-controls')).hidden=o;
+    });
+  });
+})();
+</script>
+<script>
+document.querySelectorAll(".col-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    const col = b.parentElement;
+    const cuerpo = document.getElementById(b.getAttribute("aria-controls"));
+    const estabaAbierta = b.getAttribute("aria-expanded") === "true";
+    document.querySelectorAll(".col").forEach(c => {
+      c.classList.remove("open");
+      c.querySelector(".col-btn").setAttribute("aria-expanded", "false");
+      c.querySelector(".col-body").hidden = true;
+    });
+    if (!estabaAbierta) {
+      col.classList.add("open");
+      b.setAttribute("aria-expanded", "true");
+      cuerpo.hidden = false;
+    }
+  });
+});
+</script>
+<script>
+(function(){
+  var m = document.getElementById('legadoG'), v = document.getElementById('veloG');
+  var b = document.getElementById('abrirLegadoG'), c = document.getElementById('cerrarLegG');
+  function abrir(){ m.hidden = false; v.hidden = false; b.setAttribute('aria-expanded', 'true'); c.focus(); }
+  function cerrar(){ m.hidden = true; v.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  b.addEventListener('click', abrir);
+  c.addEventListener('click', cerrar);
+  v.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) cerrar(); });
+})();
+</script>
+</body>
+</html>
