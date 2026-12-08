@@ -118,15 +118,17 @@
   .tick.activo { width: 3px; height: 50px; background: var(--accent); }
   .tick:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
   /* Cómo funciona */
-  .como { border-top: 1px solid var(--line); padding: 112px 6vw; display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
-  .como h2 { font: 700 clamp(32px, 3.6vw, 52px)/1.02 var(--grotesk); letter-spacing: -0.03em; margin: 0; max-width: 12ch; }
-  .como-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  .como-lista li { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 32px 0; border-top: 1px solid var(--line); }
-  .como-lista li:last-child { border-bottom: 1px solid var(--line); }
-  .como-lista .n { font: 500 13px/1.6 var(--mono); color: var(--muted); }
-  .como-lista h3 { font: 400 clamp(28px, 2.8vw, 40px)/1.1 var(--serif); margin: 0 0 10px; }
-  .como-lista p { margin: 0; color: var(--muted); max-width: 52ch; }
-  @media (max-width: 860px) { .como { grid-template-columns: 1fr; gap: 40px; padding: 88px 6vw; } }
+  .como { border-top: 1px solid var(--line); padding: 150px 6vw 130px; }
+  .como-top { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 56px; align-items: end; margin-bottom: 112px; }
+  .como h2 { font: 400 clamp(46px, 6.2vw, 100px)/0.96 var(--serif); letter-spacing: -0.015em; margin: 0; }
+  .como-bajada { font: 400 18px/1.6 var(--grotesk); color: var(--muted); max-width: 34ch; margin: 0 0 10px; }
+  .como-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 56px; }
+  .como-pasos li { position: relative; padding-top: 44px; border-top: 1px solid var(--line); }
+  .como-pasos li::before { content: ""; position: absolute; top: -1px; left: 0; width: 56px; height: 2px; background: var(--accent); }
+  .paso-n { display: block; font: italic 400 clamp(64px, 7vw, 104px)/1 var(--serif); color: var(--accent); margin: 0 0 32px; }
+  .como-pasos h3 { font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--grotesk); letter-spacing: -0.01em; margin: 0 0 16px; color: var(--ink); }
+  .como-pasos p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 34ch; }
+  @media (max-width: 860px) { .como-top { grid-template-columns: 1fr; gap: 24px; margin-bottom: 72px; } .como-pasos { grid-template-columns: 1fr; gap: 56px; } }
   /* Pie */
   .pie { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
 
@@ -219,16 +221,20 @@
   <div class="indicador" id="indicador" aria-label="Mentores">
     <button class='tick' type='button' aria-label='Ver Epicteto'></button>
     <button class='tick' type='button' aria-label='Ver Marco Aurelio'></button>
+    <button class='tick' type='button' aria-label='Ver María Montessori'></button>
+    <button class='tick' type='button' aria-label='Ver Abraham Maslow'></button>
     <button class='tick' type='button' aria-label='Ver Charlie Munger'></button>
     <button class='tick' type='button' aria-label='Ver Warren Buffett'></button>
     <button class='tick' type='button' aria-label='Ver Jim Rohn'></button>
     <button class='tick' type='button' aria-label='Ver Byron Katie'></button>
     <button class='tick' type='button' aria-label='Ver Brian Tracy'></button>
+    <button class='tick' type='button' aria-label='Ver Steve Jobs'></button>
     <button class='tick' type='button' aria-label='Ver Tony Robbins'></button>
     <button class='tick' type='button' aria-label='Ver Joe Dispenza'></button>
     <button class='tick' type='button' aria-label='Ver Brené Brown'></button>
     <button class='tick' type='button' aria-label='Ver Simon Sinek'></button>
     <button class='tick' type='button' aria-label='Ver Eric Ries'></button>
+    <button class='tick' type='button' aria-label='Ver Thich Nhat Hanh'></button>
   </div>
   <p class="mentores-nota">Arrastrá para girarlas. Del más antiguo al más reciente.</p>
 </section>
@@ -258,11 +264,14 @@
 </section>
 
 <section class="como" id="como" aria-labelledby="como-t">
-  <h2 id="como-t">Cómo se usa</h2>
-  <ol class="como-lista">
-    <li><span class="n">01</span><div><h3>Elegí un mentor</h3><p>Abrí el menú y empezá por quien te resulte más cercano a la pregunta que tenés hoy.</p></div></li>
-    <li><span class="n">02</span><div><h3>Leé su mirada</h3><p>Cada ficha reúne su origen, sus pilares, sus obras y las preguntas que te propone.</p></div></li>
-    <li><span class="n">03</span><div><h3>Practicá y volvé</h3><p>Cerrá con un ejercicio guiado sobre algo real que tengas en marcha y regresá cuando lo necesites.</p></div></li>
+  <div class="como-top">
+    <h2 id="como-t">Dieciséis miradas sobre una misma pregunta.</h2>
+    <p class="como-bajada">Cada mentor pensó desde su propia vida. Aquí podés compararlos y quedarte con lo que te sirve.</p>
+  </div>
+  <ol class="como-pasos">
+    <li><span class="paso-n">1</span><h3>Partí de lo que te preocupa</h3><p>No hace falta saber a quién elegir. Empezá por la duda que tenés hoy.</p></li>
+    <li><span class="paso-n">2</span><h3>Compará las miradas</h3><p>Cada ficha muestra cómo un mentor entendió la vida: su origen, sus ideas y sus obras.</p></li>
+    <li><span class="paso-n">3</span><h3>Quedate con tu criterio</h3><p>Ningún mentor da la respuesta. Lo que te llevás es una forma más clara de formular la tuya.</p></li>
   </ol>
 </section>
 
