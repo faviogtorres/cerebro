@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonardo da Vinci</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --ink: #efede8;
+    --muted: #8d887e;
+    --line: #2a2926;
+    --accent: #a6ffd6;
+    --grotesk: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--grotesk); -webkit-font-smoothing: antialiased; }
+  .mono { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .acc { color: var(--accent); }
+  .wrap { padding: 0 6vw; }
+  section { border-top: 1px solid var(--line); }
+
+  /* Portada */
+  .cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 6vw 80px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cover .sub { margin: 0 auto; }
+  .cover h1 { font: 700 clamp(80px, 19vw, 300px)/0.8 var(--grotesk); letter-spacing: -0.05em; margin: 0; align-self: center; }
+  .cover .sub { font: italic 400 clamp(26px, 3.4vw, 46px)/1.1 var(--serif); max-width: 22ch; }
+
+  /* Retrato en hover o foco */
+  .persona { position: relative; display: inline-block; cursor: default; outline: none; }
+  .retrato { position: absolute; top: 50%; left: 52%; width: min(300px, 60vw); margin: 0; opacity: 0; transform: translateY(-50%); transition: opacity .35s ease, transform .35s ease; pointer-events: none; z-index: 4; }
+  .persona:hover .retrato, .persona:focus-visible .retrato { opacity: 1; transform: translateY(-50%); }
+  .retrato img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); border: 1px solid var(--line); }
+
+  /* Capítulos */
+  .cap { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding: 96px 0; }
+  .cap .n { font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); color: var(--accent); letter-spacing: -0.04em; }
+  .cap h2 { font: 700 clamp(40px, 6vw, 88px)/0.95 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 32px; }
+  .cap p { max-width: 46ch; color: var(--muted); font-size: 19px; }
+  .cap em { font: italic 400 clamp(34px, 4.6vw, 62px)/1.12 var(--serif); color: var(--ink); display: block; max-width: 24ch; margin-bottom: 28px; }
+
+  /* Frase */
+  .frase { padding: 140px 6vw; }
+  .frase p { font: italic 400 clamp(42px, 7vw, 108px)/1.02 var(--serif); max-width: 16ch; margin: 0; }
+  .frase p span { color: var(--accent); }
+  .enlace { margin-top: 32px; background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 4px; color: var(--accent); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .flecha { display: inline-block; font-size: 40px; line-height: 0; margin-left: 12px; vertical-align: -4px; font-family: var(--grotesk); }
+  .enlace:hover, .enlace:focus-visible { outline: none; color: var(--ink); border-color: var(--ink); }
+
+  /* Dos lados */
+  .dicotomia { padding: 96px 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .lado { display: flex; flex-direction: column; }
+  .lado .bloque { padding: 48px 40px; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dicotomia .si { background: var(--accent); color: var(--bg); }
+  .dicotomia .no { border: 1px solid var(--line); }
+  .dicotomia h3 { font: 700 clamp(30px, 3.6vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0; }
+  .dicotomia ul { list-style: none; padding: 0; margin: 0; font: italic 400 clamp(20px, 2.4vw, 28px)/1.5 var(--serif); }
+  .dicotomia .si .mono { color: var(--bg); opacity: .7; }
+  .profundo { border: 1px solid var(--line); border-top: 0; padding: 28px 40px 36px; display: grid; gap: 18px; }
+  .profundo dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .profundo dd { margin: 4px 0 0; color: var(--ink); font-size: 16px; max-width: 42ch; }
+
+  /* Trama */
+  .trama { height: 52vh; background-color: var(--bg); background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+
+  /* Obras: acordeón de columnas */
+  .obras { padding: 72px 0 96px; }
+
+  /* Legado */
+  .legado { padding: 96px 0 120px; }
+  .nombres { display: flex; flex-direction: column; gap: 6px; }
+  .nombres span { font: 700 clamp(56px, 10vw, 150px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .nombres span.serif { font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  .lect-chev { width: 18px; height: 18px; vertical-align: middle; margin-left: 12px; transition: transform .3s ease; }
+  .lect-btn[aria-expanded="true"] .lect-chev { transform: rotate(180deg); }
+
+  /* Paneles y modales */
+  .velo, .velo-m { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 59; }
+  .velo.abierto { opacity: 1; pointer-events: auto; }
+  .velo-m { background: rgba(0, 0, 0, .6); z-index: 20; opacity: 1; pointer-events: auto; }
+  .velo-m[hidden] { display: none; }
+  .panel { position: fixed; top: 0; right: 0; height: 100%; width: min(460px, 100%); background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .2, 1); z-index: 60; overflow-y: auto; padding: 36px 36px 48px; }
+  .panel.abierto { transform: translateX(0); }
+  .panel .cerrar { position: sticky; top: 22px; float: right; margin: -14px 0 0 16px; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; z-index: 2; }
+  .panel .cerrar span { display: block; width: 20px; height: 1.5px; background: var(--ink); }
+  .panel .cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .panel .cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .panel .cerrar:hover, .panel .cerrar:focus-visible { border-color: var(--accent); outline: none; }
+  .panel h3 { font: 700 clamp(34px, 4vw, 48px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 56px 0 8px; }
+  .panel .serif { font: italic 400 22px/1.3 var(--serif); color: var(--muted); margin: 0 0 28px; }
+  .panel dl { display: grid; gap: 22px; margin: 0; }
+  .panel dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .panel dd { margin: 6px 0 0; font-size: 16px; }
+  .indice-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .ind { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); font: 500 11px/1 var(--mono); color: var(--muted); background: none; padding: 0; cursor: pointer; }
+  .ind:hover, .ind:focus-visible { border-color: var(--accent); outline: none; }
+  .ind.actual { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .detalle { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; font-size: 16px; min-height: 96px; }
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, 90vw); aspect-ratio: 1 / 1; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); padding: 36px 36px 32px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { font: 700 clamp(28px, 3.6vw, 40px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 36px 0 22px; }
+  .modal dl { display: grid; gap: 14px; margin: 0; }
+  .modal dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .modal dd { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+  .cerrar-m { position: absolute; top: 16px; right: 16px; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .cerrar-m:hover, .cerrar-m:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .cap, .dicotomia { grid-template-columns: 1fr; }
+    .lado .bloque { min-height: 300px; padding: 36px 28px; }
+    .profundo { padding: 24px 28px; }
+    .indice-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Menú hamburguesa: perfiles de mentores */
+  .cover-top { padding-right: 72px; }
+  .menu-btn { position: fixed; top: 22px; right: 6vw; width: 52px; height: 52px; border: 1px solid var(--line); background: #161616; border-radius: 999px; cursor: pointer; z-index: 40; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 0; transition: border-color .25s ease; }
+  .menu-btn span { display: block; width: 20px; height: 1.5px; background: var(--ink); transition: transform .35s ease, opacity .25s ease; }
+  .menu-btn:hover, .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+  .menu-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .menu { position: fixed; inset: 0; background: var(--bg); z-index: 35; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .menu.on { opacity: 1; visibility: visible; }
+  .menu-in { padding: 120px 6vw 60px; max-width: 1100px; margin: 0 auto; }
+  .menu-lista { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .menu-lista li { border-bottom: 1px solid var(--line); }
+  .ml { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 18px 0; text-decoration: none; color: var(--ink); transition: padding .3s ease, color .2s ease; }
+  .ml .mn { font: 500 13px/1 var(--mono); color: var(--muted); }
+  .ml .mnom { font: 700 clamp(28px, 4.4vw, 56px)/1 var(--grotesk); letter-spacing: -0.03em; }
+  .ml .mest { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+  a.ml:hover, a.ml:focus-visible { outline: none; padding-left: 14px; color: var(--accent); }
+  a.ml:hover .mest, a.ml:focus-visible .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.hecho .mest { color: var(--accent); border-color: var(--accent); }
+  .ml.actual .mnom { color: var(--accent); }
+  .ml.inactiva, .ml.inactiva .mnom, .ml.inactiva .mest { color: #4a4843; }
+  @media (max-width: 860px) { .ml { grid-template-columns: 48px 1fr; row-gap: 8px; } .ml .mest { grid-column: 2; justify-self: start; } }
+  .volver-inicio { position: fixed; top: 22px; left: 6vw; z-index: 45; height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #161616; color: var(--ink); text-decoration: none; font: 700 15px/1 var(--grotesk); letter-spacing: -0.01em; transition: border-color .25s ease; }
+  .volver-inicio i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .volver-inicio:hover, .volver-inicio:focus-visible { border-color: var(--accent); outline: none; }
+  @media (max-width: 520px) { .volver-inicio { height: 44px; font-size: 13px; padding: 0 14px; } }
+  /* Portada verde con retrato redibujado en puntos */
+  .cover { background: var(--accent); color: #0e0e0e; position: relative; overflow: hidden; }
+  .cover > *:not(.retrato-puntos) { position: relative; z-index: 1; }
+  .cover h1, .cover .sub, .cover .mono { color: #0e0e0e; }
+  .retrato-puntos { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; }
+  .wrap .cover { margin-left: -6vw; margin-right: -6vw; }
+  .isotipo { width: 22px; height: 22px; flex: none; color: var(--accent); display: inline-block; vertical-align: middle; }
+
+  /* Pie de firma (igual en todas las fichas y el home) */
+  footer.pie-firma { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; background: none; }
+  .pie-firma .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .pie-firma .corazon { color: var(--accent); }
+  .pie-firma .ig { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .pie-firma .ig:hover { color: var(--accent); }
+
+/* Modal Terapia cognitiva: verde, grande, en tarjetas */
+  .modal { width: min(940px, 94vw); height: min(740px, 90vh); aspect-ratio: auto; background: #a6ffd6; color: #0e0e0e; border: 0; padding: 56px 48px 44px; }
+  .modal h3 { color: #0e0e0e; font-size: clamp(42px, 5.4vw, 68px); margin: 0 0 28px; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font-size: 15px; line-height: 1.5; color: #0e0e0e; }
+  .modal .tile p.lead { font: italic 400 clamp(22px, 2.4vw, 30px)/1.25 var(--serif); }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .flujo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal .flujo span, .modal .cols span { border: 1px solid #0e0e0e; padding: 10px 12px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .modal .flujo span:nth-child(3) { background: #0e0e0e; color: #a6ffd6; }
+  .modal .flujo i { font-style: normal; font-size: 18px; }
+  .modal .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .modal .cols span { text-align: center; padding: 12px 6px; font-size: 11px; }
+  .modal .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .modal .pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; }
+  .modal .pasos b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .nota { font-size: 13px !important; border-top: 1px solid #0e0e0e; padding-top: 12px; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  .modal .cerrar-m:hover, .modal .cerrar-m:focus-visible { border-color: #0e0e0e; outline: none; }
+  @media (max-width: 720px) { .modal { padding: 64px 22px 28px; height: 92vh; } .modal .grid, .modal .cols { grid-template-columns: 1fr; } }
+  .velo-m { z-index: 20; }
+  .modal { z-index: 60; }
+  .modal .pasos-num { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .modal .pasos-num b { font: 700 30px/1 var(--grotesk); letter-spacing: -0.02em; }
+  .modal .pasos-num p { font-size: 15px; line-height: 1.45; }
+
+  /* Respiro lateral y responsive (todas las fichas) */
+  .wrap { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); }
+  section > :not(.wrap):not(.cover) { padding-left: clamp(24px, 6vw, 112px); padding-right: clamp(24px, 6vw, 112px); box-sizing: border-box; }
+  @media (max-width: 760px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    summary > span:not(.mas) { min-width: 0; overflow-wrap: anywhere; }
+    summary .mas { flex: none; }
+  }
+  .panel ul { margin: 0 0 18px; padding: 0 0 0 20px; }
+  .panel li { margin-bottom: 10px; line-height: 1.55; }
+  .panel h3 { margin-top: 72px; }
+  .panel p.destacado { font: italic 400 clamp(20px, 2vw, 26px)/1.35 var(--serif); color: var(--accent); margin-top: 26px; }
+  .frase p { max-width: min(1000px, 100%); }
+  .panel h4.sub-h { margin: 44px 0 18px; font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--grotesk); color: var(--ink); }
+  /* Módulo 03: jerarquía de necesidades */
+  .modulo { padding: 40px 0 96px; }
+  .jer { margin: 8px 0 56px; }
+  .jer-k { margin: 0; font: 900 clamp(22px, 3.6vw, 44px)/1 var(--grotesk); letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+  .jer-a { margin: 10px 0 24px; font: 800 clamp(13px, 1.5vw, 18px)/1.2 var(--grotesk); text-transform: uppercase; color: var(--muted); }
+  .jer-svg { display: block; width: 100%; height: auto; }
+  .jer-lbl { font: 700 17px/1 var(--grotesk); letter-spacing: .02em; fill: var(--ink); dominant-baseline: middle; }
+  .jer-num { font: 700 22px/1 var(--grotesk); fill: #0e0e0e; dominant-baseline: middle; }
+  .jer-list { display: none; }
+  .jer-tabla-wrap { overflow-x: auto; margin: 16px 0 40px; }
+  .jer-tabla { width: 100%; border-collapse: collapse; min-width: 560px; font: 400 16px/1.5 var(--grotesk); color: #d4d1ca; }
+  .jer-tabla th { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 20px 14px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td { text-align: left; vertical-align: top; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); }
+  .jer-tabla td:first-child { color: var(--accent); font-weight: 700; }
+  .jer-tabla td:nth-child(2) { color: var(--ink); font-weight: 700; }
+  .modulo .sub, .modulo h4.sub { margin: 64px 0 18px; font: 700 clamp(22px, 2.6vw, 34px)/1.15 var(--grotesk); letter-spacing: -0.01em; color: var(--ink); }
+  .jer-ul { list-style: none; margin: 8px 0 28px; padding: 0; }
+  .jer-ul li { position: relative; padding: 0 0 14px 28px; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .jer-ul strong { color: var(--ink); }
+  /* Módulo 03: lectura editorial después de la tabla */
+  .ed-lead { margin: 0 0 clamp(48px, 6vw, 80px); max-width: 22ch; font: 400 clamp(32px, 4.2vw, 60px)/1.1 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .ed-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin: 0 0 clamp(48px, 6vw, 80px); }
+  .ed-nota { margin: 0; padding-top: 10px; font: 400 17px/1.65 var(--grotesk); color: var(--muted); }
+  .ed-pero { margin: 0; font: italic 400 clamp(24px, 2.6vw, 34px)/1.3 var(--serif); color: var(--accent); }
+  .ed-texto { margin: 0 0 clamp(56px, 7vw, 96px); max-width: 60ch; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso { background: #1a1a18; padding: clamp(32px, 4.5vw, 64px); margin: 0 0 clamp(56px, 7vw, 96px); }
+  .ed-aviso h4.sub { margin: 0 0 28px; max-width: 24ch; }
+  .ed-aviso p { margin: 0 0 18px; max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .ed-aviso p:last-child { margin-bottom: 0; }
+  .jer-grid { list-style: none; margin: 0 0 clamp(56px, 7vw, 96px); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .jer-grid li { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3vw, 40px); background: #0e0e0e; font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .jer-grid strong { font: 700 clamp(20px, 2vw, 26px)/1.15 var(--grotesk); color: var(--ink); }
+  .ed-cierre { margin: 0; max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  /* Ajuste editorial: una sola superficie (el bloque de omisión); el resto en tipografía */
+  .ed-lead { font-size: clamp(34px, 4.6vw, 64px); max-width: 20ch; }
+  .ed-nota { font-size: 17px; color: var(--muted); }
+  .ed-pero { padding: 0; }
+  .ed-texto { max-width: 60ch; margin-bottom: clamp(56px, 7vw, 96px); }
+  .ed-aviso { border-top: 0; }
+  .ed-aviso h4.sub { font-size: clamp(30px, 3.6vw, 48px); max-width: 20ch; }
+  .jer-grid { background: transparent; border: 0; gap: 0; }
+  .jer-grid li { background: transparent; border-bottom: 1px solid var(--line); padding: clamp(20px, 2.4vw, 32px) 0; }
+  .jer-grid li:nth-child(odd) { padding-right: 32px; }
+  .jer-grid li:nth-child(even) { padding-left: 32px; }
+  .ed-cierre { max-width: 28ch; padding: 0; background: transparent; }
+  @media (max-width: 760px) {
+    .jer-grid li:nth-child(odd), .jer-grid li:nth-child(even) { padding: 20px 0; }
+  }
+  @media (max-width: 760px) {
+    .ed-dos, .jer-grid { grid-template-columns: 1fr; }
+    .ed-nota { padding-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .jer-svg .jer-lbl, .jer-svg .jer-bar { display: none; }
+    .jer-svg { max-width: 360px; margin: 0 auto; }
+    .jer-list { display: flex; flex-direction: column; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
+    .jer-list li { display: flex; align-items: center; gap: 14px; font: 700 15px/1.2 var(--grotesk); color: var(--ink); background: #1a1a18; padding: 12px 16px; }
+    .jer-mn { display: inline-flex; flex: none; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; color: #0e0e0e; font: 700 15px/1 var(--grotesk); }
+  }
+  /* Módulo 04: diagnóstico personal de necesidades */
+  .diag { padding: 40px 0 120px; }
+  .diag .etapa[hidden] { display: none !important; }
+  .etapa:focus { outline: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .diag-titulo { margin: 0 0 28px; max-width: 20ch; font: 400 clamp(34px, 4.6vw, 64px)/1.1 var(--serif); color: var(--ink); }
+  .diag-desc { max-width: 60ch; margin: 0 0 18px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .diag-nota { max-width: 60ch; margin: 40px 0 0; font: 400 14px/1.6 var(--mono); color: var(--muted); }
+  .diag-btn, .diag-sec { cursor: pointer; font: 700 16px/1 var(--grotesk); padding: 16px 26px; border-radius: 0; }
+  .diag-btn { background: var(--accent); color: #0e0e0e; border: 1px solid var(--accent); }
+  .diag-sec { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .diag-btn:focus-visible, .diag-sec:focus-visible, .dim-ctl input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .dims { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim { padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .dim-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .dim h3 { margin: 0; font: 700 clamp(22px, 2.6vw, 32px)/1.15 var(--grotesk); color: var(--ink); }
+  .dim-v { font: 700 clamp(28px, 3vw, 40px)/1 var(--grotesk); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .dim-d { margin: 12px 0 8px; max-width: 64ch; font: 400 15px/1.6 var(--grotesk); color: var(--muted); }
+  .dim-q { margin: 0 0 22px; max-width: 40ch; font: italic 400 clamp(19px, 2vw, 24px)/1.35 var(--serif); color: #d4d1ca; }
+  .dim-bar { height: 2px; background: var(--line); margin-bottom: 18px; }
+  .dim-bar i { display: block; height: 100%; width: 50%; background: var(--accent); transition: width .25s ease; }
+  .dim-ctl { display: block; }
+  .dim-ctl input { width: 100%; accent-color: #a6ffd6; margin: 0; }
+  .dim-esc { margin: 12px 0 0; font: 400 14px/1.4 var(--mono); color: var(--muted); }
+  .radar { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto 40px; }
+  .rg { fill: none; stroke: var(--line); }
+  .ra { stroke: var(--line); }
+  .rl { fill: #d4d1ca; font: 600 14px var(--grotesk); dominant-baseline: middle; }
+  .rp { fill: rgba(166, 255, 214, .16); stroke: var(--accent); stroke-width: 2; }
+  .rd { fill: var(--accent); }
+  .dim-res { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .dim-res li { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); font: 700 17px/1.3 var(--grotesk); color: var(--ink); }
+  .dim-res span:last-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .int h4 { margin: 56px 0 14px; font: 700 clamp(22px, 2.4vw, 30px)/1.15 var(--grotesk); color: var(--ink); }
+  .int h4:first-child { margin-top: 0; }
+  .int p { max-width: 60ch; font: 400 17px/1.65 var(--grotesk); color: #d4d1ca; }
+  .int ul { list-style: none; margin: 0; padding: 0; }
+  .int li { max-width: 60ch; padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; }
+  .int .rec-g { margin-bottom: 32px; }
+  .int .rec-n { display: block; margin-bottom: 4px; font: 700 clamp(18px, 2vw, 22px)/1.3 var(--grotesk); color: var(--accent); }
+  .int p.pregunta { max-width: 28ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .dim-bar i { transition: none; } }
+  /* Bloque verde a ancho completo: Peak Experiences */
+  .peak { background: #a6ffd6; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .peak h2 { margin: 0 0 40px; font: 700 clamp(44px, 7vw, 104px)/0.95 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; }
+  .peak p { max-width: 60ch; margin: 0 0 24px; font: 400 18px/1.6 var(--grotesk); color: #0e0e0e; }
+  .peak .peak-intro { font: 500 clamp(22px, 2.6vw, 34px)/1.25 var(--grotesk); max-width: 30ch; }
+  .peak-lista { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid rgba(14, 14, 14, .25); max-width: 60ch; }
+  .peak-lista li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid rgba(14, 14, 14, .25); font: 500 18px/1.45 var(--grotesk); color: #0e0e0e; }
+  .peak-lista li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 10px; border-radius: 50%; background: #0e0e0e; }
+  .peak-cta { margin-top: 24px; cursor: pointer; background: #0e0e0e; color: #a6ffd6; border: 1px solid #0e0e0e; padding: 18px 28px; font: 700 17px/1 var(--grotesk); border-radius: 0; }
+  .peak-cta:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 3px; }
+  @media (max-width: 760px) { .peak-lista li { font-size: 16px; } }
+  /* Numeración del bloque verde */
+  .peak-n { display: block; margin-bottom: 40px; font: 400 clamp(64px, 9vw, 130px)/1 var(--mono); letter-spacing: -0.04em; color: #0e0e0e; }
+  /* 06: autotrascendencia, editorial en columna */
+  .auto { padding: 120px 0; }
+  .auto .cap { margin-bottom: 56px; }
+  .auto-lead { max-width: 28ch; margin: 0 0 40px; font: 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--ink); }
+  .auto p { max-width: 60ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .auto-cta, .esp-cta { cursor: pointer; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 18px 26px; font: 700 16px/1 var(--grotesk); border-radius: 0; margin-top: 16px; }
+  .auto-cta:focus-visible, .esp-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .panel-pregunta { font: italic 400 clamp(20px, 2vw, 24px)/1.5 var(--serif) !important; color: var(--accent) !important; }
+  /* 07: espiritualidad, en dos columnas con cap fijo */
+  .esp { padding: 120px 0; border-top: 1px solid var(--line); }
+  .esp-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .esp-cap { position: static; margin: 0; display: block; }
+  .esp-cap .n { margin-bottom: 28px; }
+  .esp-cap h2 { margin-right: 24px; }
+  .esp-cap h2 { font: italic 400 clamp(44px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -0.01em; }
+  .esp-txt p { max-width: 58ch; margin: 0 0 22px; font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; }
+  .esp-nota { padding-left: 22px; border-left: 1px solid var(--accent); color: var(--muted) !important; }
+  .esp-sintesis { grid-column: 1 / -1; max-width: 24ch; margin: 80px 0 0 !important; font: italic 400 clamp(32px, 4.4vw, 60px)/1.15 var(--serif); color: var(--accent); }
+  .ej-lista { margin: 8px 0 0; padding-left: 26px; }
+  .ej-lista li { margin-bottom: 14px; font: 400 17px/1.5 var(--grotesk); color: #d4d1ca; }
+  /* 08: obras como índice */
+  .obras-m { padding: 40px 0 120px; }
+  .obras-idx { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  /* Acordeón de obras: igual que en las demás fichas */
+  @media (max-width: 760px) {
+  }
+  /* 09: legado */
+  .leg-m { padding: 40px 0 140px; }
+  .nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .lect-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: var(--muted); transition: color .2s; }
+  .lect-btn:hover, .lect-btn:focus-visible, .lect-btn[aria-expanded="true"] { color: var(--accent); }
+  .lect-btn .etiqueta { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  /* Modal de legado (verde, como en las demás fichas) */
+  .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 21; }
+  .modal[hidden] { display: none; }
+  .modal h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .modal .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal .tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .modal .tile.ancho { grid-column: 1 / -1; }
+  .modal .tile p { margin: 0; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .modal .cuerpo ul { margin: 0; padding-left: 18px; }
+  .modal .cuerpo li { margin-bottom: 8px; font: 400 15px/1.5 var(--grotesk); color: #0e0e0e; }
+  .modal .cerrar-m { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .modal .cerrar-m span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .modal .cerrar-m span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .modal .cerrar-m span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 760px) {
+    .esp-in { grid-template-columns: 1fr; }
+    .esp-cap { position: static; }
+    .modal { padding: 64px 22px 28px; height: 92vh; }
+    .modal .grid { grid-template-columns: 1fr; }
+    .obras-idx li { flex-direction: column; gap: 6px; }
+  }
+  /* 09: frases importantes, con ritmo de lectura alternado */
+  .fr { padding: 120px 0; }
+  .fr-lista { display: grid; gap: clamp(72px, 9vw, 128px); }
+  .fr-item { margin: 0; max-width: 1000px; }
+  .fr-item:nth-child(even) { margin-left: auto; }
+  .fr-item blockquote { margin: 0; font: italic 400 clamp(34px, 4.6vw, 66px)/1.12 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+  .fr-item figcaption { margin-top: 28px; max-width: 44ch; padding-left: 22px; border-left: 1px solid var(--accent); font: 400 18px/1.6 var(--grotesk); color: #d4d1ca; }
+  .fr-destacar { margin: 120px 0 0; padding-top: 48px; border-top: 1px solid var(--line); max-width: 34ch; font: italic 400 clamp(26px, 3vw, 40px)/1.25 var(--serif); color: var(--accent); }
+  @media (max-width: 760px) {
+    .fr-item:nth-child(even) { margin-left: 0; }
+  }
+  @media (max-width: 760px) {
+  }
+  /* Lectura de las obras: columna abierta más ancha, texto con aire */
+  @media (min-width: 761px) {
+  }
+
+  .pend { color: #8d887e; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+  .obras-h .fila { display: grid; grid-template-columns: minmax(0,1.2fr) 130px minmax(0,2fr); gap: 32px; padding: 28px 0; border-top: 1px solid #2a2926; align-items: baseline; }
+  .obras-h .fila:last-child { border-bottom: 1px solid #2a2926; }
+  .obras-h .ob-t { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; }
+  .obras-h .ob-a { font-family: var(--mono); font-size: 14px; color: #8d887e; }
+  .obras-h .ob-q { font-size: 18px; line-height: 1.6; color: #d4d1ca; }
+  .pq { border: 1px solid #2a2926; padding: 18px 20px; margin-top: 14px; }
+  .pq b { display: block; font-family: var(--mono); color: #a6ffd6; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+  @media (max-width: 760px) { .obras-h .fila { grid-template-columns: 1fr; gap: 8px; } }
+
+  section.pilares { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px, 10vw, 140px) 0; }
+  .pilares .cap .n { color: #0e0e0e; }
+  .pilares .cap h2 { color: #0e0e0e; }
+  .pilares .enlace { color: #0e0e0e; border-bottom-color: #0e0e0e; }
+  .pil-list { border-top: 1px solid #0e0e0e; margin-top: 56px; }
+  .pil { border-bottom: 1px solid #0e0e0e; }
+  .pil-btn { width: 100%; display: grid; grid-template-columns: 64px 1fr 36px; align-items: center; gap: 20px; background: none; border: 0; padding: 30px 0; text-align: left; color: #0e0e0e; cursor: pointer; font: 700 clamp(26px, 3.6vw, 48px)/1.05 var(--grotesk); letter-spacing: -0.02em; }
+  .pil-btn .pn { font: 500 14px/1 var(--mono); }
+  .pil-btn .pm { position: relative; width: 22px; height: 22px; justify-self: end; }
+  .pil-btn .pm::before, .pil-btn .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0e0e0e; transition: transform .3s ease; }
+  .pil-btn .pm::after { transform: rotate(90deg); }
+  .pil-btn[aria-expanded="true"] .pm::after { transform: rotate(0deg); }
+  .pil-btn:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 4px; }
+  .pil-body { padding: 0 0 48px 84px; max-width: 820px; }
+  .pil-body[hidden] { display: none; }
+  .pil-body p, .pil-body li { font-size: 18px; line-height: 1.7; color: #0e0e0e; }
+  .pil-body ul { padding-left: 20px; margin: 12px 0 24px; }
+  .pil-body .destacado-v { font: 700 clamp(22px, 2.6vw, 30px)/1.25 var(--grotesk); margin: 24px 0; }
+  .planos-fig { margin: 48px 0 40px; background: #121210; padding: clamp(20px, 4vw, 48px); }
+  .planos-fig svg { width: 100%; height: auto; display: block; }
+  .planos-cta { display: grid; gap: 0; margin: 24px 0 0; border-top: 1px solid #0e0e0e; }
+  .planos-cta button { background: none; border: 0; border-bottom: 1px solid #0e0e0e; padding: 22px 0; text-align: left; color: #0e0e0e; cursor: pointer; display: grid; grid-template-columns: 90px 1fr auto; gap: 16px; align-items: baseline; font: 700 clamp(20px, 2.4vw, 30px)/1.1 var(--grotesk); }
+  .planos-cta button span.s { font: 400 14px/1.4 var(--mono); }
+  .planos-cta button:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 2px; }
+  .tabla { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  .tabla th { font: 500 12px/1.4 var(--mono); color: #8d887e; text-align: left; padding: 12px 10px; border-bottom: 1px solid #2a2926; }
+  .tabla td { padding: 16px 10px; border-bottom: 1px solid #2a2926; vertical-align: top; color: #efede8; line-height: 1.5; font-size: 16px; }
+  .tabla td:first-child { color: #a6ffd6; font-family: var(--grotesk); font-weight: 700; white-space: nowrap; }
+  .pl-big { font: 700 clamp(56px, 8vw, 84px)/1 var(--grotesk); color: #a6ffd6; margin: 8px 0 12px; letter-spacing: -0.03em; }
+  .pl-sub { font: 400 14px/1.5 var(--mono); color: #8d887e; margin: 0 0 20px; }
+  .panel .pq-txt { font-size: 16px; line-height: 1.6; color: #d4d1ca; }
+  @media (max-width: 760px) { .pil-body { padding-left: 0; } .pil-btn { grid-template-columns: 44px 1fr 28px; gap: 12px; } .planos-cta button { grid-template-columns: 1fr; gap: 6px; } }
+  section.legado { border-top: 1px solid #2a2926; }
+  .pil-body h4.sub-pil { font: 700 clamp(20px,2.2vw,26px)/1.2 var(--grotesk); margin: 28px 0 14px; color: #0e0e0e; }
+
+  section.cosmo { border-top: 1px solid #2a2926; }
+  .cosmo .cos-lead { font: 400 clamp(24px,2.8vw,36px)/1.35 var(--serif); color: #efede8; max-width: 880px; margin: 8px 0 32px; }
+  .cosmo p { max-width: 760px; font-size: 18px; line-height: 1.75; color: #d4d1ca; margin: 0 0 18px; }
+  .cos-list { list-style: none; padding: 0; margin: 16px 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; max-width: 880px; border-top: 1px solid #2a2926; }
+  .cos-list li { padding: 14px 0; border-bottom: 1px solid #2a2926; font-size: 17px; color: #d4d1ca; }
+  .cos-fig { margin: 56px 0 64px; max-width: 880px; }
+  .cos-fig svg { width: 100%; height: auto; display: block; }
+  .cos-h3 { font: 700 clamp(28px,3.4vw,44px)/1.1 var(--grotesk); letter-spacing: -0.02em; color: #efede8; margin: 64px 0 24px; }
+  .cos-relatos { list-style: none; padding: 0; margin: 20px 0 36px; max-width: 880px; }
+  .cos-relatos li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: baseline; padding: 20px 0; border-top: 1px solid #2a2926; font: 600 clamp(20px,2.2vw,28px)/1.25 var(--grotesk); color: #efede8; }
+  .cos-relatos li:last-child { border-bottom: 1px solid #2a2926; }
+  .cos-relatos .mn { font: 500 14px/1 var(--mono); color: #a6ffd6; }
+  .cosmo .cos-frase { font: italic 400 clamp(32px,4.4vw,60px)/1.12 var(--serif); color: #a6ffd6; max-width: 900px; margin: 16px 0 48px; }
+  .cos-nota { border-left: 2px solid #a6ffd6; padding-left: 22px; color: #8d887e !important; font-size: 16px !important; }
+  @media (max-width: 760px) { .cos-list { grid-template-columns: 1fr; } .cos-relatos li { grid-template-columns: 52px 1fr; } }
+
+  section.ideas { background: #ffffff; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.ideas .cap .n { color: #0e0e0e; }
+  section.ideas .cap h2 { color: #0e0e0e; }
+  .ideas-lead, .ideas-lead2 { font-size: 18px; line-height: 1.7; color: #3a3935; max-width: 760px; margin: 0 0 18px; }
+  .ideas-lead2 { margin-bottom: 48px; }
+  .id-tabla { border-top: 1px solid #0e0e0e; }
+  .id-row { display: grid; grid-template-columns: 160px minmax(0,1.1fr) minmax(0,1fr); gap: 32px; padding: 26px 0; border-bottom: 1px solid #e5e4df; align-items: baseline; }
+  .id-row.id-head { padding: 16px 0; font: 500 14px/1.4 var(--mono); color: #8d887e; border-bottom: 1px solid #e5e4df; }
+  .id-k { font: 700 22px/1.2 var(--grotesk); color: #0e0e0e; }
+  .id-f { font: italic 400 clamp(20px,2vw,26px)/1.3 var(--serif); color: #0e0e0e; }
+  .id-s { font-size: 17px; line-height: 1.6; color: #3a3935; }
+  .id-row.id-head .id-k, .id-row.id-head .id-f, .id-row.id-head .id-s { font: 500 14px/1.4 var(--mono); color: #8d887e; }
+  .id-nota { margin: 48px 0 0; max-width: 760px; border-left: 2px solid #0e0e0e; padding-left: 22px; font-size: 17px; line-height: 1.7; color: #3a3935; }
+  section.sintesis { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.sintesis .cap .n, section.sintesis .cap h2 { color: #0e0e0e; }
+  .sin-list { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; counter-reset: none; }
+  .sin-list li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start; padding: 26px 0; border-top: 1px solid #0e0e0e; }
+  .sin-list .nn { font: 700 clamp(44px,5vw,64px)/0.95 var(--grotesk); letter-spacing: -0.03em; }
+  .sin-list .nt { font: 500 clamp(18px,1.8vw,22px)/1.35 var(--grotesk); padding-top: 6px; }
+  @media (max-width: 760px) { .id-row { grid-template-columns: 1fr; gap: 6px; } .id-row.id-head { display: none; } .sin-list { grid-template-columns: 1fr; } }
+
+  .lg-nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8d887e; }
+  .lg-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: #8d887e; transition: color .2s; }
+  .lg-btn:hover, .lg-btn:focus-visible, .lg-btn[aria-expanded="true"] { color: #a6ffd6; }
+  .lg-etq { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  section.legado { padding-bottom: 120px; }
+  .velo-leg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 59; }
+  .velo-leg[hidden], .modal-leg[hidden] { display: none; }
+  .modal-leg { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 60; }
+  .modal-leg h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .lg-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .lg-tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .lg-tile p { margin: 0; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .lg-lista { margin: 0; padding-left: 22px; }
+  .lg-lista li { margin-bottom: 10px; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-cerrar { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .lg-cerrar span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .lg-cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .lg-cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (min-width: 721px) { .lg-ancho { } }
+  @media (max-width: 720px) { .modal-leg { padding: 64px 22px 28px; height: 92vh; } }
+
+  section.preguntas-th { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  .preguntas-th .cap .n, .preguntas-th .cap h2 { color: #0e0e0e; }
+  .pf-grid { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; counter-reset: none; }
+  .pf-item { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 34px 0 40px; border-top: 1px solid #0e0e0e; }
+  .pf-n { font: 700 clamp(40px,4.4vw,56px)/0.9 var(--grotesk); letter-spacing: -0.03em; }
+  .pf-q { margin: 0; font: italic 400 clamp(24px,2.5vw,34px)/1.2 var(--serif); color: #0e0e0e; }
+  .pf-dest { margin-top: 56px; padding-top: 40px; border-top: 2px solid #0e0e0e; max-width: 980px; }
+  .pf-label { margin: 0 0 22px; font: 500 16px/1.5 var(--grotesk); color: #0e0e0e; }
+  .pf-afirm { margin: 0; font: 700 clamp(32px,4.6vw,64px)/1.05 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; }
+  @media (max-width: 760px) { .pf-grid { grid-template-columns: 1fr; gap: 0; } }
+
+  section.sangha { background: #ffffff; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.sangha .cap .n, section.sangha .cap h2 { color: #0e0e0e; }
+  .sangha p { max-width: 760px; font-size: 18px; line-height: 1.75; color: #3a3935; margin: 0 0 22px; }
+  .sangha .sg-lead { margin-top: 56px; font: italic 400 clamp(26px,3vw,40px)/1.3 var(--serif); color: #0e0e0e; max-width: 880px; }
+  .sangha .sg-big { font: 700 clamp(34px,4.8vw,64px)/1.05 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; margin: 28px 0 48px; max-width: 980px; }
+  .sangha .sg-cierre { margin-top: 48px; padding-left: 24px; border-left: 2px solid #0e0e0e; color: #0e0e0e; font: 500 clamp(18px,1.8vw,22px)/1.5 var(--grotesk); }
+
+  section.pilares-centrales { border-top: 1px solid #2a2926; padding: clamp(80px,10vw,140px) 0; }
+  .pc-list { border-top: 1px solid #2a2926; margin-top: 56px; }
+  .pc-item { border-bottom: 1px solid #2a2926; }
+  .pc-btn { width: 100%; display: grid; grid-template-columns: 64px 1fr 36px; align-items: center; gap: 20px; background: none; border: 0; padding: 30px 0; text-align: left; color: #efede8; cursor: pointer; }
+  .pc-n { font: 500 14px/1 var(--mono); color: #a6ffd6; }
+  .pc-t { font: 700 clamp(26px, 3.6vw, 48px)/1.05 var(--grotesk); letter-spacing: -0.02em; }
+  .pc-m { position: relative; width: 22px; height: 22px; justify-self: end; }
+  .pc-m::before, .pc-m::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #a6ffd6; transition: transform .3s ease; }
+  .pc-m::after { transform: rotate(90deg); }
+  .pc-btn[aria-expanded="true"] .pc-m::after { transform: rotate(0deg); }
+  .pc-btn:focus-visible { outline: 2px solid #a6ffd6; outline-offset: 4px; }
+  .pc-body { padding: 0 0 48px 84px; max-width: 820px; }
+  .pc-body[hidden] { display: none; }
+  .pc-body p, .pc-body li { font-size: 18px; line-height: 1.7; color: #d4d1ca; }
+  .pc-body p strong { color: #efede8; }
+  .pc-body ol, .pc-body ul { padding-left: 22px; margin: 12px 0 24px; }
+  .pc-body li { margin-bottom: 6px; }
+  .pc-sub { font: 700 clamp(20px,2.2vw,26px)/1.2 var(--grotesk); margin: 28px 0 14px; color: #efede8; }
+  @media (max-width: 760px) { .pc-body { padding-left: 0; } .pc-btn { grid-template-columns: 44px 1fr 28px; gap: 12px; } }
+  #pnSuperficial { width: min(780px, 100%); }
+  #pnSuperficial .tabla td:first-child { white-space: normal; }
+  #pnSuperficial .tabla th:first-child, #pnSuperficial .tabla td:first-child { width: 42%; }
+  #pnSuperficial .tabla td:first-child { font-size: 17px; }
+  #pnCuatroAmor, #pnCincoAgregados { width: min(780px, 100%); }
+  #pnCuatroAmor .tabla td:first-child, #pnCincoAgregados .tabla td:first-child { white-space: normal; }
+  section.practicas { background: #ffffff; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.practicas .cap .n, section.practicas .cap h2 { color: #0e0e0e; }
+  .pr-list { border-top: 1px solid #d9d6cf; margin-top: 56px; }
+  .pr-row { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 20px; padding: 40px 0; border-bottom: 1px solid #d9d6cf; }
+  .pr-n { font: 500 14px/1.4 var(--mono); color: #0e0e0e; padding-top: 10px; }
+  .pr-t { font: 700 clamp(26px,3.2vw,40px)/1.1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 20px; color: #0e0e0e; }
+  .pr-c p, .pr-c li { font-size: 18px; line-height: 1.65; color: #2b2a27; max-width: 760px; }
+  .pr-c p { margin: 0 0 12px; }
+  .pr-c ul { padding-left: 22px; margin: 8px 0 14px; }
+  .pr-c li { margin-bottom: 4px; }
+  @media (max-width: 760px) { .pr-row { grid-template-columns: 1fr; gap: 8px; } }
+  .obras-h .ob-intro { font-size: 18px; line-height: 1.6; color: #d4d1ca; max-width: 820px; margin: 40px 0 48px; }
+  .obras-h .ob-sub { font: 500 12px/1.4 var(--mono); color: #8d887e; margin: 0 0 8px; }
+  .obras-h .ob-ref { font-size: 16px; line-height: 1.6; color: #d4d1ca; max-width: 820px; margin-top: 40px; }
+  .obras-h .ob-ref a { color: #a6ffd6; }
+  section.frases-th { background: #a6ffd6; color: #0e0e0e; border-top: 0; padding: clamp(80px,10vw,140px) 0; }
+  section.frases-th .cap .n, section.frases-th .cap h2 { color: #0e0e0e; }
+  .fr-intro { font-size: 18px; line-height: 1.6; color: #0e0e0e; max-width: 760px; margin: 40px 0 0; }
+  .fr-list { margin-top: 56px; border-top: 1px solid rgba(14,14,14,.3); }
+  .fr-item { padding: 40px 0; border-bottom: 1px solid rgba(14,14,14,.3); display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; align-items: baseline; }
+  .fr-q { font: italic 400 clamp(28px,3.4vw,46px)/1.12 var(--serif); margin: 0; color: #0e0e0e; }
+  .fr-e { font-size: 18px; line-height: 1.6; margin: 0; color: #0e0e0e; }
+  @media (max-width: 760px) { .fr-item { grid-template-columns: 1fr; gap: 14px; } }
+  .legado .enlace { color: #efede8; }
+  #pnLegado { width: min(620px, 100%); }
+  #pnLegado p, #pnLegado li { font-size: 17px; line-height: 1.6; color: #d4d1ca; }
+  #pnLegado .lg-p { padding-left: 22px; margin: 24px 0 0; }
+  #pnLegado .lg-p li { margin-bottom: 18px; }
+  #pnLegado .lg-p strong { color: #efede8; font-weight: 700; }
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(2) { background: #20201e; }
+  .col:nth-child(3) { background: var(--accent); color: var(--bg); }
+  .col:nth-child(3) .mono { color: var(--bg); opacity: .7; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col:nth-child(3).open .col-btn { border-right-color: rgba(14, 14, 14, .25); }
+  .col-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -6px; }
+  .col-t { margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.6vw, 34px)/1 var(--grotesk); letter-spacing: -0.01em; white-space: nowrap; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  .col-body > p { margin: 0 0 26px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col:nth-child(3) .col-body > p { color: var(--bg); opacity: .8; }
+  .col-body dl { display: grid; gap: 18px; margin: 0; }
+  .col-body dt { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .col:nth-child(3) .col-body dt { color: var(--bg); }
+  .col-body dd { margin: 4px 0 0; font-size: 16px; }
+  .col-body dd .acc { color: var(--accent); }
+  .col:nth-child(3) .col-body dd .acc { color: var(--bg); text-decoration: underline; }
+  .col-body ul { padding-left: 20px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .col-body ul li { margin-bottom: 6px; }
+  .col-body > p { margin: 0 0 18px; color: var(--muted); font-size: 16px; max-width: 46ch; }
+  .col-body h4 { font: 700 clamp(34px, 4vw, 56px)/1 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 18px; }
+  @media (max-width: 760px) {
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+    .col-body[hidden] { display: none; }
+  }
+
+  /* Obras posteriores: arco de publicaciones */
+  .gil-pub { padding-top: 96px; }
+  .gil-pub-t { font: italic 400 clamp(20px, 2vw, 26px)/1.3 var(--serif); color: var(--muted); margin: 0 0 110px; text-align: center; }
+  .arc { position: relative; width: 100%; max-width: 860px; margin: 0 auto 80px; aspect-ratio: 2 / 1; }
+  .arc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .arc-base { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .arc-draw { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1); }
+  .arc.visto .arc-draw { stroke-dashoffset: 0; }
+  .arc-node { all: unset; cursor: pointer; position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .arc-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--bg); transition: all .4s ease; }
+  .arc-lab { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--muted); transition: color .3s; }
+  .arc-node:hover .arc-dot, .arc-node:focus-visible .arc-dot { border-color: var(--accent); }
+  .arc-node.on .arc-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 8px rgba(166,255,214,.15); transform: scale(1.2); }
+  .arc-node.on .arc-lab { color: var(--accent); }
+  .arc-c { position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); width: 62%; text-align: center; pointer-events: none; }
+  .arc-y { display: block; font: italic 400 clamp(56px, 8vw, 104px)/1 var(--serif); color: var(--ink); }
+  .arc-n { display: block; margin-top: 10px; font: 700 clamp(20px, 2.4vw, 32px)/1.1 var(--grotesk); color: var(--accent); }
+  .arc-t { display: block; margin: 12px auto 0; max-width: 34ch; font: 400 16px/1.4 var(--grotesk); color: #d4d1ca; }
+  .arc-y.in, .arc-n.in, .arc-t.in { animation: arcIn .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes arcIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 760px) {
+    .arc-c { width: 74%; bottom: 0; }
+    .arc-t { font-size: 14px; }
+    .arc-lab { font-size: 10px; }
+  }
+
+  /* Big Magic: módulo blanco */
+  .big-m { background: #ffffff; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .big-m .cap .n { color: #0e0e0e; }
+  .big-m .cap h2 { color: #0e0e0e; font-size: clamp(38px, 5vw, 72px); }
+  .big-m .bm-lead { font: 400 clamp(24px, 2.6vw, 36px)/1.28 var(--serif); color: #0e0e0e; max-width: 34ch; margin: 0 0 96px; }
+  .big-m .bm-tesis { margin: 0 0 112px; padding: 0 0 0 32px; border-left: 3px solid #98E0BF; }
+  .big-m .bm-tesis-l { font: 400 17px/1.5 var(--grotesk); color: #5f5b53; margin: 0 0 22px; }
+  .big-m .bm-tesis p { font: italic 400 clamp(30px, 3.6vw, 52px)/1.12 var(--serif); color: #0e0e0e; margin: 0; max-width: 24ch; }
+  .big-m .bm-tesis p.bm-tesis-l { font: 400 17px/1.5 var(--grotesk); color: #5f5b53; margin: 0 0 22px; max-width: none; }
+  .big-m .bm-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin: 0 0 120px; }
+  .big-m .bm-dos p { margin: 0; font: 400 19px/1.6 var(--grotesk); color: #2a2926; }
+  .big-m .bm-p-lead { font: 700 clamp(24px, 2.8vw, 36px)/1.2 var(--grotesk); letter-spacing: -0.01em; color: #0e0e0e; max-width: 30ch; margin: 0 0 56px; }
+  .big-m .bm-tr-ends { display: flex; justify-content: space-between; gap: 24px; font: 700 clamp(22px, 2.6vw, 34px)/1.1 var(--grotesk); letter-spacing: -0.01em; margin-bottom: 22px; }
+  .big-m .bm-tr-ends span:last-child { text-align: right; }
+  .big-m .bm-tr-line { position: relative; height: 2px; background: linear-gradient(90deg, #0e0e0e, #98E0BF); }
+  .big-m .bm-tr-line::before, .big-m .bm-tr-line::after { content: ""; position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; transform: translateY(-50%); }
+  .big-m .bm-tr-line::before { left: 0; background: #0e0e0e; }
+  .big-m .bm-tr-line::after { right: 0; background: #98E0BF; }
+  .big-m .bm-chips { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .big-m .bm-chips li { padding: 13px 20px; border: 1px solid #0e0e0e; border-radius: 999px; font: 500 16px/1.2 var(--grotesk); color: #0e0e0e; }
+  .big-m .enlace { color: #0e0e0e; border-bottom-color: #0e0e0e; }
+  .big-m .enlace:hover, .big-m .enlace:focus-visible { color: #2f7a5c; border-bottom-color: #2f7a5c; }
+  .big-m .bm-cta-row { margin: 72px 0 0; }
+  .big-m .bm-pilares { list-style: none; margin: 112px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #0e0e0e; }
+  .big-m .bm-p { padding: 36px 28px 44px; border-bottom: 1px solid #d9d6cf; }
+  .big-m .bm-p:nth-child(3n+1) { padding-left: 0; }
+  .big-m .bm-p:nth-child(3n) { padding-right: 0; }
+  .big-m .bm-p:nth-child(3n+2), .big-m .bm-p:nth-child(3n) { border-left: 1px solid #d9d6cf; }
+  .big-m .bm-p-n { font: 500 13px/1 var(--mono); color: #5f5b53; }
+  .big-m .bm-p-en { display: block; margin: 26px 0 10px; font: italic 400 clamp(34px, 3.6vw, 48px)/1 var(--serif); color: #0e0e0e; }
+  .big-m .bm-p-es { margin: 0 0 16px; font: 700 18px/1.2 var(--grotesk); color: #2f7a5c; }
+  .big-m .bm-p-t { margin: 0; font: 400 16px/1.55 var(--grotesk); color: #3a3832; }
+  @media (max-width: 760px) {
+    .big-m .bm-dos { grid-template-columns: 1fr; gap: 28px; }
+    .big-m .bm-pilares { grid-template-columns: 1fr; }
+    .big-m .bm-p { padding: 28px 0 36px !important; border-left: 0 !important; }
+    .big-m .bm-tr-ends { font-size: 20px; }
+  }
+
+  /* Big Magic en la vida real: módulo negro */
+  .vida { background: #0e0e0e; color: #efede8; padding: clamp(80px, 10vw, 140px) 0; }
+  .vida .cap .n { color: #a6ffd6; }
+  .vida .cap h2 { font-size: clamp(38px, 5vw, 72px); }
+  .vida .vida-sub { font: italic 400 clamp(24px, 2.6vw, 34px)/1.25 var(--serif); color: #8d887e; max-width: 30ch; margin: 0 0 88px; }
+  .vida-head, .vida-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 40px minmax(0, 1.4fr); gap: 24px; align-items: center; }
+  .vida-head { margin: 0 -14px; padding: 0 14px 18px; border-bottom: 1px solid #2a2926; font: 500 13px/1.3 var(--mono); letter-spacing: .04em; color: #8d887e; }
+  .vida-head .vh-b { color: #a6ffd6; }
+  .vida-list { list-style: none; margin: 0; padding: 0; }
+  .vida-row { padding: 30px 14px; margin: 0 -14px; border-bottom: 1px solid #2a2926; transition: background .3s ease; }
+  .vida-row:hover, .vida-row:focus-within { background: #161616; }
+  .vida-s { font: 700 clamp(18px, 1.8vw, 24px)/1.2 var(--grotesk); color: #efede8; letter-spacing: -0.01em; }
+  .vida-f { font: 400 clamp(16px, 1.4vw, 19px)/1.4 var(--grotesk); color: #8d887e; }
+  .vida-arr { font: 400 20px/1 var(--mono); color: #2a2926; text-align: center; transition: color .3s ease, transform .3s ease; }
+  .vida-row:hover .vida-arr { color: #a6ffd6; transform: translateX(4px); }
+  .vida-b { font: italic 400 clamp(24px, 2.6vw, 34px)/1.15 var(--serif); color: #a6ffd6; }
+  @media (max-width: 760px) {
+    .vida-head { display: none; }
+    .vida-row { grid-template-columns: 1fr; gap: 14px; padding: 28px 14px; }
+    .vida-arr { display: none; }
+    .vida-f::before, .vida-b::before { content: attr(data-k); display: block; margin-bottom: 6px; font: 500 12px/1.3 var(--mono); color: #8d887e; }
+    .vida-b::before { color: #a6ffd6; }
+  }
+
+
+  .lg-nombres > span { display: block; margin-bottom: 12px; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8d887e; }
+  .lg-btn { all: unset; cursor: pointer; display: block; font: italic 400 clamp(56px, 9vw, 130px)/1 var(--serif); color: #8d887e; transition: color .2s; }
+  .lg-btn:hover, .lg-btn:focus-visible, .lg-btn[aria-expanded="true"] { color: #a6ffd6; }
+  .lg-etq { font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; margin-left: 14px; color: inherit; }
+  section.legado { padding-bottom: 120px; }
+  .velo-leg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 59; }
+  .velo-leg[hidden], .modal-leg[hidden] { display: none; }
+  .modal-leg { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(940px, 94vw); height: min(740px, 90vh); overflow-y: auto; background: #a6ffd6; color: #0e0e0e; padding: 56px 48px 44px; z-index: 60; }
+  .modal-leg h3 { margin: 0 0 28px; font: 700 clamp(42px, 5.4vw, 68px)/1 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; }
+  .lg-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .lg-tile { border: 1px solid #0e0e0e; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .lg-tile p { margin: 0; font: 400 16px/1.55 var(--grotesk); color: #0e0e0e; }
+  .lg-chip { align-self: flex-start; background: #0e0e0e; color: #a6ffd6; padding: 7px 11px; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .lg-cerrar { position: absolute; top: 22px; right: 22px; width: 52px; height: 52px; padding: 0; background: #161616; border: 1px solid #161616; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; font-size: 0; }
+  .lg-cerrar span { display: block; width: 20px; height: 1.5px; background: #efede8; }
+  .lg-cerrar span:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+  .lg-cerrar span:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
+  @media (max-width: 720px) { .modal-leg { padding: 64px 22px 28px; height: 92vh; } }
+
+  /* Reconocimiento internacional: bloque verde editorial */
+  .reco { background: #a6ffd6; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .reco .reco-t { font: 700 clamp(38px, 5vw, 72px)/1 var(--grotesk); letter-spacing: -0.03em; margin: 0 0 56px; color: #0e0e0e; max-width: 16ch; }
+  .reco .reco-lead { font: 400 clamp(26px, 3vw, 42px)/1.22 var(--serif); color: #0e0e0e; max-width: 30ch; margin: 0 0 96px; }
+  .reco .reco-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(14,14,14,.35); }
+  .reco .reco-row { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr); gap: 40px; align-items: center; padding: 40px 0; border-bottom: 1px solid rgba(14,14,14,.35); }
+  .reco .reco-row:nth-child(even) { margin-left: clamp(0px, 10vw, 180px); }
+  .reco .reco-y { font: italic 400 clamp(56px, 8vw, 120px)/0.9 var(--serif); color: #0e0e0e; white-space: nowrap; }
+  .reco .reco-y.reco-w { font-size: clamp(44px, 5.2vw, 76px); }
+  .reco .reco-row p { margin: 0; font: 400 clamp(18px, 1.6vw, 22px)/1.5 var(--grotesk); color: #0e0e0e; max-width: 46ch; }
+  @media (max-width: 760px) {
+    .reco .reco-row { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
+    .reco .reco-row:nth-child(even) { margin-left: 0; }
+  }
+
+  /* 1905: módulo numerado */
+  .anno-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: start; margin: 0 0 40px; }
+  .anno-cap { padding-bottom: 32px !important; }
+  .anno-y { margin: 0; font: italic 400 clamp(140px, 22vw, 300px)/0.8 var(--serif); color: #a6ffd6; letter-spacing: -0.03em; }
+  .anno-lead p { margin: 0 0 22px; font: 400 clamp(18px, 1.6vw, 22px)/1.55 var(--grotesk); color: #d4d1ca; max-width: 46ch; }
+  .anno-lead p.anno-fuerte { font: italic 400 clamp(26px, 2.8vw, 38px)/1.2 var(--serif); color: #efede8; max-width: 26ch; }
+  .anno-cta { margin: 56px 0 0; }
+  .porque { margin: 140px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; border-top: 1px solid #2a2926; padding: 56px 0 140px; }
+  .porque h3 { margin: 0; font: 700 clamp(34px, 4vw, 56px)/1.02 var(--grotesk); letter-spacing: -0.02em; color: #efede8; }
+  .porque p { margin: 0 0 22px; font: 400 clamp(18px, 1.6vw, 21px)/1.6 var(--grotesk); color: #d4d1ca; max-width: 52ch; }
+  .porque .porque-cierre { margin: 48px 0 0; padding: 0 0 0 28px; border-left: 3px solid #a6ffd6; font: italic 400 clamp(26px, 3vw, 40px)/1.2 var(--serif); color: #efede8; max-width: 28ch; }
+  @media (max-width: 760px) {
+    .anno-head, .porque { grid-template-columns: 1fr; gap: 24px; }
+    .porque { margin-top: 96px; padding-bottom: 96px; }
+  }
+
+  /* La relatividad: módulo blanco */
+  .rel { background: #ffffff; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .rel .cap { padding: 0 0 8px; }
+  .rel .cap .n { color: #0e0e0e; }
+  .rel .cap h2 { color: #0e0e0e; font-size: clamp(38px, 5vw, 72px); margin: 0; }
+  .rel .rel-sub { position: relative; font: italic 400 clamp(30px, 3.6vw, 52px)/1.1 var(--serif); color: #2a2926; max-width: 22ch; margin: 0 0 72px; padding-top: 28px; }
+  .rel .rel-sub::before { content: ""; position: absolute; top: 0; left: 0; width: 56px; height: 3px; background: #0e0e0e; }
+  .rel .rel-lead p { margin: 0 0 18px; font: 400 clamp(18px, 1.6vw, 21px)/1.55 var(--grotesk); color: #2a2926; max-width: 56ch; }
+  .rel .rel-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 80px 0 0; border-top: 1px solid #0e0e0e; border-bottom: 1px solid #0e0e0e; }
+  .rel .rel-card { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; padding: 40px 40px 36px; transition: background .3s ease, color .3s ease; }
+  .rel .rel-card + .rel-card { border-left: 1px solid #0e0e0e; }
+  .rel .rel-card:hover, .rel .rel-card:focus-visible, .rel .rel-card[aria-expanded="true"] { background: #0e0e0e; color: #ffffff; }
+  .rel .rel-y { font: italic 400 clamp(72px, 9vw, 150px)/0.85 var(--serif); letter-spacing: -0.03em; }
+  .rel .rel-t { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font: 700 clamp(22px, 2.4vw, 32px)/1.15 var(--grotesk); letter-spacing: -0.01em; margin-top: 40px; }
+  .rel .rel-t .flecha { font-size: 0.8em; color: #2f7a5c; }
+  .rel .rel-card:hover .rel-t .flecha, .rel .rel-card:focus-visible .rel-t .flecha, .rel .rel-card[aria-expanded="true"] .rel-t .flecha { color: #a6ffd6; }
+  @media (max-width: 760px) {
+    .rel .rel-cards { grid-template-columns: 1fr; }
+    .rel .rel-card + .rel-card { border-left: 0; border-top: 1px solid #0e0e0e; }
+    .rel .rel-card { min-height: 240px; padding: 32px 0; }
+  }
+
+  /* Su forma de pensar: módulo negro numerado */
+  .metodo .metodo-hl { font: italic 400 clamp(32px, 4vw, 58px)/1.12 var(--serif); color: #a6ffd6; max-width: 24ch; margin: 0 0 56px; }
+  .metodo .metodo-lead { font: 400 clamp(18px, 1.6vw, 21px)/1.55 var(--grotesk); color: #efede8; max-width: 52ch; margin: 0 0 18px; }
+  .metodo .metodo-p { font: 400 clamp(18px, 1.6vw, 21px)/1.55 var(--grotesk); color: #d4d1ca; max-width: 52ch; margin: 0 0 18px; }
+  .metodo .metodo-rows { list-style: none; margin: 96px 0 0; padding: 0; border-top: 1px solid #2a2926; }
+  .metodo .metodo-row { border-bottom: 1px solid #2a2926; }
+  .metodo .metodo-btn { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 40px 0; font: 700 clamp(26px, 3.6vw, 52px)/1.1 var(--grotesk); letter-spacing: -0.02em; color: #efede8; transition: color .3s ease, padding .3s ease; }
+  .metodo .metodo-btn .flecha { font-size: 0.6em; color: #a6ffd6; transition: transform .3s ease; }
+  .metodo .metodo-btn:hover, .metodo .metodo-btn:focus-visible, .metodo .metodo-btn[aria-expanded="true"] { color: #a6ffd6; padding-left: 16px; }
+  .metodo .metodo-btn:hover .flecha, .metodo .metodo-btn:focus-visible .flecha { transform: translate(4px, -4px); }
+  .metodo .metodo-etq { display: block; font: 500 13px/1 var(--mono); letter-spacing: .06em; color: #8d887e; margin-bottom: 14px; }
+  @media (max-width: 760px) { .metodo .metodo-btn { padding: 28px 0; } }
+
+  /* 04: dos columnas verticales */
+  .dos { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; }
+  .dos > div { padding-right: 56px; }
+  .dos > div + div { border-left: 1px solid #2a2926; padding: 0 0 0 56px; }
+  .dos h3 { font: 700 clamp(26px, 3vw, 40px)/1.1 var(--grotesk); letter-spacing: -0.02em; color: #efede8; margin: 0 0 28px; }
+  .dos p { font: 400 17px/1.6 var(--grotesk); color: #d4d1ca; max-width: 46ch; margin: 0 0 18px; }
+  .dos .dos-nota { color: #8d887e; font-style: italic; margin-top: 28px; }
+  .dos ol, .dos ul { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: pasos; }
+  .dos ol li { counter-increment: pasos; display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 14px 0; border-top: 1px solid #2a2926; font: 400 17px/1.5 var(--grotesk); color: #efede8; }
+  .dos ol li::before { content: counter(pasos, decimal-leading-zero); font: 500 13px/1 var(--mono); color: #a6ffd6; }
+  .dos ul li { padding: 14px 0; border-top: 1px solid #2a2926; font: 400 17px/1.5 var(--grotesk); color: #efede8; }
+  .dos ul li:last-child, .dos ol li:last-child { border-bottom: 1px solid #2a2926; }
+  @media (max-width: 760px) {
+    .dos { grid-template-columns: 1fr; }
+    .dos > div, .dos > div + div { padding: 0; border-left: 0; }
+    .dos > div + div { border-top: 1px solid #2a2926; margin-top: 56px; padding-top: 56px; }
+  }
+
+  /* Banda de textura de puntos con frase */
+  .trama-sec { position: relative; min-height: 52vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: #0e0e0e; }
+  .trama-sec::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-color: #0e0e0e; background-image: radial-gradient(circle, #efede8 1.2px, transparent 1.6px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); opacity: .35; }
+  .trama-frase { position: relative; z-index: 1; font: italic 400 clamp(30px, 4.2vw, 60px)/1.15 var(--serif); color: #efede8; text-align: center; max-width: 30ch; margin: 0; padding: 0 6vw; text-shadow: 0 0 18px #0e0e0e, 0 0 6px #0e0e0e; }
+
+  /* 05: mecánica cuántica */
+  .cuantica .qm { max-width: 62ch; }
+  .cuantica .qm-lead { font: italic 400 clamp(26px, 2.8vw, 38px)/1.2 var(--serif); color: #efede8; max-width: 30ch; margin: 0 0 56px; }
+  .cuantica .qm h4 { font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--grotesk); letter-spacing: -0.01em; color: #efede8; margin: 56px 0 20px; }
+  .cuantica .qm p { font: 400 clamp(18px, 1.6vw, 21px)/1.6 var(--grotesk); color: #d4d1ca; margin: 0 0 18px; }
+  .cuantica .qm p.qm-fuerte { color: #a6ffd6; }
+  .cuantica .porque { margin: 72px 0 0; padding: 56px 0 0; }
+  .cuantica .porque p { color: #d4d1ca; }
+  .cuantica .porque .porque-cierre { margin: 48px 0 56px; }
+
+  /* Bloque verde: filosofía con filas de puntos */
+  .filo { background: #a6ffd6; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .filo h2 { font: 700 clamp(38px, 5vw, 72px)/1 var(--grotesk); letter-spacing: -0.03em; color: #0e0e0e; margin: 0 0 56px; max-width: 18ch; }
+  .filo .filo-lead { font: 400 clamp(26px, 3vw, 42px)/1.22 var(--serif); color: #0e0e0e; max-width: 30ch; margin: 0 0 80px; }
+  .filo .fl-list { border-top: 1px solid rgba(14,14,14,.35); }
+  .filo .fl-item { border-bottom: 1px solid rgba(14,14,14,.35); }
+  .filo .fl-btn { width: 100%; display: grid; grid-template-columns: 64px 1fr 36px; align-items: center; gap: 20px; background: none; border: 0; padding: 30px 0; text-align: left; color: #0e0e0e; cursor: pointer; }
+  .filo .fl-n { font: 500 14px/1 var(--mono); color: #0e0e0e; }
+  .filo .fl-t { font: 700 clamp(26px, 3.6vw, 48px)/1.05 var(--grotesk); letter-spacing: -0.02em; }
+  .filo .fl-m { position: relative; width: 22px; height: 22px; justify-self: end; }
+  .filo .fl-m::before, .filo .fl-m::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0e0e0e; transition: transform .3s ease; }
+  .filo .fl-m::after { transform: rotate(90deg); }
+  .filo .fl-btn[aria-expanded="true"] .fl-m::after { transform: rotate(0deg); }
+  .filo .fl-btn:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 4px; }
+  .filo .fl-body { padding: 0 0 48px 84px; max-width: 820px; }
+  .filo .fl-body[hidden] { display: none; }
+  .filo .fl-body p, .filo .fl-body li { font: 400 18px/1.7 var(--grotesk); color: #0e0e0e; margin: 0 0 16px; }
+  .filo .fl-body ul { padding-left: 22px; margin: 12px 0 24px; }
+  .filo .fl-body li { margin-bottom: 6px; }
+  @media (max-width: 760px) { .filo .fl-body { padding-left: 0; } .filo .fl-btn { grid-template-columns: 44px 1fr 28px; gap: 12px; } }
+
+  /* 06: educación (fondo blanco) */
+  .edu { background: #ffffff; color: #0e0e0e; padding: clamp(80px, 10vw, 140px) 0; }
+  .edu .cap .n { color: #2f7a5c; }
+  .edu .cap h2 { color: #0e0e0e; font-size: clamp(38px, 5vw, 72px); margin: 0; }
+  .edu .edu-lead .edu-sub { position: relative; font: italic 400 clamp(30px, 3.6vw, 52px)/1.1 var(--serif); color: #2a2926; max-width: 24ch; margin: 0 0 56px; padding-top: 28px; }
+  .edu .edu-lead .edu-sub::before { content: ""; position: absolute; top: 0; left: 0; width: 56px; height: 3px; background: #0e0e0e; }
+  .edu .edu-lead p { margin: 0 0 18px; font: 400 clamp(18px, 1.6vw, 21px)/1.55 var(--grotesk); color: #2a2926; max-width: 56ch; }
+  .edu .edu-grid { display: grid; grid-template-columns: 1fr 1fr; margin: 80px 0 0; border-top: 1px solid #0e0e0e; }
+  .edu .edu-item { padding: 48px 48px 48px 0; border-bottom: 1px solid #d9d7d0; }
+  .edu .edu-item:nth-child(even) { padding: 48px 0 48px 48px; border-left: 1px solid #d9d7d0; }
+  .edu .e-n { display: block; font: 500 14px/1 var(--mono); color: #2f7a5c; margin-bottom: 24px; }
+  .edu .edu-item h4 { font: 700 clamp(24px, 2.6vw, 34px)/1.12 var(--grotesk); letter-spacing: -0.02em; color: #0e0e0e; margin: 0 0 20px; }
+  .edu .edu-item p { margin: 0 0 14px; font: 400 17px/1.6 var(--grotesk); color: #2a2926; max-width: 44ch; }
+  @media (max-width: 760px) {
+    .edu .edu-grid { grid-template-columns: 1fr; }
+    .edu .edu-item, .edu .edu-item:nth-child(even) { padding: 40px 0; border-left: 0; }
+  }
+
+  /* 07: frases fundamentales (fondo negro, título verde) */
+  .frases .cap .n { color: #a6ffd6; }
+  .frases .cap h2 { color: #a6ffd6; font-size: clamp(38px, 5vw, 72px); margin: 0; }
+  .frases .f-lead { font: 400 clamp(18px, 1.6vw, 21px)/1.55 var(--grotesk); color: #d4d1ca; max-width: 56ch; margin: 56px 0 0; }
+  .frases .f-list { list-style: none; margin: 80px 0 0; padding: 0; border-top: 1px solid #2a2926; }
+  .frases .f-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; padding: 56px 0; border-bottom: 1px solid #2a2926; }
+  .frases .f-q { margin: 0; font: italic 400 clamp(28px, 3vw, 44px)/1.18 var(--serif); color: #efede8; max-width: 24ch; }
+  .frases .f-row p.f-d { margin: 8px 0 0; font: 400 clamp(17px, 1.5vw, 20px)/1.6 var(--grotesk); color: #8d887e; max-width: 40ch; }
+  @media (max-width: 760px) { .frases .f-row { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; } }
+
+  /* Obras: acordeón vertical (ajustes) */
+  .acordeon { display: flex; height: 640px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; margin-top: 56px; }
+  .col { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); background: #161616; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col:nth-child(even) { background: #20201e; }
+  .col.open { flex-grow: 4; }
+  .col-btn { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 0; left: 0; bottom: 0; width: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 30px 0; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+  .col.open .col-btn { width: 84px; border-right: 1px solid var(--line); }
+  .col-btn:focus-visible { outline: 1px solid #a6ffd6; outline-offset: -6px; }
+  .col-t { display: block; margin: auto 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(15px, 1.35vw, 18px)/1.15 var(--grotesk); letter-spacing: -0.005em; }
+  .col-plus { font: 300 28px/1 var(--grotesk); transition: transform .4s ease; }
+  .col.open .col-plus { transform: rotate(45deg); }
+  .col-body { position: absolute; top: 0; left: 84px; height: 100%; width: min(560px, calc(100% - 84px)); padding: 48px 44px 40px; overflow-y: auto; z-index: 0; }
+  .col-body[hidden] { display: none; }
+  .col-body h4 { font: 700 clamp(30px, 3.4vw, 48px)/1.05 var(--grotesk); letter-spacing: -0.02em; margin: 0 0 22px; }
+  .col-body p { margin: 0 0 18px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 46ch; }
+  @media (max-width: 760px) {
+    .acordeon { flex-direction: column; height: auto; }
+    .col { flex: none; height: 64px; transition: height .6s cubic-bezier(.2, .7, .2, 1); }
+    .col.open { height: auto; }
+    .col-btn { position: relative; width: 100%; flex-direction: row; padding: 0 22px; height: 64px; justify-content: space-between; }
+    .col.open .col-btn { width: 100%; border-right: 0; }
+    .col-t { writing-mode: horizontal-tb; transform: none; max-height: none; overflow: visible; }
+    .col-body { position: relative; left: 0; width: 100%; height: auto; padding: 28px 22px 36px; }
+  }
+
+
+  /* Dibujos de Leonardo dentro del panel: libro abierto + negativo del agua */
+  .lv-escena { margin: 56px 0 0; position: relative; }
+  .lv-libro { position: relative; margin: 0; transform: perspective(1400px) rotateX(12deg) rotateY(-16deg) scale(.94); transform-origin: 50% 60%; opacity: 0; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1) .12s, opacity .7s ease .12s; }
+  .panel.abierto .lv-libro { transform: perspective(1400px) rotateX(0) rotateY(0) scale(1); opacity: 1; }
+  .lv-libro img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); border: 1px solid #2a2926; }
+  .lv-libro::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 46px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.55) 50%, rgba(0,0,0,0)); pointer-events: none; }
+  .lv-libro:hover img { filter: grayscale(1) contrast(1.2); }
+  .lv-agua { position: relative; width: 74%; margin: -86px 0 0 auto; z-index: 1; transform: translate(14px, 18px); opacity: 0; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1) .6s, opacity .9s ease .6s; }
+  .panel.abierto .lv-agua { transform: translate(0, 0); opacity: 1; }
+  .lv-agua img { display: block; width: 100%; height: auto; filter: grayscale(1) invert(1) contrast(1.25) brightness(.92); mix-blend-mode: screen; border: 0; }
+  .lv-agua::before { content: ""; position: absolute; inset: 0 0 0 0; background: #0e0e0e; z-index: -1; }
+  @media (prefers-reduced-motion: reduce) { .lv-libro, .lv-agua { transition: none; } }
+
+  /* 02: contexto intelectual: filas apiladas que se expanden */
+  .ctx .ctx-lead { font: italic 400 clamp(30px, 3.6vw, 52px)/1.12 var(--serif); color: #efede8; max-width: 24ch; margin: 56px 0 0; }
+  .ctx .ctx-list { margin-top: 72px; border-top: 1px solid #2a2926; }
+  .ctx .ctx-item { border-bottom: 1px solid #2a2926; }
+  .ctx .ctx-btn { width: 100%; display: grid; grid-template-columns: 64px 1fr 36px; align-items: center; gap: 20px; background: none; border: 0; padding: 30px 0; text-align: left; color: #efede8; cursor: pointer; }
+  .ctx .ctx-n { font: 500 14px/1 var(--mono); color: #a6ffd6; }
+  .ctx .ctx-t { font: 700 clamp(24px, 3vw, 42px)/1.1 var(--grotesk); letter-spacing: -0.02em; }
+  .ctx .ctx-m { position: relative; width: 22px; height: 22px; justify-self: end; }
+  .ctx .ctx-m::before, .ctx .ctx-m::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #a6ffd6; transition: transform .3s ease; }
+  .ctx .ctx-m::after { transform: rotate(90deg); }
+  .ctx .ctx-btn[aria-expanded="true"] .ctx-m::after { transform: rotate(0deg); }
+  .ctx .ctx-btn:focus-visible { outline: 2px solid #a6ffd6; outline-offset: 4px; }
+  .ctx .ctx-body { padding: 0 0 48px 84px; max-width: 820px; }
+  .ctx .ctx-body[hidden] { display: none; }
+  .ctx .ctx-body p, .ctx .ctx-body li { font: 400 18px/1.7 var(--grotesk); color: #d4d1ca; margin: 0 0 16px; }
+  .ctx .ctx-body ul { padding-left: 22px; margin: 12px 0 24px; }
+  .ctx .ctx-body li { margin-bottom: 6px; }
+  @media (max-width: 760px) { .ctx .ctx-body { padding-left: 0; } .ctx .ctx-btn { grid-template-columns: 44px 1fr 28px; gap: 12px; } }
+
+  /* 03: el dibujo como pensamiento */
+  .dib { background: #a6ffd6; color: #0e0e0e; padding: clamp(96px, 12vw, 180px) 0; overflow: hidden; }
+  .dib .cap .n { color: #0e0e0e; }
+  .dib .cap h2 { color: #0e0e0e; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 12ch; margin: 0; }
+  .dib .dib-stmt { font: italic 400 clamp(36px, 5vw, 80px)/1.02 var(--serif); letter-spacing: -0.015em; max-width: 14ch; margin: 56px 0 0; }
+  .dib .dib-lead { margin-top: 40px; max-width: 56ch; }
+  .dib .dib-lead p { margin: 0 0 18px; font: 400 clamp(18px, 1.6vw, 21px)/1.6 var(--grotesk); color: #0e0e0e; }
+
+  .dib .dib-coll { position: relative; height: clamp(460px, 56vw, 760px); margin: 120px 0 0; }
+  .dib .dib-coll figure { position: absolute; margin: 0; }
+  .dib .dib-coll img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); }
+  .dib .dib-a { left: 0; top: 0; width: 46%; transform: rotate(-3.5deg); z-index: 1; box-shadow: 0 2px 3px rgba(0,0,0,.18), 0 34px 44px -18px rgba(0,0,0,.42); }
+  .dib .dib-b { right: 0; top: 14%; width: 56%; transform: rotate(2.5deg); z-index: 2; box-shadow: 0 2px 3px rgba(0,0,0,.2), 0 40px 50px -20px rgba(0,0,0,.46); }
+  .dib .dib-coll figure:hover { transform: rotate(0deg) translateY(-6px); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+
+  .dib .dib-tabla {
+    --ink: #3a2c1b;
+    position: relative;
+    margin: 150px 0 0;
+    padding: clamp(44px, 6vw, 88px) clamp(28px, 6vw, 96px);
+    background-color: #ece2c8;
+    background-image:
+      radial-gradient(ellipse at 18% 12%, rgba(255,250,235,.7), transparent 55%),
+      radial-gradient(ellipse at 88% 92%, rgba(120,90,50,.16), transparent 60%),
+      radial-gradient(rgba(90,64,30,.07) 1px, transparent 1px);
+    background-size: auto, auto, 7px 7px;
+    border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
+    box-shadow: 0 2px 3px rgba(0,0,0,.2), 0 40px 60px -26px rgba(0,0,0,.5);
+    color: var(--ink);
+    transform: rotate(-.5deg);
+  }
+  .dib .dib-tabla::before {
+    content: ""; position: absolute; inset: 14px; pointer-events: none;
+    border: 1px solid rgba(58,44,27,.55);
+    border-radius: 240px 12px 210px 12px / 12px 210px 12px 240px;
+  }
+  .dib .dib-tabla h3 {
+    margin: 0 0 40px; font: italic 400 clamp(34px, 4vw, 56px)/1 var(--serif); letter-spacing: -0.01em;
+  }
+  .dib .dib-tabla h3::after {
+    content: ""; display: block; width: 180px; height: 9px; margin-top: 14px;
+    background: repeating-linear-gradient(-40deg, var(--ink) 0 1px, transparent 1px 5px);
+    opacity: .75;
+  }
+  .dib .dib-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; }
+  .dib .dib-list li {
+    display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center;
+    font: italic 400 clamp(20px, 1.9vw, 26px)/1.25 var(--serif); letter-spacing: -0.005em;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(58,44,27,.28);
+  }
+  .dib .dib-list li::before {
+    content: ""; height: 14px; width: 64px;
+    background:
+      repeating-linear-gradient(-42deg, var(--ink) 0 1px, transparent 1px 4px);
+    -webkit-mask: linear-gradient(90deg, #000 15%, transparent 100%);
+            mask: linear-gradient(90deg, #000 15%, transparent 100%);
+    opacity: .85;
+  }
+  .dib .dib-list li:nth-child(odd) { transform: rotate(-.4deg); }
+  .dib .dib-list li:nth-child(even) { transform: rotate(.35deg); }
+  .dib .dib-list li:last-child {
+    grid-column: 1 / -1; margin-top: 10px; padding: 18px 22px; border: 1px solid rgba(58,44,27,.5);
+    border-bottom: 1px solid rgba(58,44,27,.5); transform: none;
+    background: linear-gradient(90deg, rgba(58,44,27,.1), rgba(58,44,27,.02));
+    border-radius: 14px 40px 12px 36px / 36px 12px 40px 14px;
+  }
+
+  .dib .dib-cierre { margin: 150px auto 0; font: italic 400 clamp(38px, 5.4vw, 92px)/1.04 var(--serif); letter-spacing: -0.015em; max-width: 26ch; text-align: center; text-wrap: balance; }
+  .dib .dib-nota {
+    --ink: #3a2c1b;
+    position: relative; margin: 120px auto 0; max-width: 34ch; text-align: center;
+    padding: clamp(28px, 3.4vw, 48px) clamp(28px, 4vw, 56px);
+    color: var(--ink);
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,250,235,.55), transparent 70%);
+    border-top: 1px solid rgba(58,44,27,.5);
+    border-bottom: 1px solid rgba(58,44,27,.5);
+  }
+  .dib .dib-nota::before, .dib .dib-nota::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 8px;
+    background: repeating-linear-gradient(-40deg, var(--ink) 0 1px, transparent 1px 5px);
+    opacity: .7;
+  }
+  .dib .dib-nota::before { top: -14px; }
+  .dib .dib-nota::after { bottom: -14px; }
+  .dib .dib-nota p { margin: 0; font: italic 400 clamp(28px, 3.4vw, 46px)/1.14 var(--serif); letter-spacing: -0.01em; }
+  @media (max-width: 760px) {
+    .dib .dib-coll { height: auto; display: grid; gap: 40px; }
+    .dib .dib-coll figure { position: relative; width: 100% !important; transform: none !important; }
+    .dib .dib-tabla { transform: none; }
+    .dib .dib-list { grid-template-columns: 1fr; gap: 20px; }
+    .dib .dib-list li:nth-child(n) { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dib .dib-coll figure { transition: none; } }
+  /* 04: los cuadernos de Leonardo */
+  .cuad { background: #0e0e0e; color: #efede8; padding: clamp(96px, 12vw, 180px) 0; overflow: hidden; }
+  .cuad .cap .n { color: #a6ffd6; }
+  .cuad .cap h2 { color: #efede8; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 12ch; margin: 0; }
+  .cuad-stmt { font: italic 400 clamp(30px, 3.6vw, 56px)/1.1 var(--serif); color: #a6ffd6; max-width: 24ch; margin: 56px 0 0; }
+  .cuad-hoja { margin: 110px 0 0; }
+  .cuad-hoja img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.02); box-shadow: 0 0 0 1px rgba(239,237,232,.12), 0 50px 90px -30px rgba(0,0,0,.9); }
+  .cuad-cols { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 96px); margin-top: 130px; align-items: start; }
+  .cuad-texto p { font: 400 clamp(18px, 1.6vw, 21px)/1.6 var(--grotesk); color: #d4d1ca; margin: 0 0 20px; max-width: 56ch; }
+  .cuad-dest {
+    --ink: #3a2c1b;
+    background-color: #efe6cf;
+    background-image: radial-gradient(rgba(90,64,30,.07) 1px, transparent 1px);
+    background-size: 7px 7px;
+    color: var(--ink);
+    padding: clamp(36px, 4vw, 60px);
+    border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
+    box-shadow: 0 2px 3px rgba(0,0,0,.4), 0 40px 60px -26px rgba(0,0,0,.7);
+  }
+  .cuad-dest h3 { font: italic 400 clamp(34px, 3.6vw, 52px)/1 var(--serif); margin: 0 0 28px; }
+  .cuad-dest h3::after { content: ""; display: block; width: 160px; height: 9px; margin-top: 14px; background: repeating-linear-gradient(-40deg, var(--ink) 0 1px, transparent 1px 5px); opacity: .75; }
+  .cuad-dest h4 { font: italic 400 clamp(22px, 2vw, 28px)/1.2 var(--serif); margin: 36px 0 14px; }
+  .cuad-dest p { font: 400 clamp(17px, 1.4vw, 19px)/1.6 var(--grotesk); margin: 0 0 16px; }
+  @media (max-width: 860px) {
+    .cuad-cols { grid-template-columns: 1fr; }
+  }
+  /* 05: sistema de pensamiento */
+  .sis { background: #efede8; color: #0e0e0e; padding: clamp(96px, 12vw, 180px) 0; }
+  .sis .cap .n { color: #0e0e0e; }
+  .sis .cap h2 { color: #0e0e0e; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 14ch; margin: 0; }
+  .sis-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 110px; border-top: 1px solid #0e0e0e; border-left: 1px solid #0e0e0e; }
+  .sis-cell { border-right: 1px solid #0e0e0e; border-bottom: 1px solid #0e0e0e; padding: clamp(28px, 3vw, 44px); display: flex; flex-direction: column; gap: 22px; }
+  .sis-cell figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #d9d7d0; }
+  .sis-cell img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+  .sis-head { display: flex; gap: 18px; align-items: baseline; }
+  .sis-num { font: 500 14px/1 var(--mono); color: #0e0e0e; }
+  .sis-cell h3 { margin: 0; font: 700 clamp(28px, 2.8vw, 40px)/1.05 var(--grotesk); letter-spacing: -0.02em; }
+  .sis-cell p { margin: 0; font: 400 clamp(17px, 1.4vw, 19px)/1.55 var(--grotesk); color: #3d3b36; max-width: 40ch; }
+  .sis-destacar { margin-top: 0; background: #0e0e0e; color: #efede8; padding: clamp(40px, 5vw, 80px); }
+  .sis-destacar .lbl { font: 500 13px/1 var(--mono); color: #a6ffd6; margin: 0 0 24px; }
+  .sis-destacar p { margin: 0; font: italic 400 clamp(28px, 3.2vw, 46px)/1.14 var(--serif); letter-spacing: -0.01em; max-width: 30ch; }
+  .sis-destacar p strong { font-style: normal; color: #a6ffd6; font-weight: 400; }
+  @media (max-width: 760px) {
+    .sis-grid { grid-template-columns: 1fr; }
+  }
+  /* 06: los principales códices */
+  .cod { background: #a6ffd6; color: #0e0e0e; padding: clamp(96px, 12vw, 180px) 0; overflow: hidden; }
+  .cod .cap .n { color: #0e0e0e; }
+  .cod .cap h2 { color: #0e0e0e; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 13ch; margin: 0; }
+  .cod-row { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: center; margin-top: 140px; }
+  .cod-row.rev { grid-template-columns: 1fr 1.05fr; }
+  .cod-row.rev .cod-fig { order: 2; }
+  .cod-fig { margin: 0; border: 1px solid #0e0e0e; padding: 14px; background: rgba(255,255,255,.35); }
+  .cod-fig img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+  .cod-k { display: block; font: italic 400 clamp(90px, 11vw, 170px)/.8 var(--serif); letter-spacing: -0.04em; color: #0e0e0e; margin: 0 0 22px; }
+  .cod-txt h3 { margin: 0 0 28px; font: 700 clamp(30px, 3.2vw, 46px)/1.04 var(--grotesk); letter-spacing: -0.025em; border-top: 3px solid #0e0e0e; padding-top: 24px; }
+  .cod-txt p { margin: 0 0 16px; font: 400 clamp(18px, 1.5vw, 21px)/1.58 var(--grotesk); max-width: 46ch; }
+  .cod-txt ul { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+  .cod-txt li { font: 500 clamp(16px, 1.3vw, 18px)/1.35 var(--grotesk); padding: 12px 14px; border: 1px solid #0e0e0e; background: #0e0e0e; color: #a6ffd6; }
+  .cod-cierre { margin: 150px 0 0; font: italic 400 clamp(38px, 5.2vw, 84px)/1.06 var(--serif); letter-spacing: -0.015em; max-width: 22ch; }
+  @media (max-width: 860px) {
+    .cod-row, .cod-row.rev { grid-template-columns: 1fr; margin-top: 110px; }
+    .cod-row.rev .cod-fig { order: 0; }
+    .cod-txt ul { grid-template-columns: 1fr; }
+  }
+  /* 07: anatomía (acordeón horizontal) */
+  .ana { background: #efede8; color: #0e0e0e; padding: clamp(96px, 12vw, 180px) 0; }
+  .ana .cap .n { color: #0e0e0e; }
+  .ana .cap h2 { color: #0e0e0e; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 12ch; margin: 0; }
+  .ana-top { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 6vw, 110px); align-items: end; margin-top: 56px; }
+  .ana-stmt { font: italic 400 clamp(38px, 4.8vw, 74px)/1.04 var(--serif); letter-spacing: -0.015em; margin: 0; max-width: 16ch; }
+  .ana-top figure { margin: 0; border: 1px solid #0e0e0e; padding: 12px; background: #efede8; }
+  .ana-top img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+  .ana-intro { margin-top: 80px; max-width: 60ch; }
+  .ana-intro p { margin: 0 0 18px; font: 400 clamp(18px, 1.5vw, 21px)/1.6 var(--grotesk); }
+  .ana-acc { margin-top: 110px; border-top: 3px solid #0e0e0e; }
+  .ana-item { border-bottom: 1px solid #0e0e0e; }
+  .ana-btn {
+    width: 100%; display: grid; grid-template-columns: 90px 1fr 40px; align-items: center; gap: 12px;
+    padding: 36px 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
+    font: 700 clamp(28px, 3.4vw, 52px)/1.05 var(--grotesk); letter-spacing: -0.025em;
+  }
+  .ana-btn:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 6px; }
+  .ana-num { font: 500 15px/1 var(--mono); }
+  .ana-plus { font: 300 44px/1 var(--grotesk); text-align: center; transition: transform .35s ease; }
+  .ana-btn[aria-expanded="true"] .ana-plus { transform: rotate(45deg); }
+  .ana-body { padding: 0 0 64px 90px; max-width: 980px; }
+  .ana-body[hidden] { display: none; }
+  .ana-body p { margin: 0 0 18px; font: 400 clamp(18px, 1.5vw, 20px)/1.62 var(--grotesk); max-width: 62ch; }
+  .ana-body h4 { margin: 44px 0 12px; font: italic 400 clamp(26px, 2.6vw, 36px)/1.1 var(--serif); }
+  .ana-body ul { list-style: none; margin: 8px 0 26px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; max-width: 62ch; }
+  .ana-body li { font: 400 clamp(17px, 1.4vw, 19px)/1.4 var(--grotesk); padding: 12px 0; border-bottom: 1px solid rgba(14,14,14,.25); }
+  .ana-dest { margin-top: 130px; background: #0e0e0e; color: #efede8; padding: clamp(40px, 5vw, 84px); }
+  .ana-dest p { margin: 0; font: italic 400 clamp(28px, 3.2vw, 46px)/1.16 var(--serif); letter-spacing: -0.01em; max-width: 30ch; }
+  .ana-dest strong { font-style: normal; font-weight: 400; color: #a6ffd6; }
+  @media (max-width: 860px) {
+    .ana-top { grid-template-columns: 1fr; }
+    .ana-btn { grid-template-columns: 56px 1fr 30px; }
+    .ana-body { padding-left: 0; }
+    .ana-body ul { grid-template-columns: 1fr; }
+  }
+  /* 08: ingeniería e invenciones (visor) */
+  .ing { background: #ffffff; color: #0e0e0e; padding: clamp(96px, 12vw, 180px) 0; }
+  .ing .cap .n { color: #0e0e0e; }
+  .ing .cap h2 { color: #0e0e0e; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 13ch; margin: 0; }
+  .ing-top { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 110px); margin-top: 56px; align-items: start; }
+  .ing-stmt { font: italic 400 clamp(36px, 4.4vw, 68px)/1.05 var(--serif); letter-spacing: -0.015em; margin: 0; max-width: 16ch; }
+  .ing-intro p { margin: 0 0 16px; font: 400 clamp(18px, 1.5vw, 20px)/1.6 var(--grotesk); }
+  .ing-view { display: grid; grid-template-columns: 250px minmax(0, 1.25fr) minmax(0, 1fr); margin-top: 56px; border-top: 1px solid #0e0e0e; border-bottom: 1px solid #0e0e0e; }
+  .ing-nav { border-right: 1px solid #0e0e0e; display: flex; flex-direction: column; }
+  .ing-nav button { display: flex; gap: 14px; align-items: baseline; width: 100%; text-align: left; padding: 22px 18px 22px 0; background: none; border: 0; border-bottom: 1px solid #d9d7d0; border-left: 3px solid transparent; color: #8d887e; cursor: pointer; font: 500 17px/1.25 var(--grotesk); transition: color .25s, padding .3s; }
+  .ing-nav button .k { font: 500 12px var(--mono); }
+  .ing-nav button:hover { color: #0e0e0e; }
+  .ing-nav button[aria-current="true"] { color: #0e0e0e; border-left-color: #0e0e0e; padding-left: 16px; }
+  .ing-nav button:focus-visible { outline: 2px solid #0e0e0e; outline-offset: -2px; }
+  .ing-stage { position: relative; border-right: 1px solid #0e0e0e; min-height: 620px; background: #ffffff; }
+  .ing-fig { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding: clamp(24px, 3vw, 44px); display: block; opacity: 0; transform: scale(.97); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+  .ing-fig.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .ing-fig img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
+  .ing-txt { padding: 48px clamp(28px, 3.4vw, 56px); }
+  .ing-txt[hidden] { display: none; }
+  .ing-k { display: block; font: 500 13px var(--mono); margin-bottom: 28px; }
+  .ing-txt h3 { margin: 0 0 30px; font: 700 clamp(30px, 3vw, 44px)/1.04 var(--grotesk); letter-spacing: -0.025em; }
+  .ing-txt p { margin: 0 0 16px; font: 400 clamp(17px, 1.4vw, 19px)/1.6 var(--grotesk); max-width: 46ch; }
+  @media (max-width: 900px) {
+    .ing-top { grid-template-columns: 1fr; }
+    .ing-view { grid-template-columns: 1fr; }
+    .ing-nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid #0e0e0e; }
+    .ing-nav button { flex: 0 0 auto; border-bottom: 0; border-left: 0; border-top: 3px solid transparent; padding: 18px 16px 18px 0; margin-right: 18px; }
+    .ing-nav button[aria-current="true"] { border-top-color: #0e0e0e; border-left: 0; padding-left: 0; }
+    .ing-stage { order: -1; border-right: 0; min-height: 380px; border-bottom: 1px solid #0e0e0e; }
+    .ing-nav { order: 1; }
+    .ing-txt { padding: 36px 0; }
+  }
+  /* 09: arte (sala de museo) */
+  .art { background: #a6ffd6; color: #0e0e0e; padding: clamp(96px, 12vw, 180px) 0; overflow: hidden; }
+  .art .cap .n { color: #0e0e0e; }
+  .art .cap h2 { color: #0e0e0e; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 12ch; margin: 0; }
+  .art-stmt { font: italic 400 clamp(34px, 4vw, 62px)/1.06 var(--serif); letter-spacing: -0.015em; max-width: 22ch; margin: 56px 0 0; }
+  .art-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 110px); margin-top: 56px; }
+  .art-intro p { margin: 0; font: 400 clamp(17px, 1.4vw, 19px)/1.6 var(--grotesk); }
+
+  .art-wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 90px 40px; margin-top: 120px; align-items: start; }
+  .art-frame { margin: 0; }
+  .art-frame .art-canvas {
+    background: #f4f2ec; padding: clamp(14px, 1.6vw, 22px);
+    border: 1px solid #0e0e0e;
+    box-shadow: 0 2px 3px rgba(0,0,0,.25), 0 40px 60px -28px rgba(0,0,0,.55);
+  }
+  .art-frame .art-canvas::before { content: ""; display: block; position: relative; }
+  .art-frame img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.06); outline: 1px solid rgba(14,14,14,.6); outline-offset: 6px; }
+  .art-cap { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; margin-top: 26px; }
+  .art-cap span { font: 700 clamp(18px, 1.6vw, 22px)/1.2 var(--grotesk); letter-spacing: -0.01em; }
+  .art-cap em { font: 500 13px/1.2 var(--mono); font-style: normal; white-space: nowrap; }
+  .art-w1 { grid-column: 1 / 6; grid-row: 1; }
+  .art-w2 { grid-column: 7 / 13; grid-row: 1; margin-top: 160px; }
+  .art-w3 { grid-column: 2 / 6; grid-row: 2; }
+  .art-w4 { grid-column: 7 / 10; grid-row: 2; margin-top: 60px; }
+  .art-w5 { grid-column: 10 / 13; grid-row: 2; margin-top: 200px; }
+
+  .art-ficha { margin-top: 170px; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 5vw, 96px); align-items: start; border-top: 3px solid #0e0e0e; padding-top: 36px; }
+  .art-ficha .art-num { display: block; font: italic 400 clamp(90px, 10vw, 150px)/.8 var(--serif); letter-spacing: -0.04em; }
+  .art-ficha h3 { margin: 26px 0 0; font: 700 clamp(28px, 2.8vw, 40px)/1.08 var(--grotesk); letter-spacing: -0.025em; }
+  .art-ficha p { margin: 0 0 18px; font: 400 clamp(17px, 1.4vw, 19px)/1.62 var(--grotesk); max-width: 56ch; }
+  .art-ficha ul { list-style: none; margin: 8px 0 24px; padding: 0; max-width: 56ch; }
+  .art-ficha li { font: 400 clamp(17px, 1.4vw, 19px)/1.4 var(--grotesk); padding: 12px 0; border-bottom: 1px solid rgba(14,14,14,.3); }
+  .art-sfumato { margin: 26px 0 0; padding: 26px 30px; border: 1px solid #0e0e0e; border-radius: 240px 14px 220px 14px / 14px 220px 14px 240px; max-width: 56ch; }
+  .art-sfumato p { margin: 0; font: italic 400 clamp(22px, 2vw, 28px)/1.3 var(--serif); }
+
+  .art-cambio { margin-top: 170px; background: #0e0e0e; color: #efede8; padding: clamp(44px, 5vw, 84px); }
+  .art-cambio h3 { margin: 0 0 56px; font: italic 400 clamp(40px, 5vw, 76px)/1 var(--serif); letter-spacing: -0.015em; color: #efede8; }
+  .art-cambio ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(239,237,232,.35); }
+  .art-cambio li { padding: 26px 22px 0 0; font: 400 clamp(16px, 1.3vw, 18px)/1.45 var(--grotesk); }
+  .art-cambio li b { display: block; font: 500 clamp(40px, 4vw, 56px)/1 var(--serif); font-style: italic; color: #a6ffd6; font-weight: 400; margin-bottom: 18px; }
+
+  @media (max-width: 900px) {
+    .art-intro { grid-template-columns: 1fr; }
+    .art-wall { grid-template-columns: 1fr; gap: 80px; }
+    .art-wall > * { grid-column: auto !important; grid-row: auto !important; margin-top: 0 !important; }
+    .art-ficha { grid-template-columns: 1fr; margin-top: 110px; }
+    .art-cambio ol { grid-template-columns: 1fr; }
+    .art-cambio li b { margin-bottom: 8px; }
+  }
+  .art-open { display: block; width: 100%; background: none; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+  .art-open .art-canvas { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .art-open:hover .art-canvas { transform: translateY(-6px); }
+  .art-open:hover .art-cap span { text-decoration: underline; text-underline-offset: 5px; }
+  .art-open:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 10px; }
+  .art-veil { position: fixed; inset: 0; background: rgba(14,14,14,.45); opacity: 0; pointer-events: none; transition: opacity .4s ease; z-index: 90; }
+  .art-veil.is-on { opacity: 1; pointer-events: auto; }
+  .art-modal { position: fixed; top: 0; right: 0; height: 100vh; width: min(640px, 100vw); background: #efede8; color: #0e0e0e; transform: translateX(100%); transition: transform .55s cubic-bezier(.2,.7,.2,1); z-index: 95; overflow-y: auto; box-shadow: -30px 0 60px -30px rgba(0,0,0,.5); }
+  .art-modal.is-on { transform: none; }
+  .art-m-close { position: sticky; top: 16px; float: right; margin: 16px 16px 0 0; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #0e0e0e; color: #efede8; font: 300 30px/1 var(--grotesk); cursor: pointer; z-index: 2; }
+  .art-m-close:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 3px; }
+  .art-m-body { padding: clamp(28px, 4vw, 56px); clear: both; }
+  .art-modal .art-ficha { margin-top: 0; grid-template-columns: 1fr; gap: 28px; border-top: 0; padding-top: 0; }
+  .art-modal .art-ficha .art-num { font-size: clamp(100px, 13vw, 170px); }
+  .art-modal .art-ficha p { max-width: 60ch; }
+  .art-m-item[hidden] { display: none; }
+  /* 10: la filosofía de Leonardo (mosaico negro) */
+  .fil { background: #0e0e0e; color: #efede8; padding: clamp(96px, 12vw, 180px) 0; overflow: hidden; }
+  .fil .cap .n { color: #a6ffd6; }
+  .fil .cap h2 { color: #efede8; font-size: clamp(46px, 7vw, 112px); line-height: .92; letter-spacing: -0.035em; max-width: 13ch; margin: 0; }
+  .fil-stmt { font: italic 400 clamp(34px, 4vw, 62px)/1.06 var(--serif); letter-spacing: -0.015em; color: #a6ffd6; max-width: 24ch; margin: 56px 0 0; }
+  .fil-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 110px); margin-top: 56px; }
+  .fil-intro p { margin: 0; font: 400 clamp(17px, 1.4vw, 19px)/1.6 var(--grotesk); color: #d4d1ca; }
+  .fil-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 110px; border-top: 1px solid rgba(239,237,232,.25); border-left: 1px solid rgba(239,237,232,.25); }
+  .fil-card { padding: clamp(32px, 3.4vw, 52px); border-right: 1px solid rgba(239,237,232,.25); border-bottom: 1px solid rgba(239,237,232,.25); transition: background-color .4s ease; }
+  .fil-card:hover { background-color: rgba(166,255,214,.05); }
+  .fil-card .fil-k { display: block; font: italic 400 clamp(80px, 8.5vw, 130px)/.8 var(--serif); letter-spacing: -0.04em; color: #a6ffd6; }
+  .fil-card h3 { margin: 30px 0 22px; font: 700 clamp(26px, 2.6vw, 38px)/1.08 var(--grotesk); letter-spacing: -0.025em; }
+  .fil-card p { margin: 0 0 14px; font: 400 clamp(17px, 1.4vw, 19px)/1.6 var(--grotesk); color: #d4d1ca; max-width: 50ch; }
+  .fil-c1 { grid-column: 1 / 8; }
+  .fil-c1 h3 { font-size: clamp(34px, 3.8vw, 56px); }
+  .fil-c2 { grid-column: 8 / 13; }
+  .fil-c3 { grid-column: 1 / 6; }
+  .fil-c4 { grid-column: 6 / 13; }
+  .fil-c5 { grid-column: 1 / 13; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 5vw, 96px); align-items: start; }
+  .fil-c5 .fil-head h3 { margin-top: 0; }
+  .fil-c5 p { color: #efede8; font: italic 400 clamp(24px, 2.4vw, 36px)/1.22 var(--serif); letter-spacing: -0.01em; max-width: 34ch; }
+  @media (max-width: 900px) {
+    .fil-intro { grid-template-columns: 1fr; }
+    .fil-card { grid-column: 1 / -1 !important; }
+    .fil-c5 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="volver-inicio" href="index.html" aria-label="Astreon, volver al inicio"><svg class="isotipo" viewBox="0 0 300 260" aria-hidden="true" focusable="false"><path fill-rule="evenodd" fill="currentColor" d="M150 40 C110 20 60 40 58 90 C30 100 28 150 60 165 C58 200 100 228 140 220 L150 232 L160 220 C200 228 242 200 240 165 C272 150 270 100 242 90 C240 40 190 20 150 40 Z M150.0 64.0 L165.3 105.0 L209.0 106.8 L174.7 134.0 L186.4 176.2 L150.0 152.0 L113.6 176.2 L125.3 134.0 L91.0 106.8 L134.7 105.0 Z"/></svg>Astreon</a>
+<button class='menu-btn' id='menuBtn' aria-label='Abrir menú' aria-expanded='false' aria-controls='menu'><span></span><span></span></button>
+<nav class='menu' id='menu' aria-label='Perfiles de mentores' aria-hidden='true'><div class='menu-in'><p class='mono'>Cerebro · 19 mentores</p><ul class='menu-lista'><li><a class='ml hecho' href='epicteto.html'><span class='mn'>01</span><span class='mnom'>Epicteto</span></a></li><li><a class='ml hecho' href='marco-aurelio.html'><span class='mn'>02</span><span class='mnom'>Marco Aurelio</span></a></li><li><a class='ml hecho actual' href='leonardo-da-vinci.html' aria-current='page'><span class='mn'>03</span><span class='mnom'>Leonardo da Vinci</span></a></li><li><a class='ml hecho' href='montessori.html'><span class='mn'>04</span><span class='mnom'>María Montessori</span></a></li><li><a class='ml hecho' href='albert-einstein.html'><span class='mn'>05</span><span class='mnom'>Albert Einstein</span></a></li><li><a class='ml hecho' href='maslow.html'><span class='mn'>06</span><span class='mnom'>Abraham Maslow</span></a></li><li><a class='ml hecho' href='munger.html'><span class='mn'>07</span><span class='mnom'>Charlie Munger</span></a></li><li><a class='ml hecho' href='thich-nhat-hanh.html'><span class='mn'>08</span><span class='mnom'>Thich Nhat Hanh</span></a></li><li><a class='ml hecho' href='buffett.html'><span class='mn'>09</span><span class='mnom'>Warren Buffett</span></a></li><li><a class='ml hecho' href='rohn.html'><span class='mn'>10</span><span class='mnom'>Jim Rohn</span></a></li><li><a class='ml hecho' href='katie.html'><span class='mn'>11</span><span class='mnom'>Byron Katie</span></a></li><li><a class='ml hecho' href='tracy.html'><span class='mn'>12</span><span class='mnom'>Brian Tracy</span></a></li><li><a class='ml hecho' href='steve-jobs.html'><span class='mn'>13</span><span class='mnom'>Steve Jobs</span></a></li><li><a class='ml hecho' href='robbins.html'><span class='mn'>14</span><span class='mnom'>Tony Robbins</span></a></li><li><a class='ml hecho' href='dispenza.html'><span class='mn'>15</span><span class='mnom'>Joe Dispenza</span></a></li><li><a class='ml hecho' href='brown.html'><span class='mn'>16</span><span class='mnom'>Brené Brown</span></a></li><li><a class='ml hecho' href='elizabeth-gilbert.html'><span class='mn'>17</span><span class='mnom'>Elizabeth Gilbert</span></a></li><li><a class='ml hecho' href='sinek.html'><span class='mn'>18</span><span class='mnom'>Simon Sinek</span></a></li><li><a class='ml hecho' href='ries.html'><span class='mn'>19</span><span class='mnom'>Eric Ries</span></a></li></ul></div></nav>
+<header class="cover">
+  <canvas class="retrato-puntos" data-src="img/leonardo-da-vinci-recorte.png" aria-hidden="true"></canvas>
+  <h1><span class="persona" tabindex="0" aria-describedby="retrato-desc">Leonardo<br>da Vinci
+    <figure class="retrato" id="retrato-desc">
+      <img src="img/leonardo-da-vinci.png" alt="Retrato de Leonardo da Vinci.">
+    </figure>
+  </span></h1>
+  <div class="cover-bottom">
+    <p class="mono">Nacimiento: 15 de abril de 1452, Anchiano, cerca de Vinci, Toscana, Italia · Muerte: [pendiente: Favio]</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">01</div>
+      <div>
+        <h2>Origen</h2>
+        <p>Representa una de las expresiones más extraordinarias de la curiosidad humana.</p>
+        <p>Fue pintor, dibujante, ingeniero, anatomista, arquitecto, músico, escenógrafo, investigador de la naturaleza e inventor. Pero enumerar sus disciplinas no alcanza para explicar su singularidad.</p>
+        <p>Lo verdaderamente excepcional fue su manera de conectar conocimientos que habitualmente permanecían separados: observaba el vuelo de los pájaros para comprender la mecánica, estudiaba la anatomía para representar mejor el cuerpo humano, investigaba el agua para diseñar máquinas y analizaba la geometría para comprender las proporciones de la naturaleza.</p>
+        <p>Leonardo no concebía el conocimiento como una colección de materias independientes. Buscaba comprender cómo funcionaba el mundo y encontraba relaciones entre sus diferentes manifestaciones.</p>
+        <p>Creció en un entorno donde podía observar paisajes, animales, plantas, formaciones geológicas, agua y fenómenos naturales. La observación directa se convertiría en una de las características más importantes de su pensamiento.</p>
+        <p>Desde joven manifestó una notable capacidad para el dibujo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <p>«La sabiduría es hija de la experiencia»</p>
+  <button class="enlace" type="button" data-abre="pnMente" aria-controls="pnMente" aria-expanded="false" style="margin-top:48px">La mente de Leonardo <span class="flecha" aria-hidden="true">↗</span></button>
+</section>
+
+<section class="ctx">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">02</div>
+      <div><h2>Contexto intelectual</h2></div>
+    </div>
+    <p class="ctx-lead">Leonardo no concebía el conocimiento como una colección de materias independientes. Buscaba comprender cómo funcionaba el mundo y encontraba relaciones entre sus diferentes manifestaciones.</p>
+    <div class="ctx-list">
+    <div class="ctx-item">
+      <button class="ctx-btn" type="button" aria-expanded="false" aria-controls="cx1"><span class="ctx-n">01</span><span class="ctx-t">Formación con Andrea del Verrocchio (aproximadamente 1466–1476)</span><span class="ctx-m" aria-hidden="true"></span></button>
+      <div class="ctx-body" id="cx1" hidden>
+        <p>Alrededor de los 14 años ingresó como aprendiz en el taller de Andrea del Verrocchio en Florencia.</p><p>Estos talleres eran espacios de formación multidisciplinaria. No se limitaban a enseñar pintura: también trabajaban escultura, dibujo, metalurgia, perspectiva, arquitectura, mecánica y técnicas artesanales.</p><p>Leonardo aprendió:</p><ul><li>Dibujo y composición.</li><li>Preparación de pigmentos y materiales.</li><li>Perspectiva y geometría.</li><li>Escultura y modelado.</li><li>Fundición y trabajo con metales.</li><li>Técnicas de representación y observación.</li></ul><p>La formación en el taller fue decisiva porque lo puso en contacto con un principio que acompañaría toda su trayectoria: el arte no estaba separado del conocimiento técnico.</p><p>Una obra podía requerir conocimientos de óptica, matemáticas, anatomía, química de pigmentos y mecánica.</p>
+      </div>
+    </div>
+    <div class="ctx-item">
+      <button class="ctx-btn" type="button" aria-expanded="false" aria-controls="cx2"><span class="ctx-n">02</span><span class="ctx-t">Florencia: el nacimiento de un creador independiente</span><span class="ctx-m" aria-hidden="true"></span></button>
+      <div class="ctx-body" id="cx2" hidden>
+        <p>En 1472 aparece registrado en el gremio de pintores de Florencia.</p><p>Durante esos años desarrolló sus primeras obras y comenzó a trabajar de manera independiente.</p><p>Una de las primeras pinturas atribuidas a su participación es el Bautismo de Cristo, realizado en el taller de Verrocchio. La tradición cuenta que Leonardo pintó uno de los ángeles, aunque las atribuciones y detalles técnicos de las intervenciones deben analizarse con cautela.</p><p>En 1481 recibió el encargo de realizar La adoración de los Magos, obra que dejó inconclusa.</p><p>Este patrón se repetiría durante su carrera: Leonardo podía dedicar años a estudiar, experimentar y perfeccionar una obra, pero no siempre la terminaba.</p>
+      </div>
+    </div>
+    <div class="ctx-item">
+      <button class="ctx-btn" type="button" aria-expanded="false" aria-controls="cx3"><span class="ctx-n">03</span><span class="ctx-t">Milán: el artista que también se ofrecía como ingeniero (1482–1499)</span><span class="ctx-m" aria-hidden="true"></span></button>
+      <div class="ctx-body" id="cx3" hidden>
+        <p>Alrededor de 1482 se trasladó a Milán, donde trabajó bajo el patrocinio de Ludovico Sforza, conocido como Il Moro.</p><p>Un dato revelador es la carta que Leonardo dirigió a Sforza para ofrecer sus servicios.</p><p>En ella presentó sus capacidades como ingeniero militar y civil, describiendo puentes, máquinas de asedio, fortificaciones y soluciones técnicas. También mencionó que podía trabajar en escultura y pintura.</p><p>Esto revela algo importante sobre su identidad: no se presentaba únicamente como artista. Quería ser reconocido como alguien capaz de diseñar y resolver problemas en múltiples campos.</p>
+        <p>Durante su período milanés produjo algunas de sus obras más importantes:</p><ul><li>La última cena.</li><li>La Virgen de las Rocas.</li><li>Estudios anatómicos.</li><li>Investigaciones hidráulicas.</li><li>Diseños de máquinas.</li><li>Proyectos arquitectónicos y urbanísticos.</li></ul>
+      </div>
+    </div>
+    <div class="ctx-item">
+      <button class="ctx-btn" type="button" aria-expanded="false" aria-controls="cx4"><span class="ctx-n">04</span><span class="ctx-t">Últimos años: Roma, Francia y el final de su vida (1499–1519)</span><span class="ctx-m" aria-hidden="true"></span></button>
+      <div class="ctx-body" id="cx4" hidden>
+        <p>Después de la caída del gobierno de los Sforza en 1499, Leonardo pasó por distintas ciudades y cortes italianas.</p><p>Trabajó durante un período para Cesare Borgia, realizó investigaciones y cartografía, y mantuvo una relación profesional con figuras como Niccolò Machiavelli.</p><p>En 1513 se trasladó a Roma, donde trabajó bajo el contexto de la corte papal, aunque no alcanzó el protagonismo que habían conseguido otros artistas de su generación.</p><p>En 1516 aceptó la invitación del rey Francisco I de Francia y se instaló en el castillo de Clos Lucé, cerca de Amboise.</p><p>Allí pasó sus últimos años, con el título honorífico de primer pintor, arquitecto e ingeniero del rey.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="trama-sec">
+  <p class="trama-frase">La realidad es una fuente inagotable de conocimiento para quien aprende a observarla.</p>
+</section>
+
+<section class="dib">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">03</div>
+      <div><h2>El dibujo como pensamiento</h2></div>
+    </div>
+
+    <p class="dib-stmt">Leonardo dibujaba para pensar.</p>
+
+    <div class="dib-lead">
+      <p>Esta es una de las ideas más interesantes para comprenderlo.</p>
+      <p>Sus cuadernos muestran cómo una idea se desarrollaba visualmente: un dibujo inicial, una anotación, una corrección, una comparación con otro fenómeno y una nueva hipótesis.</p>
+    </div>
+
+    <div class="dib-coll">
+      <figure class="dib-a"><img src="img/leonardo-proporciones-a.png" alt="Estudio de las proporciones del cuerpo humano de Leonardo da Vinci, con notas." loading="lazy"></figure>
+      <figure class="dib-b"><img src="img/leonardo-proporciones-b.png" alt="Estudios anatómicos de pies, brazo y cuello de Leonardo da Vinci." loading="lazy"></figure>
+    </div>
+
+    <div class="dib-tabla">
+      <h3>El dibujo le permitía:</h3>
+      <ul class="dib-list">
+        <li>Hacer visible algo que era difícil de explicar con palabras.</li>
+        <li>Separar las partes de un sistema.</li>
+        <li>Comparar proporciones y estructuras.</li>
+        <li>Representar movimientos.</li>
+        <li>Explorar variaciones.</li>
+        <li>Comunicar ideas complejas.</li>
+        <li>Detectar errores en sus propias interpretaciones.</li>
+      </ul>
+    </div>
+
+    <p class="dib-cierre">Podríamos decir que utilizaba el dibujo como una interfaz entre la imaginación y la realidad.</p>
+
+    <div class="dib-nota">
+      <p>Quien dibuja, mira dos veces. Cada trazo es una hipótesis que el papel todavía no ha desmentido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cuad">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">04</div>
+      <div><h2>Los cuadernos de Leonardo</h2></div>
+    </div>
+
+    <p class="cuad-stmt">una de las ventanas más extraordinarias a una mente humana</p>
+
+    <figure class="cuad-hoja">
+      <img src="img/leonardo-cuadernos-hoja.png" alt="Página doble de los cuadernos de Leonardo con máquinas, ruedas, dibujos a tinta y notas en escritura especular." loading="lazy">
+    </figure>
+
+    <div class="cuad-cols">
+      <div class="cuad-texto">
+        <p>Los cuadernos son probablemente el legado más revelador para comprender cómo pensaba Leonardo.</p>
+        <p>No dejó un tratado sistemático que reuniera todas sus investigaciones. En cambio, dejó una enorme cantidad de hojas con dibujos, cálculos, observaciones, listas, preguntas, proyectos y reflexiones.</p>
+        <p>Se estima que sobreviven alrededor de 7.000 páginas de sus notas y dibujos, aunque las cifras varían según cómo se contabilicen las hojas y fragmentos conservados.</p>
+        <p>El Metropolitan Museum destaca que sobreviven miles de dibujos, mientras que la Royal Collection conserva alrededor de 550 hojas.</p>
+      </div>
+
+      <aside class="cuad-dest">
+        <h3>¿Cómo escribía?</h3>
+        <p>Leonardo escribía habitualmente de derecha a izquierda, en una escritura especular o invertida.</p>
+        <p>Esto significa que sus anotaciones se leen con mayor facilidad frente a un espejo.</p>
+        <h4>¿Por qué lo hacía?</h4>
+        <p>Existen distintas hipótesis. Una explicación plausible es que, siendo zurdo, le resultara más cómodo escribir de esa manera y evitar arrastrar la mano sobre la tinta fresca.</p>
+        <p>También se ha especulado con que buscara mantener sus notas privadas, pero no existe evidencia concluyente de que ese fuera el motivo principal.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sis">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">05</div>
+      <div><h2>El sistema de pensamiento de Leonardo</h2></div>
+    </div>
+
+    <div class="sis-grid">
+      <article class="sis-cell">
+        <figure><img src="img/leonardo-sistema-anatomia.png" alt="Estudio de los músculos del brazo de Leonardo da Vinci, visto desde varios ángulos." loading="lazy"></figure>
+        <div class="sis-head"><span class="sis-num">1</span><h3>Anatomía</h3></div>
+        <p>Comprender la estructura y el movimiento del cuerpo.</p>
+      </article>
+
+      <article class="sis-cell">
+        <figure><img src="img/leonardo-sistema-naturaleza.png" alt="Estudio de un ala de paloma con anotaciones de Leonardo da Vinci." loading="lazy"></figure>
+        <div class="sis-head"><span class="sis-num">2</span><h3>Naturaleza</h3></div>
+        <p>Observar patrones, formas y mecanismos.</p>
+      </article>
+
+      <article class="sis-cell">
+        <figure><img src="img/leonardo-sistema-ingenieria.png" alt="Dibujo de un mecanismo con engranajes y ruedas dentadas de Leonardo da Vinci." loading="lazy"></figure>
+        <div class="sis-head"><span class="sis-num">3</span><h3>Ingeniería</h3></div>
+        <p>Transformar principios en dispositivos y soluciones.</p>
+      </article>
+
+      <article class="sis-cell">
+        <figure><img src="img/leonardo-sistema-matematicas.png" alt="Estudio de perspectiva con líneas de fuga y arquitectura de Leonardo da Vinci." loading="lazy"></figure>
+        <div class="sis-head"><span class="sis-num">4</span><h3>Matemáticas</h3></div>
+        <p>Estudiar proporciones, relaciones y estructuras.</p>
+      </article>
+    </div>
+
+    <div class="sis-destacar">
+      <p class="lbl">Destacar</p>
+      <p><strong>La conexión:</strong> observar un fenómeno, identificar sus principios, representarlo, relacionarlo con otros fenómenos y explorar qué aplicaciones puede tener.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trama-sec">
+  <p class="trama-frase">Su gran habilidad consistía en utilizar una observación como puerta de entrada hacia otra investigación.</p>
+</section>
+
+<section class="cod">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">06</div>
+      <div><h2>Los principales códices</h2></div>
+    </div>
+
+    <article class="cod-row">
+      <figure class="cod-fig"><img src="img/leonardo-cuadernos-hoja.png" alt="Página doble de cuadernos de Leonardo con máquinas y notas." loading="lazy"></figure>
+      <div class="cod-txt">
+        <span class="cod-k">1</span>
+        <h3>Codex Atlanticus</h3>
+        <p>Es la mayor colección de dibujos y escritos de Leonardo, conservada en la Biblioteca Ambrosiana de Milán.</p>
+        <p>Incluye proyectos de máquinas, estudios geométricos, armas, arquitectura, hidráulica y experimentos.</p>
+        <p>Su nombre no significa que trate sobre el océano Atlántico: deriva del formato de papel utilizado en su encuadernación histórica.</p>
+      </div>
+    </article>
+
+    <article class="cod-row rev">
+      <figure class="cod-fig"><img src="img/leonardo-sistema-anatomia.png" alt="Estudio de músculos del brazo de Leonardo da Vinci." loading="lazy"></figure>
+      <div class="cod-txt">
+        <span class="cod-k">2</span>
+        <h3>Codex Leicester</h3>
+        <p>Es especialmente interesante porque muestra cómo Leonardo investigaba la naturaleza. Contiene reflexiones sobre:</p>
+        <ul>
+          <li>El movimiento y comportamiento del agua.</li>
+          <li>La erosión.</li>
+          <li>La formación de fósiles.</li>
+          <li>La geología.</li>
+          <li>La luz y los fenómenos astronómicos.</li>
+        </ul>
+        <p>Es un ejemplo de cómo una pregunta sobre un fenómeno podía llevarlo a explorar campos muy diferentes.</p>
+      </div>
+    </article>
+
+    <article class="cod-row">
+      <figure class="cod-fig"><img src="img/leonardo-sistema-naturaleza.png" alt="Estudio de un ala de paloma con anotaciones de Leonardo da Vinci." loading="lazy"></figure>
+      <div class="cod-txt">
+        <span class="cod-k">3</span>
+        <h3>Codex on the Flight of Birds</h3>
+        <p>Este cuaderno, elaborado principalmente en 1505 y 1506, está dedicado a estudiar el vuelo de las aves y las posibilidades de construir máquinas voladoras.</p>
+        <p>Analiza las alas, la resistencia del aire, el equilibrio y los movimientos necesarios para volar.</p>
+        <p>Es uno de los mejores ejemplos de su intento de comprender un mecanismo natural antes de intentar reproducirlo artificialmente.</p>
+      </div>
+    </article>
+
+    <p class="cod-cierre">Los códices permiten estudiar no solamente qué pensaba Leonardo, sino cómo evolucionaban sus ideas a lo largo del tiempo.</p>
+  </div>
+</section>
+
+<section class="ana">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">07</div>
+      <div><h2>Anatomía</h2></div>
+    </div>
+
+    <div class="ana-top">
+      <p class="ana-stmt">Leonardo quiso comprender la vida desde su interior</p>
+      <figure><img src="img/leonardo-sistema-anatomia.png" alt="Estudio de músculos del brazo de Leonardo da Vinci, visto desde varios ángulos." loading="lazy"></figure>
+    </div>
+
+    <div class="ana-intro">
+      <p>Uno de los aspectos más extraordinarios de Leonardo fue su investigación del cuerpo humano.</p>
+      <p>Su interés comenzó vinculado al arte: necesitaba comprender la anatomía para representar correctamente el cuerpo, los movimientos, las proporciones y las expresiones.</p>
+      <p>Pero progresivamente la anatomía se convirtió en un campo de investigación independiente.</p>
+      <p>Leonardo quería entender cómo funcionaba el organismo.</p>
+    </div>
+
+    <div class="ana-acc">
+
+      <div class="ana-item">
+        <button class="ana-btn" type="button" aria-expanded="true" aria-controls="an1">
+          <span class="ana-num">1</span><span>La disección como método de conocimiento</span><span class="ana-plus">+</span>
+        </button>
+        <div class="ana-body" id="an1">
+          <p>A lo largo de su vida realizó disecciones de cadáveres humanos y animales. En 1517 comentó a un visitante que había diseccionado más de treinta cuerpos humanos, según el registro histórico recogido en el estudio de sus investigaciones anatómicas.</p>
+          <p>No se limitaba a dibujar lo que veía exteriormente. Examinaba las diferentes capas del organismo:</p>
+          <ul>
+            <li>Piel.</li>
+            <li>Músculos.</li>
+            <li>Tendones.</li>
+            <li>Huesos.</li>
+            <li>Articulaciones.</li>
+            <li>Órganos internos.</li>
+            <li>Sistema cardiovascular.</li>
+            <li>Cerebro y estructuras nerviosas.</li>
+          </ul>
+          <p>Sus dibujos muestran distintas perspectivas del mismo objeto anatómico: vistas externas, cortes transversales, secciones y representaciones tridimensionales.</p>
+          <p>Esta metodología permitía comprender la estructura desde múltiples ángulos.</p>
+        </div>
+      </div>
+
+      <div class="ana-item">
+        <button class="ana-btn" type="button" aria-expanded="false" aria-controls="an2">
+          <span class="ana-num">2</span><span>Sus principales investigaciones anatómicas</span><span class="ana-plus">+</span>
+        </button>
+        <div class="ana-body" id="an2" hidden>
+          <h4>El sistema muscular y el movimiento</h4>
+          <p>Estudió cómo los músculos y tendones producen movimiento, cómo se conectan con los huesos y cómo varía su funcionamiento según la posición del cuerpo.</p>
+          <h4>El corazón y la circulación</h4>
+          <p>Realizó estudios detallados de las cavidades, válvulas y estructuras cardíacas. Investigó el movimiento de la sangre y las propiedades mecánicas de las válvulas.</p>
+          <p>Algunas de sus observaciones sobre el funcionamiento de las válvulas aórticas fueron especialmente notables y fueron comprendidas mejor muchos siglos después.</p>
+          <h4>El cerebro y el cráneo</h4>
+          <p>Estudió la estructura del cráneo y las cavidades internas. También investigó la relación entre los sentidos, el cerebro y la percepción.</p>
+          <h4>El desarrollo embrionario</h4>
+          <p>Sus dibujos de fetos humanos dentro del útero son de los documentos anatómicos más impresionantes del Renacimiento.</p>
+          <h4>La anatomía comparada</h4>
+          <p>Comparaba estructuras humanas y animales para identificar semejanzas y diferencias funcionales.</p>
+        </div>
+      </div>
+
+      <div class="ana-item">
+        <button class="ana-btn" type="button" aria-expanded="false" aria-controls="an3">
+          <span class="ana-num">3</span><span>¿Qué descubrió realmente?</span><span class="ana-plus">+</span>
+        </button>
+        <div class="ana-body" id="an3" hidden>
+          <p>Es importante distinguir sus observaciones acertadas de sus errores.</p>
+          <p>Leonardo produjo representaciones anatómicas extraordinariamente precisas, algunas de las cuales anticiparon conocimientos que serían desarrollados posteriormente.</p>
+          <p>Sin embargo, también sostuvo explicaciones incorrectas sobre determinados órganos y procesos fisiológicos.</p>
+          <p>No fue el fundador de la anatomía moderna: sus investigaciones no se publicaron de manera sistemática durante su vida y, por tanto, su influencia directa en el desarrollo de la medicina renacentista fue limitada.</p>
+          <p>Si sus investigaciones se hubieran publicado y difundido, probablemente habrían tenido una repercusión científica mucho mayor.</p>
+          <p>El estudio de la Royal Collection y el Metropolitan Museum permiten apreciar la extraordinaria calidad de estos trabajos.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ana-dest">
+      <p><strong>La enseñanza más profunda:</strong> Leonardo no estudiaba el cuerpo humano como una figura estática. Quería comprenderlo como un sistema dinámico, en el que estructura, fuerza, movimiento y función están relacionados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ing">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">08</div>
+      <div><h2>Ingeniería e invenciones</h2></div>
+    </div>
+
+    <div class="ing-top">
+      <p class="ing-stmt">Cuando la imaginación intentó anticipar el futuro</p>
+      <div class="ing-intro">
+        <p>Leonardo diseñó una enorme variedad de dispositivos mecánicos. Muchos de ellos parecen anticipar tecnologías que se desarrollarían siglos después.</p>
+        <p>Pero debemos evitar una exageración habitual: no inventó ni construyó todos los artefactos que aparecen en sus cuadernos.</p>
+        <p>En muchos casos fueron propuestas conceptuales, estudios mecánicos o diseños que nunca llegaron a materializarse.</p>
+      </div>
+    </div>
+
+    <div class="ing-view">
+      <nav class="ing-nav" aria-label="Invenciones">
+<button type="button" data-i="1" aria-current="true"><span class="k">01</span><span>La máquina voladora</span></button>
+<button type="button" data-i="2" aria-current="false"><span class="k">02</span><span>El tornillo aéreo</span></button>
+<button type="button" data-i="3" aria-current="false"><span class="k">03</span><span>El vehículo blindado</span></button>
+<button type="button" data-i="4" aria-current="false"><span class="k">04</span><span>El paracaídas</span></button>
+<button type="button" data-i="5" aria-current="false"><span class="k">05</span><span>El puente autoportante</span></button>
+<button type="button" data-i="6" aria-current="false"><span class="k">06</span><span>Máquinas hidráulicas</span></button>
+<button type="button" data-i="7" aria-current="false"><span class="k">07</span><span>La máquina autoimpulsada</span></button>
+      </nav>
+      <div class="ing-stage">
+<figure class="ing-fig is-on" data-i="1"><img src="img/leonardo-ing-1.png" alt="Diseño de una máquina voladora de alas batientes de Leonardo da Vinci." loading="lazy"></figure>
+<figure class="ing-fig" data-i="2"><img src="img/leonardo-ing-2.png" alt="Diseño de un tornillo aéreo de Leonardo da Vinci, con estructura helicoidal." loading="lazy"></figure>
+<figure class="ing-fig" data-i="3"><img src="img/leonardo-ing-3.png" alt="Dibujo de un vehículo blindado de Leonardo da Vinci, con cubierta protectora." loading="lazy"></figure>
+<figure class="ing-fig" data-i="4"><img src="img/leonardo-ing-4.png" alt="Dibujo de un aparato de descenso piramidal con tela, de Leonardo da Vinci." loading="lazy"></figure>
+<figure class="ing-fig" data-i="5"><img src="img/leonardo-ing-5.png" alt="Estudio de un puente de piezas de madera entrelazadas de Leonardo da Vinci." loading="lazy"></figure>
+<figure class="ing-fig" data-i="6"><img src="img/leonardo-ing-6.png" alt="Estudio de máquinas hidráulicas de Leonardo da Vinci, con tornillos y ruedas." loading="lazy"></figure>
+<figure class="ing-fig" data-i="7"><img src="img/leonardo-ing-7.png" alt="Dibujo de un vehículo autopropulsado de Leonardo da Vinci, con mecanismos de transmisión." loading="lazy"></figure>
+      </div>
+      <div class="ing-panel">
+<div class="ing-txt" data-i="1"><span class="ing-k">01</span><h3>La máquina voladora</h3><p>Leonardo soñaba con volar.</p><p>Estudió las aves durante años e intentó comprender cómo generaban sustentación y controlaban sus movimientos.</p><p>Diseñó máquinas de alas batientes, conocidas como ornitópteros, que buscaban reproducir el movimiento de las alas de los pájaros.</p><p>También estudió mecanismos alternativos de sustentación.</p><p>Sus diseños no llegaron a producir un vuelo humano funcional. Las limitaciones de materiales, potencia muscular y aerodinámica hacían inviables muchas de sus propuestas.</p><p>Sin embargo, sus estudios muestran una aproximación interesante: antes de intentar construir una máquina, investigaba profundamente el fenómeno natural que quería reproducir.</p></div>
+<div class="ing-txt" data-i="2" hidden><span class="ing-k">02</span><h3>El tornillo aéreo</h3><p>Es uno de sus diseños más famosos.</p><p>Consistía en una estructura helicoidal que, según su hipótesis, podría elevarse al girar rápidamente y desplazar el aire.</p><p>Se lo suele llamar «helicóptero de Leonardo», pero esta denominación puede resultar engañosa.</p><p>No era un helicóptero funcional en el sentido moderno y no hay evidencia de que se construyera durante su vida.</p><p>Su importancia está en que intentó explorar una solución mecánica para un problema que lo fascinaba: cómo elevar un objeto mediante el movimiento del aire.</p></div>
+<div class="ing-txt" data-i="3" hidden><span class="ing-k">03</span><h3>El vehículo blindado</h3><p>Diseñó un vehículo blindado con una estructura protectora y mecanismos de movimiento accionados desde el interior.</p><p>Se lo suele presentar como el precursor del tanque moderno.</p><p>Sin embargo, el diseño original tenía problemas mecánicos y no existe evidencia de que se construyera.</p><p>Su propuesta combinaba ingeniería, protección, movilidad y estrategia militar.</p></div>
+<div class="ing-txt" data-i="4" hidden><span class="ing-k">04</span><h3>El paracaídas</h3><p>Leonardo dibujó un dispositivo de descenso con estructura piramidal y una cubierta de tela.</p><p>Describió dimensiones y materiales para construirlo.</p><p>En 2000, el paracaidista británico Adrian Nicholas probó una reconstrucción de su diseño y consiguió descender con ella.</p><p>Esto demostró que el diseño podía funcionar en determinadas condiciones, aunque no convierte a Leonardo en el inventor histórico del paracaídas.</p></div>
+<div class="ing-txt" data-i="5" hidden><span class="ing-k">05</span><h3>El puente autoportante</h3><p>Diseñó estructuras de puentes temporales que podían montarse con piezas de madera entrelazadas, utilizando principios de equilibrio y distribución de fuerzas.</p><p>Estos diseños muestran su capacidad para encontrar soluciones estructurales relativamente simples a problemas de ingeniería.</p></div>
+<div class="ing-txt" data-i="6" hidden><span class="ing-k">06</span><h3>Máquinas hidráulicas</h3><p>Investigó mecanismos para transportar, elevar y controlar el agua.</p><p>Diseñó bombas, sistemas de elevación, mecanismos de canales, ruedas hidráulicas y dispositivos automatizados.</p><p>Sus estudios hidráulicos son especialmente interesantes porque combinaban observación de la naturaleza, geometría y mecánica.</p></div>
+<div class="ing-txt" data-i="7" hidden><span class="ing-k">07</span><h3>La máquina autoimpulsada</h3><p>Diseñó un vehículo autopropulsado mediante mecanismos de resortes y transmisión mecánica.</p><p>Es considerado por algunos divulgadores un antecedente conceptual del automóvil.</p><p>Pero no debemos confundirlo con un automóvil moderno: era un dispositivo mecánico experimental, pensado probablemente para aplicaciones teatrales o ceremoniales.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var btns = document.querySelectorAll('.ing-nav button');
+    function show(i){
+      btns.forEach(function(b){ b.setAttribute('aria-current', b.dataset.i === i ? 'true' : 'false'); });
+      document.querySelectorAll('.ing-fig').forEach(function(f){ f.classList.toggle('is-on', f.dataset.i === i); });
+      document.querySelectorAll('.ing-txt').forEach(function(t){ t.hidden = t.dataset.i !== i; });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.i); }); });
+  })();
+</script>
+
+<section class="art">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">09</div>
+      <div><h2>Arte</h2></div>
+    </div>
+
+    <p class="art-stmt">Las obras que transformaron la historia de la pintura</p>
+
+    <div class="art-intro">
+      <p>Aunque Leonardo investigó muchas disciplinas, su reconocimiento e influencia histórica se consolidaron especialmente a través de la pintura.</p>
+      <p>Su producción pictórica conservada es relativamente pequeña. Dependiendo de los criterios de atribución y de las obras realizadas con colaboradores, los especialistas reconocen aproximadamente entre una docena y una veintena de pinturas.</p>
+      <p>Su importancia no se mide por la cantidad, sino por la profundidad de sus innovaciones artísticas.</p>
+    </div>
+
+    <div class="art-wall">
+      <figure class="art-frame art-w1"><button type="button" class="art-open" data-obra="1" aria-haspopup="dialog">
+        <div class="art-canvas"><img src="img/leonardo-arte-1.png" alt="Retrato de Lisa Gherardini, conocido como La Gioconda o Mona Lisa, de Leonardo da Vinci." loading="lazy"></div>
+        <span class="art-cap"><span>La Gioconda o Mona Lisa</span><em>aprox. 1503–1519</em></span>
+      </button></figure>
+      <figure class="art-frame art-w2"><button type="button" class="art-open" data-obra="2" aria-haspopup="dialog">
+        <div class="art-canvas"><img src="img/leonardo-arte-2.png" alt="Mural de La última cena de Leonardo da Vinci, con los apóstoles alrededor de la mesa." loading="lazy"></div>
+        <span class="art-cap"><span>La última cena</span><em>1495–1498</em></span>
+      </button></figure>
+      <figure class="art-frame art-w3"><button type="button" class="art-open" data-obra="3" aria-haspopup="dialog">
+        <div class="art-canvas"><img src="img/leonardo-arte-3.png" alt="Dibujo del hombre de Vitruvio de Leonardo da Vinci, inscrito en un círculo y un cuadrado." loading="lazy"></div>
+        <span class="art-cap"><span>El hombre de Vitruvio</span><em>aprox. 1490</em></span>
+      </button></figure>
+      <figure class="art-frame art-w4"><button type="button" class="art-open" data-obra="4" aria-haspopup="dialog">
+        <div class="art-canvas"><img src="img/leonardo-arte-4.png" alt="La Virgen de las Rocas de Leonardo da Vinci, con figuras en un paisaje rocoso." loading="lazy"></div>
+        <span class="art-cap"><span>La Virgen de las Rocas</span><em>&nbsp;</em></span>
+      </button></figure>
+      <figure class="art-frame art-w5"><button type="button" class="art-open" data-obra="5" aria-haspopup="dialog">
+        <div class="art-canvas"><img src="img/leonardo-arte-5.png" alt="Retrato de Cecilia Gallerani con un armiño, de Leonardo da Vinci." loading="lazy"></div>
+        <span class="art-cap"><span>Dama con un armiño</span><em>&nbsp;</em></span>
+      </button></figure>
+    </div>
+
+      <div class="art-cambio">
+        <h3>¿Qué cambió Leonardo en la pintura?</h3>
+        <ol>
+          <li><b>1</b>Mayor integración entre conocimiento anatómico y representación artística.</li>
+          <li><b>2</b>Uso sofisticado de luz y sombra para generar volumen.</li>
+          <li><b>3</b>Profundidad atmosférica y transiciones tonales.</li>
+          <li><b>4</b>Representación psicológica y emocional de los personajes.</li>
+          <li><b>5</b>Composición espacial que organiza la narración y la mirada.</li>
+        </ol>
+      </div>
+  </div>
+</section>
+
+<section class="fil">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">10</div>
+      <div><h2>La filosofía de Leonardo</h2></div>
+    </div>
+
+    <p class="fil-stmt">Qué pensaba sobre el conocimiento y la vida</p>
+
+    <div class="fil-intro">
+      <p>Leonardo no fue un filósofo sistemático como Aristóteles ni escribió una obra organizada que expusiera una teoría completa del ser humano.</p>
+      <p>Su pensamiento aparece disperso en cuadernos, anotaciones, proyectos y reflexiones. Sin embargo, podemos reconocer algunas ideas centrales.</p>
+    </div>
+
+    <div class="fil-grid">
+      <article class="fil-card fil-c1">
+        <span class="fil-k">1</span>
+        <h3>La curiosidad como impulso vital</h3>
+        <p>Leonardo tenía una necesidad permanente de investigar.</p><p>Su curiosidad no estaba limitada por la utilidad inmediata de las cosas.</p><p>Podía dedicar tiempo a estudiar una estructura anatómica, un fenómeno atmosférico, un mecanismo o una forma de movimiento sin saber exactamente qué aplicación tendría ese conocimiento.</p><p>Esto es importante porque cuestiona una visión exclusivamente instrumental del aprendizaje. No todo conocimiento tiene que producir un beneficio inmediato.</p>
+      </article>
+      <article class="fil-card fil-c2">
+        <span class="fil-k">2</span>
+        <h3>El conocimiento necesita experiencia</h3>
+        <p>Leonardo defendía la importancia de la experiencia y la observación directa.</p><p>No consideraba suficiente repetir las explicaciones de otros autores.</p><p>La experiencia permitía descubrir si las afirmaciones eran coherentes con los fenómenos observados.</p><p>Pero también comprendía que observar sin pensar no era suficiente: era necesario interpretar, comparar y construir explicaciones.</p>
+      </article>
+      <article class="fil-card fil-c3">
+        <span class="fil-k">3</span>
+        <h3>La conexión entre arte y ciencia</h3>
+        <p>Para Leonardo, arte y ciencia no eran actividades opuestas.</p><p>La pintura exigía conocimiento de anatomía, geometría, perspectiva, óptica y materiales.</p><p>La investigación científica, por su parte, se beneficiaba del dibujo, la imaginación espacial y la capacidad de representar fenómenos.</p><p>La separación moderna entre artista y científico no describe adecuadamente su manera de trabajar.</p>
+      </article>
+      <article class="fil-card fil-c4">
+        <span class="fil-k">4</span>
+        <h3>La naturaleza como un sistema de relaciones</h3>
+        <p>Leonardo veía la naturaleza como una realidad dinámica.</p><p>Los organismos, los fluidos, las máquinas y los fenómenos físicos podían estudiarse a partir de sus estructuras y relaciones.</p><p>Su búsqueda consistía en encontrar principios que explicaran el comportamiento de las cosas.</p>
+      </article>
+      <article class="fil-card fil-c5">
+        <div class="fil-head">
+          <span class="fil-k">5</span>
+          <h3>El aprendizaje nunca termina</h3>
+        </div>
+        <div>
+          <p>Leonardo no parecía considerar que el conocimiento tuviera un punto final. Cada descubrimiento abría nuevas preguntas.</p>
+          <p>Esta actitud se refleja en sus cuadernos, donde un mismo tema podía ser retomado años después desde una perspectiva diferente.</p>
+          <p>Su vida intelectual muestra que aprender no es acumular respuestas, sino desarrollar una relación cada vez más profunda con las preguntas.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="legado">
+  <div class="wrap">
+    <div class="cap">
+      <div class="n">11</div>
+      <div><h2>Legado</h2></div>
+    </div>
+    <div class="lg-nombres">
+      <button class="lg-btn" id="abrirLegadoL" type="button" aria-expanded="false" aria-controls="legadoL">El legado de Leonardo da Vinci</button>
+    </div>
+  </div>
+</section>
+
+<div class="velo-leg" id="veloL" hidden></div>
+<div class="modal-leg" id="legadoL" role="dialog" aria-modal="true" aria-labelledby="legLT" hidden>
+  <button class="lg-cerrar" id="cerrarLegL" type="button" aria-label="Cerrar"><span></span><span></span></button>
+  <h3 id="legLT">El legado de Leonardo da Vinci</h3>
+  <div class="lg-grid">
+    <div class="lg-tile lg-ancho">
+      <p>Considero que su legado puede comprenderse a través de ocho grandes contribuciones.</p>
+    </div>
+    <div class="lg-tile lg-ancho"><ol class="lg-lista"><li><b>La integración del conocimiento.</b> Demostró que las disciplinas pueden enriquecerse mutuamente. El arte puede aprender de la ciencia, la ingeniería de la naturaleza y la investigación de la imaginación.</li><li><b>La observación como capacidad que se desarrolla.</b> Nos enseñó a mirar más profundamente. A no conformarnos con la apariencia de las cosas.</li><li><b>El dibujo como herramienta de pensamiento.</b> Sus cuadernos muestran que representar visualmente una idea puede ayudarnos a comprenderla, transformarla y comunicarla.</li><li><b>La curiosidad sin fronteras.</b> Su interés por múltiples disciplinas demuestra el valor de explorar más allá de nuestra especialización.</li><li><b>La conexión entre naturaleza y tecnología.</b> Observó los mecanismos naturales para imaginar soluciones artificiales. Una actitud que hoy encontramos en la biomimética y el diseño inspirado en la naturaleza.</li><li><b>La unión entre sensibilidad y rigor.</b> Su arte y sus investigaciones muestran que la precisión y la belleza no tienen por qué ser opuestas.</li><li><b>La experimentación como camino de aprendizaje.</b> No se limitó a imaginar. Dibujó, comparó, calculó, diseccionó, construyó modelos y revisó sus ideas.</li><li><b>El aprendizaje como una aventura permanente.</b> Nunca trató el conocimiento como algo terminado. Cada respuesta podía abrir una nueva investigación.</li></ol></div>
+    <div class="lg-tile lg-ancho"><span class="lg-chip">Una síntesis de su legado</span>
+      <p>Leonardo nos deja una idea especialmente poderosa:</p>
+      <p>La inteligencia alcanza una dimensión extraordinaria cuando dejamos de mirar el mundo desde una sola disciplina y empezamos a descubrir las relaciones que existen entre todas las cosas.</p>
+    </div>
+  </div>
+</div>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="pnMente" role="dialog" aria-modal="true" aria-labelledby="pnMenteT" aria-hidden="true">
+  <button class="cerrar" aria-label="Cerrar panel"><span></span><span></span></button>
+  <h3 id="pnMenteT">La mente de Leonardo: observar, conectar y experimentar</h3>
+  <p class="pq-txt">Si hay algo que distingue a Leonardo de muchos otros artistas del Renacimiento es que convirtió el dibujo en una herramienta para investigar.</p>
+  <p class="pq-txt">Para él, dibujar no era solamente representar algo bonito. Era una forma de observar, analizar, descomponer, comparar y comprender.</p>
+  <p class="pq-txt">El Metropolitan Museum of Art resume esta característica señalando que Leonardo utilizaba el dibujo para registrar sus investigaciones sobre la naturaleza. Sus cuadernos contienen miles de estudios de anatomía, animales, plantas, agua, máquinas y fenómenos físicos.</p>
+  <div class="lv-escena" aria-label="Dibujos de los cuadernos de Leonardo">
+    <figure class="lv-libro"><img src="img/leonardo-cuadernos.png" alt="Páginas de los cuadernos de Leonardo da Vinci con dibujos y notas."></figure>
+    <figure class="lv-agua"><img src="img/leonardo-agua.png" alt="Estudio del movimiento del agua de Leonardo da Vinci."></figure>
+  </div>
+</aside>
+
+
+<footer class="pie-firma">
+  <span class="mono firma">By Favio Torres con amor <span class="corazon" aria-hidden="true">♥</span> · <a class="ig" href="https://www.instagram.com/faviotorres.yuyay/" target="_blank" rel="noopener">Sígueme en Instagram</a></span>
+</footer>
+
+<script>
+(function(){
+  var velo=document.getElementById('velo');
+  function cerrarTodos(){ document.querySelectorAll('.panel.abierto').forEach(function(p){ p.classList.remove('abierto'); p.setAttribute('aria-hidden','true'); }); velo.classList.remove('abierto'); document.querySelectorAll('[data-abre]').forEach(function(b){ b.setAttribute('aria-expanded','false'); }); }
+  document.querySelectorAll('[data-abre]').forEach(function(b){
+    b.addEventListener('click', function(){
+      cerrarTodos();
+      var p=document.getElementById(b.dataset.abre); p.classList.add('abierto'); p.setAttribute('aria-hidden','false'); velo.classList.add('abierto'); b.setAttribute('aria-expanded','true');
+      p.querySelector('.cerrar').focus();
+    });
+  });
+  document.querySelectorAll('.panel .cerrar').forEach(function(c){ c.addEventListener('click', cerrarTodos); });
+  velo.addEventListener('click', cerrarTodos);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrarTodos(); });
+})();
+</script>
+<script>(function(){var b=document.getElementById('menuBtn'),m=document.getElementById('menu');function s(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');m.setAttribute('aria-hidden',String(!o));}b.addEventListener('click',function(){s(!m.classList.contains('on'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on')){s(false);b.focus();}});})();</script>
+<script>
+(function(){
+  var c=document.querySelector('.retrato-puntos'); if(!c) return;
+  var img=new Image();
+  img.onload=draw; img.src=c.getAttribute('data-src');
+  function draw(){
+    var box=c.parentElement, W=box.clientWidth, H=box.clientHeight, dpr=window.devicePixelRatio||1;
+    c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px';
+    var ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var size=Math.min(H*0.92, W*0.874), x0=(W-size)/2, y0=(H-size)/2;
+    var ratio=img.naturalWidth/img.naturalHeight||1;
+    var sw=size*(ratio>=1?1:ratio), sh=size*(ratio>=1?1/ratio:1);
+    x0=(W-sw)/2; y0=(H-sh)/2;
+    var step=Math.max(6, Math.round(size/72)), cols=Math.max(1,Math.floor(sw/step)), rows=Math.max(1,Math.floor(sh/step));
+    var off=document.createElement('canvas'); off.width=cols; off.height=rows;
+    var o=off.getContext('2d'); o.drawImage(img,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data;
+    ctx.fillStyle='#98E0BF';
+    for(var r=0;r<rows;r++){ for(var k=0;k<cols;k++){
+      var i=(r*cols+k)*4;
+      if(d[i+3]<128) continue;
+      var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      var t=Math.max(0,Math.min(1,(l-0.2)/0.55));
+      var rad=(0.35+0.65*t)*step*0.6;
+      ctx.beginPath(); ctx.arc(x0+k*step+step/2, y0+r*step+step/2, rad, 0, Math.PI*2); ctx.fill();
+    } }
+  }
+  window.addEventListener('resize', draw);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.ctx-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var o=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',String(!o));
+      document.getElementById(b.getAttribute('aria-controls')).hidden=o;
+    });
+  });
+})();
+</script>
+<script>
+  (function(){
+    document.querySelectorAll('.ana-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        var body = document.getElementById(btn.getAttribute('aria-controls'));
+        if (body) body.hidden = open;
+      });
+    });
+  })();
+</script>
+<div class="art-veil" id="art-veil"></div>
+<aside class="art-modal" id="art-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Detalle de la obra">
+  <button type="button" class="art-m-close" aria-label="Cerrar">×</button>
+  <div class="art-m-body">
+      <div class="art-ficha art-m-item" data-item="1" hidden>
+        <div><span class="art-num">1</span><h3>La Gioconda o Mona Lisa</h3></div>
+        <div><p>Mona Lisa es probablemente el retrato más famoso de la historia del arte.</p><p>Representa a Lisa Gherardini, según la identificación histórica generalmente aceptada.</p><p>Sus características más importantes:</p><ul><li>La expresión ambigua del rostro.</li><li>La integración entre figura y paisaje.</li><li>La transición gradual entre luz y sombra.</li><li>La composición piramidal.</li><li>La sensación de profundidad atmosférica.</li><li>El tratamiento de la mirada y la expresión psicológica.</li></ul><p>Una de sus técnicas más características es el <strong>sfumato</strong>: una transición extremadamente gradual entre tonos, luces y sombras, sin contornos rígidos.</p><p>El resultado es una sensación de volumen, naturalidad y misterio.</p><p>La obra se encuentra en el Museo del Louvre, en París.</p></div>
+      </div>
+      <div class="art-ficha art-m-item" data-item="2" hidden>
+        <div><span class="art-num">2</span><h3>La última cena</h3></div>
+        <div><p>La última cena representa el momento en que Jesús anuncia que uno de los apóstoles lo traicionará.</p><p>Leonardo eligió representar las reacciones emocionales de los personajes.</p><p>Cada apóstol manifiesta una respuesta diferente: sorpresa, incredulidad, miedo, indignación o desconcierto.</p><p>La composición utiliza una perspectiva cuidadosamente organizada que dirige la mirada hacia el centro.</p><p>El espacio pictórico y la arquitectura funcionan como una estructura visual para organizar la narración.</p><p>Una particularidad técnica: Leonardo experimentó con una técnica mural distinta del fresco tradicional. Esto provocó un deterioro temprano de la obra, que comenzó a desprenderse durante su propia vida.</p></div>
+      </div>
+      <div class="art-ficha art-m-item" data-item="3" hidden>
+        <div><span class="art-num">3</span><h3>El hombre de Vitruvio</h3></div>
+        <div><p>El hombre de Vitruvio es uno de los símbolos más conocidos de la relación entre arte, ciencia y matemáticas.</p><p>Leonardo estudió las proporciones del cuerpo humano a partir de las ideas del arquitecto romano Vitruvio.</p><p>La figura aparece inscrita en dos formas geométricas: un círculo y un cuadrado.</p><p>El dibujo explora la relación entre el cuerpo humano, las proporciones y el espacio geométrico.</p><p>Se convirtió en una representación emblemática del humanismo renacentista: el ser humano como objeto de estudio, medida y reflexión.</p><p>No significa que Leonardo haya demostrado que todas las proporciones humanas sean universales o idénticas. El dibujo representa un intento de encontrar relaciones geométricas ideales.</p></div>
+      </div>
+      <div class="art-ficha art-m-item" data-item="4" hidden>
+        <div><span class="art-num">4</span><h3>La Virgen de las Rocas</h3></div>
+        <div><p>Esta composición combina figuras humanas, paisaje, luz y naturaleza en un espacio de gran profundidad atmosférica.</p><p>Es especialmente interesante por su tratamiento de la iluminación y las relaciones entre los personajes.</p><p>Leonardo trabajó en dos versiones principales de la obra, una conservada en el Louvre y otra en la National Gallery de Londres, con historias de producción y participación de taller que los especialistas estudian.</p></div>
+      </div>
+      <div class="art-ficha art-m-item" data-item="5" hidden>
+        <div><span class="art-num">5</span><h3>Dama con un armiño</h3></div>
+        <div><p>El retrato de Cecilia Gallerani muestra su interés por el movimiento, la expresión psicológica y la relación entre figura y animal.</p><p>La posición del cuerpo, la mirada y el gesto producen una sensación de movimiento que supera la rigidez de muchos retratos de su época.</p></div>
+      </div>
+  </div>
+</aside>
+
+<script>
+  (function(){
+    var modal = document.getElementById('art-modal'), veil = document.getElementById('art-veil'), last = null;
+    if (!modal) return;
+    function open(i){
+      modal.querySelectorAll('.art-m-item').forEach(function(x){ x.hidden = x.dataset.item !== i; });
+      modal.classList.add('is-on'); veil.classList.add('is-on');
+      modal.setAttribute('aria-hidden', 'false'); modal.scrollTop = 0;
+      modal.querySelector('.art-m-close').focus();
+    }
+    function close(){
+      modal.classList.remove('is-on'); veil.classList.remove('is-on');
+      modal.setAttribute('aria-hidden', 'true');
+      if (last) last.focus();
+    }
+    document.querySelectorAll('.art-open').forEach(function(b){
+      b.addEventListener('click', function(){ last = b; open(b.dataset.obra); });
+    });
+    modal.querySelector('.art-m-close').addEventListener('click', close);
+    veil.addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('is-on')) close(); });
+  })();
+</script>
+<script>
+(function(){
+  var m = document.getElementById('legadoL'), v = document.getElementById('veloL');
+  var b = document.getElementById('abrirLegadoL'), c = document.getElementById('cerrarLegL');
+  function abrir(){ m.hidden = false; v.hidden = false; b.setAttribute('aria-expanded', 'true'); c.focus(); }
+  function cerrar(){ m.hidden = true; v.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  b.addEventListener('click', abrir);
+  c.addEventListener('click', cerrar);
+  v.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !m.hidden) cerrar(); });
+})();
+</script>
+</body>
+</html>
