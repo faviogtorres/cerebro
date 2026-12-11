@@ -349,6 +349,19 @@
   .bc-t { font: 700 clamp(34px, 5vw, 56px)/1 var(--grotesk); letter-spacing: -.03em; }
   .bc-p { font-size: 17px; max-width: 46ch; }
   .bc-cta { font: 500 15px/1 var(--grotesk); text-decoration: underline; text-underline-offset: 4px; justify-self: start; }
+  /* ajustes responsive (mobile) */
+  @media (max-width: 899px) { .como-pasos { gap: 56px; } }
+  @media (max-width: 760px) {
+    .mentores-nota { font-size: 15px; color: #c9c4ba; }
+    .datos { padding: 72px 6vw 56px; }
+    .datos-grid { gap: 40px; }
+    .dato-l { font-size: 15px; line-height: 1.5; color: #4a4740; max-width: none; }
+    .central { padding: 72px 6vw 88px; }
+    .texto-central { grid-template-columns: 1fr; gap: 40px; }
+    .texto-central .t-lead { grid-column: 1 / -1; font: 700 clamp(38px, 10.5vw, 56px)/1 var(--grotesk); letter-spacing: -0.035em; margin: 0; }
+    .texto-central .t-medio { grid-column: 1 / -1; margin: 0; max-width: none; font-size: 20px; line-height: 1.5; }
+    .texto-central .t-destacado { grid-column: 1 / -1; margin: 0; }
+  }
 </style>
 </head>
 <body>
