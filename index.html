@@ -283,6 +283,28 @@
   .cf-enviar { border-radius: 0; font: 500 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 20px 26px; }
   .cf-sel-list { border-radius: 0; }
   .cf-sel-list li { border-radius: 0; }
+
+  /* Contacto: texto a la izquierda, formulario a la derecha en filas con regla */
+  .contacto-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(48px, 7vw, 120px); align-items: start; max-width: 1200px; }
+  .contacto h2 { margin: 0; max-width: 15ch; position: sticky; top: 120px; font-size: clamp(38px, 4.1vw, 64px); }
+  .contacto-form { gap: 0; }
+  .cf-fila { grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .cf-campo { gap: 8px; padding: 22px 0 4px; border-top: 1px solid #0e0e0e; }
+  .cf-campo:focus-within { border-top-width: 3px; padding-top: 20px; }
+  .cf-campo:has(:user-invalid) { border-top-color: #9a1f1f; }
+  .cf-wrap { border: 0; min-height: 0; padding-left: 0; }
+  .cf-wrap:focus-within { border-width: 0; }
+  .cf-campo input, .cf-sel-btn { padding: 10px 0 10px 34px; }
+  .cf-campo textarea { padding-left: 34px; }
+  .cf-ico { left: 0; top: 50%; transform: translateY(-50%); }
+  .cf-wrap:has(textarea) .cf-ico { top: 14px; transform: none; }
+  .cf-campo > span { font-size: 12px; }
+  .cf-acciones { margin-top: 40px; padding-top: 28px; border-top: 1px solid #0e0e0e; justify-content: space-between; }
+  @media (max-width: 899px) {
+    .contacto-in { grid-template-columns: 1fr; gap: 56px; }
+    .contacto h2 { position: static; max-width: 16ch; }
+  }
+  @media (max-width: 720px) { .cf-fila { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
