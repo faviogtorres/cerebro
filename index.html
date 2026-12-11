@@ -57,7 +57,7 @@
   .hero { align-self: center; padding: 80px 0; }
   .hero h1 { font: 700 clamp(56px, 9vw, 150px)/0.92 var(--grotesk); letter-spacing: -0.04em; margin: 0 0 36px; max-width: 14ch; }
   .hero h1 span { color: var(--accent); }
-  .hero .bajada { font: 400 clamp(18px, 1.6vw, 22px)/1.5 var(--grotesk); color: var(--muted); max-width: 52ch; margin: 0 0 40px; }
+  .hero .bajada { font: 400 clamp(18px, 1.6vw, 22px)/1.5 var(--grotesk); color: #ffffff; max-width: 52ch; margin: 0 0 40px; }
   .btn-ej { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; padding: 16px 22px; border: 1px solid var(--accent); font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .btn-ej:hover, .btn-ej:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
   .central { border-top: 1px solid var(--line); padding: 150px 6vw 160px; }
@@ -144,6 +144,24 @@
   .como-pasos h3 { font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--grotesk); letter-spacing: -0.01em; margin: 0 0 16px; color: var(--ink); }
   .como-pasos p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 34ch; }
   @media (max-width: 860px) { .como-top { grid-template-columns: 1fr; gap: 24px; margin-bottom: 72px; } .como-pasos { grid-template-columns: 1fr; gap: 56px; } }
+  .cruce-promo { background: #ffffff; color: #0e0e0e; border-top: 1px solid var(--line); padding: 96px 6vw 96px; }
+  .cp-tag { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #5f5b53; margin: 0 0 28px; }
+  .cruce-promo h2 { font: 700 clamp(48px, 7vw, 104px)/0.95 var(--grotesk); letter-spacing: -0.04em; margin: 0 0 28px; color: #0e0e0e; }
+  .cp-lead { font: 400 clamp(20px, 2vw, 26px)/1.4 var(--grotesk); color: #0e0e0e; max-width: 52ch; margin: 0 0 40px; }
+  .cp-fotos { display: flex; align-items: center; margin: 0 0 16px; padding: 0; list-style: none; }
+  .cp-fotos li { margin-left: -14px; }
+  .cp-fotos li:first-child { margin-left: 0; }
+  .cp-fotos img { display: block; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: center top; background: #0e0e0e; border: 3px solid #ffffff; }
+  .cp-quienes { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #5f5b53; margin: 0 0 44px; }
+  .cp-pasos { list-style: none; margin: 0 0 44px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .cp-pasos li { border-top: 2px solid #0e0e0e; padding-top: 22px; }
+  .cp-pasos h3 { font: 700 clamp(19px, 1.8vw, 22px)/1.2 var(--grotesk); letter-spacing: -0.01em; margin: 0 0 12px; color: #0e0e0e; }
+  .cp-pasos p { margin: 0; font-size: 16px; line-height: 1.6; color: #5f5b53; max-width: 28ch; }
+  .cp-acc { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .cp-btn { display: inline-block; padding: 18px 26px; background: #0e0e0e; border: 1px solid #0e0e0e; color: #ffffff; text-decoration: none; font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
+  .cp-btn:hover, .cp-btn:focus-visible { background: var(--accent); border-color: var(--accent); color: #0e0e0e; outline: none; }
+  .cp-nota { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #5f5b53; }
+  @media (max-width: 860px) { .cruce-promo { padding: 72px 6vw 72px; } .cp-pasos { grid-template-columns: 1fr; gap: 36px; } .cp-fotos img { width: 64px; height: 64px; } }
   /* Pie */
   .pie { border-top: 1px solid var(--line); padding: 28px 6vw 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
 
@@ -427,6 +445,29 @@
     <p class="como-bajada">Cada mentor pensó desde su propia vida. Aquí podés compararlos y quedarte con lo que te sirve.</p>
   </div>
   <ol class="como-pasos"><li><h3>Compará las miradas</h3><p>Cada ficha muestra cómo un mentor entendió la vida: su origen, sus ideas y sus obras.</p></li><li><h3>Quedate con tu criterio</h3><p>Ningún mentor da la respuesta. Lo que te llevás es una forma más clara de formular la tuya.</p></li></ol>
+</section>
+
+<section class="cruce-promo" id="cruce-promo" aria-labelledby="cruce-promo-t">
+  <h2 id="cruce-promo-t">Cruce de miradas</h2>
+  <p class="cp-lead">Contá una situación que te pesa y descubrí qué preguntas te haría cada mentor antes de decidir.</p>
+  <ul class="cp-fotos" aria-label="Algunos mentores">
+    <li><img src="img/warren-buffett-recorte.png" alt="Warren Buffett"></li>
+    <li><img src="img/brene-brown-recorte.png" alt="Brené Brown"></li>
+    <li><img src="img/byron-katie-recorte.png" alt="Byron Katie"></li>
+    <li><img src="img/walt-disney-recorte.png" alt="Walt Disney"></li>
+    <li><img src="img/steve-jobs-recorte.png" alt="Steve Jobs"></li>
+  </ul>
+  <p class="cp-quienes">Buffett, Brown, Katie, Disney, Jobs y más</p>
+  <ol class="cp-pasos">
+    <li><h3>Elegí un área</h3><p>Dinero, trabajo, relaciones, pensamientos, control o futuro.</p></li>
+    <li><h3>Elegí tu situación</h3><p>Cinco situaciones reales por área, numeradas para ir directo a la que te toca.</p></li>
+    <li><h3>Mirala con un mentor</h3><p>Cada situación se abre con la idea de un mentor, sin que tengas que leer una biografía.</p></li>
+    <li><h3>Respondé tus preguntas</h3><p>Tres preguntas, escritas por vos. Al final, ves lo que pensaste y qué explorar después.</p></li>
+  </ol>
+  <div class="cp-acc">
+    <a class="cp-btn" href="cruce-de-miradas.html">Empezar el cruce</a>
+    <span class="cp-nota">6 áreas · 30 situaciones</span>
+  </div>
 </section>
 
 <section class="contacto" id="contacto" aria-labelledby="contactoT">
